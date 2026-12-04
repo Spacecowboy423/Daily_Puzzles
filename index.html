@@ -2593,6 +2593,215 @@
         transition: none
       }
     }
+
+    /* ----- Free Games (arcade) ----- */
+    .tabs {
+      grid-template-columns: repeat(4, 1fr)
+    }
+
+    @media (max-width:420px) {
+      .tabs button {
+        font-size: .88rem;
+        padding-inline: 2px;
+        line-height: 1.1
+      }
+    }
+
+    .arcboard {
+      gap: 10px
+    }
+
+    .archud {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font: 600 1rem var(--display)
+    }
+
+    .archud:empty {
+      display: none
+    }
+
+    .arcstage {
+      width: 100%;
+      display: flex;
+      justify-content: center
+    }
+
+    .bbwrap {
+      width: 100%
+    }
+
+    .bdwrap,
+    .bbwrap {
+      position: relative;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: center;
+      max-width: 100%
+    }
+
+    .arccv {
+      display: block;
+      border: 3px solid var(--outline);
+      border-radius: 14px;
+      box-shadow: var(--pop);
+      background: #1f2147;
+      touch-action: none;
+      max-width: 100%
+    }
+
+    .bdwrap>.arccv {
+      height: min(480px, calc(100svh - 200px));
+      min-height: 300px;
+      width: auto
+    }
+
+    .bbwrap>.arccv {
+      width: min(100%, 360px, calc((100svh - 210px) * 256 / 432));
+      height: auto
+    }
+
+    .bdside {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 78px
+    }
+
+    .bdbox {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface);
+      border: 2.5px solid var(--outline);
+      border-radius: 14px;
+      padding: 6px 8px;
+      box-shadow: var(--pop-sm)
+    }
+
+    .bdbox span {
+      font: 700 .72rem var(--body);
+      color: var(--muted)
+    }
+
+    .bdbox b {
+      font: 600 1.15rem var(--display)
+    }
+
+    .bdbox .arccv {
+      border-width: 0;
+      box-shadow: none;
+      border-radius: 8px;
+      width: 64px;
+      height: auto
+    }
+
+    .arcover {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      z-index: 2
+    }
+
+    .arcover[hidden] {
+      display: none
+    }
+
+    .arccard {
+      background: var(--surface);
+      color: var(--ink);
+      border: 3px solid var(--outline);
+      box-shadow: var(--pop);
+      border-radius: 20px;
+      padding: 16px;
+      max-width: 300px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center
+    }
+
+    .arccard h3 {
+      font: 700 1.4rem var(--display)
+    }
+
+    .arccard .big {
+      font: 700 2rem var(--display);
+      color: var(--accent-text)
+    }
+
+    .lvlpick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center
+    }
+
+    .lvlpick .btn {
+      min-width: 44px;
+      min-height: 40px;
+      padding: 6px 8px
+    }
+
+    .arcpad {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: nowrap;
+      width: 100%;
+      max-width: 440px
+    }
+
+    .padbtn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0;
+      min-height: 58px;
+      font: 700 1.4rem var(--display);
+      color: var(--ink);
+      background: var(--surface);
+      border: 3px solid var(--outline);
+      border-radius: 18px;
+      box-shadow: var(--pop);
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none
+    }
+
+    .padbtn.wide {
+      flex-grow: 1.5
+    }
+
+    .padbtn.on {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--outline);
+      background: var(--sun);
+      color: var(--sun-ink)
+    }
+
+    .padbtn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px
+    }
+
+    @media (pointer:fine) and (min-width:700px) {
+      .arcpad {
+        opacity: .85
+      }
+    }
+
+    .arcstatus:empty {
+      display: none
+    }
   </style>
 </head>
 
@@ -2611,6 +2820,7 @@
     <nav class="tabs" aria-label="Sections">
       <button type="button" data-view="today" aria-current="page">Today</button>
       <button type="button" data-view="unlimited">Unlimited</button>
+      <button type="button" data-view="free">Free Games</button>
       <button type="button" data-view="stats">Stats</button>
     </nav>
 
@@ -2618,15 +2828,9 @@
       <!-- TODAY -->
       <section class="view" id="v-today" aria-labelledby="todayH">
         <h2 id="todayH" class="sr-only" tabindex="-1">Today's puzzles</h2>
-        <p class="rules">Three new puzzles every day, easiest on Monday and hardest on Sunday. Each starts at <b>100
-            points</b>. Hints cost 15, and mistakes cost a few more. Finish all three to keep your streak going.</p>
+        <p class="rules">New puzzles every day, easiest on Monday and hardest on Sunday. Each starts at <b>100
+            points</b>. Hints cost 15, and mistakes cost a few more. Finish them all to keep your streak going.</p>
         <div class="games" id="games"></div>
-        <div>
-          <h3>New games to try</h3>
-          <p class="note">Trial games. They have their own scores and share cards, but don't count toward the daily
-            total or your streak.</p>
-        </div>
-        <div class="games" id="trialGames"></div>
         <div class="card" style="display:flex;flex-direction:column;gap:10px">
           <h3>Today's results</h3>
           <pre class="share" id="dailyShare"></pre>
@@ -2643,6 +2847,15 @@
           Easy to Expert, so no two sessions feel the same. Unlimited scores are kept separately and don't touch your
           daily streak.</p>
         <div class="games" id="unlGames"></div>
+      </section>
+
+      <!-- FREE GAMES -->
+      <section class="view" id="v-free" hidden aria-labelledby="freeH">
+        <h2 id="freeH" tabindex="-1">Free Games</h2>
+        <p class="rules">Classic arcade games, just for fun. They don't count toward your daily score or streak, and
+          your best score on each is saved on this device. Play with the keyboard, or with the big buttons on a phone.
+        </p>
+        <div class="games" id="freeGames"></div>
       </section>
 
       <!-- STATS -->
@@ -2781,7 +2994,7 @@
     };
     const store = loadStore();
     const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch { /* ignore */ } };
-    const rec = g => { if (GBY[g]?.unl) { const u = unl(g); return u.r ??= blankRec(); } const d = store.days[KEY] ??= {}; return d[g] ??= { hints: 0, misses: 0, done: false, prog: null, start: null }; };
+    const rec = g => { if (GBY[g]?.unl) { const u = unl(g); return u.r ??= blankRec(); } const d = store.days[KEY] ??= {}; d._req = daily().map(x => x.id); return d[g] ??= { hints: 0, misses: 0, done: false, prog: null, start: null }; };
 
     const GAMES = [
       { id: 'fl', name: 'Fault Lines', icon: '🧱', miss: 5, free: 0 },
@@ -2796,14 +3009,15 @@
       { id: 'cs', name: 'Color Sort', icon: '🧪', miss: 3, free: 0, trial: true },
       { id: 'bg', name: 'Baggage Maze', icon: '🧳', miss: 5, free: 0, pause: 5, trial: true },
     ];
-    const CORE = GAMES.filter(g => !g.trial);
+    // every game on the daily list counts toward the daily total and the streak (a game that failed to load is left out)
+    const daily = () => GAMES.filter(g => !g.unl && !g.arcade && !g.broken);
     const GBY = Object.fromEntries(GAMES.map(g => [g.id, g]));
     // Unlimited play: a second copy of each favorite game, fed random levels at random difficulties
     const UNL = ['rb', 'cs', 'ls', 'mm', 'oo', 'bg'];
     UNL.forEach(b => { const u = { ...GBY[b], id: `u${b}`, base: b, unl: true, trial: false }; GAMES.push(u); GBY[u.id] = u; });
     const blankRec = () => ({ hints: 0, misses: 0, done: false, prog: null, start: null });
     // Saved progress is tied to a game version and a puzzle; anything older starts that game fresh instead of crashing.
-    const GAME_VER = { ls: 1, cs: 1, rb: 2, mm: 3, oo: 2, bg: 17 };
+    const GAME_VER = { ls: 1, cs: 1, rb: 2, mm: 3, oo: 2, bg: 18 };
     const recFor = (id, L, pick) => {
       const base = GBY[id].base ?? id, sig = `${GAME_VER[base]}:${L}:${pick}`, R = rec(id);
       if (R.sig === undefined && GAME_VER[base] === 1 && !R.broken) R.sig = sig;
@@ -2879,7 +3093,7 @@
     <div class="row"><button type="button" class="btn primary small cp">Copy result</button><button type="button" class="btn small nx">${GBY[g].unl ? 'New level' : 'Next puzzle'}</button></div>`;
       $('.share', box).textContent = shareText(g);
       $('.cp', box).addEventListener('click', e => copy(shareText(g), e.currentTarget, $('.share', box)));
-      $('.nx', box).addEventListener('click', () => { if (GBY[g].unl) { startUnl(g, true); return; } const nxt = GAMES.find(x => !x.unl && !rec(x.id).done); show(nxt ? nxt.id : 'today'); });
+      $('.nx', box).addEventListener('click', () => { if (GBY[g].unl) { startUnl(g, true); return; } const list = daily(), i = list.findIndex(x => x.id === g), nxt = [...list.slice(i + 1), ...list.slice(0, i)].find(x => !rec(x.id).done); show(nxt ? nxt.id : 'today'); });
       $(`#${g}Btns`).hidden = true;
     };
     const renderTop = g => {
@@ -2894,7 +3108,7 @@
       current = v;
       $$('.view').forEach(s => { s.hidden = s.id !== `v-${v}`; });
       $$('.tabs button').forEach(b => {
-        const on = b.dataset.view === v || (GBY[v] && b.dataset.view === (GBY[v].unl ? 'unlimited' : 'today'));
+        const on = b.dataset.view === v || (GBY[v] && b.dataset.view === (GBY[v].unl ? 'unlimited' : 'today')) || (v.startsWith('arc-') && b.dataset.view === 'free');
         if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       });
       if (GBY[v]) { const r = rec(v); if (!r.start) { r.start = Date.now(); save(); } renderTop(v); renderHub(); }
@@ -2905,6 +3119,7 @@
       const wantsInput = v === 'cr' && matchMedia('(pointer: fine)').matches && !rec('cr').done;
       if (wantsInput) handlers.cr.focus(); else $(`#v-${v} h2`)?.focus({ preventScroll: true });
       if (GBY[v]) tutorFor(v);
+      arcOnShow(v);
     };
     $$('.tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
     const tick = () => {
@@ -2969,7 +3184,7 @@
     // each game keeps the same badge color everywhere
     const cardColor = id => CARD_COLORS[Math.max(0, GAMES.filter(x => !x.unl).findIndex(x => x.id === id)) % CARD_COLORS.length];
     const renderHub = () => {
-      const box = $('#games'), tbox = $('#trialGames'); box.innerHTML = ''; tbox.innerHTML = '';
+      const box = $('#games'); box.innerHTML = '';
       GAMES.forEach(g => {
         if (g.unl || g.broken) return;
         const r = rec(g.id), b = document.createElement('button');
@@ -2978,19 +3193,20 @@
         b.style.setProperty('--cc', cardColor(g.id));
         b.innerHTML = `<span class="nm"><span class="ico" aria-hidden="true">${g.icon}</span><span class="ttl">${g.name}</span></span><span class="st">${status}</span>${r.done ? `<span class="sc">${r.score} <span style="font-size:1rem">${r.ok ? starHTML(r.stars) : ''}</span></span>` : `<span class="play">${r.start ? 'Continue' : 'Play'}</span>`}`;
         b.addEventListener('click', () => show(g.id));
-        (g.trial ? tbox : box).append(b);
+        if (!g.arcade) box.append(b);
       });
       $('#dailyShare').textContent = dailyText();
-      $('#dailyCopy').disabled = !CORE.some(g => rec(g.id).done);
+      $('#dailyCopy').disabled = !daily().some(g => rec(g.id).done);
     };
     const dailyText = () => {
       let tot = 0;
-      const lines = CORE.map(g => { const r = rec(g.id); if (r.done) tot += r.score; return `${g.icon} ${r.done ? `${String(r.score).padStart(3, ' ')} ${g.strip(r)}` : '  —'}`; });
+      const lines = daily().map(g => { const r = rec(g.id); if (r.done) tot += r.score; return `${g.icon} ${r.done ? `${String(r.score).padStart(3, ' ')} ${g.strip(r)}` : '  —'}`; });
       const st = streak().cur;
-      return `Puzzle Lab #${NUM} · ${DATE_LABEL} · ${LEVEL_NAMES[LVL]}\n${lines.join('\n')}\nTotal ${tot}/${CORE.length * 100}${st ? ` · 🔥 ${st}` : ''}`;
+      return `Puzzle Lab #${NUM} · ${DATE_LABEL} · ${LEVEL_NAMES[LVL]}\n${lines.join('\n')}\nTotal ${tot}/${daily().length * 100}${st ? ` · 🔥 ${st}` : ''}`;
     };
     $('#dailyCopy').addEventListener('click', e => copy(dailyText(), e.currentTarget, $('#dailyShare')));
-    const dayComplete = k => { const d = store.days[k]; return !!d && CORE.every(g => d[g.id]?.done); };
+    const dayGames = k => (k === KEY ? daily().map(g => g.id) : store.days[k]?._req ?? ['fl', 'cr', 'pf']);
+    const dayComplete = k => { const d = store.days[k]; return !!d && dayGames(k).every(id => d[id]?.done); };
     const streak = () => {
       let cur = 0, i = dayComplete(KEY) ? 0 : 1;
       while (dayComplete(dayKey(i))) { cur++; i++; }
@@ -3004,7 +3220,7 @@
     const renderStreak = () => { $('#streakPill').textContent = `🔥 ${streak().cur}-day streak`; };
     const renderStats = () => {
       const days = Object.values(store.days), s = streak();
-      const perfect = Object.keys(store.days).filter(k => dayComplete(k) && CORE.every(g => store.days[k][g.id].stars === 3)).length;
+      const perfect = Object.keys(store.days).filter(k => dayComplete(k) && dayGames(k).every(id => store.days[k][id].stars === 3)).length;
       $('#statTiles').innerHTML = `<div class="tile"><b>${s.cur}</b><span>Current streak</span></div><div class="tile"><b>${s.best}</b><span>Best streak</span></div><div class="tile"><b>${perfect}</b><span>Perfect days</span></div>`;
       let html = '<caption class="sr-only">Results by game</caption><tr><th scope="col">Game</th><th scope="col">Played</th><th scope="col">Avg</th><th scope="col">Best</th><th scope="col">3 stars</th></tr>';
       GAMES.filter(g => !g.unl).forEach(g => {
@@ -3541,7 +3757,7 @@
       const sec = document.createElement('section');
       sec.className = 'view'; sec.id = `v-${id}`; sec.hidden = true; sec.setAttribute('aria-labelledby', `${id}H`);
       sec.innerHTML = `<div class="gtop" data-g="${id}"></div>
-    <div><p class="tag">${tag} · Trial</p><h2 id="${id}H" tabindex="-1">${title}</h2></div>
+    <div><p class="tag">${tag}</p><h2 id="${id}H" tabindex="-1">${title}</h2></div>
     <div class="board"><div id="${id}Play" class="play-area"></div><p class="status" id="${id}Status" role="status"></p>
     <div class="actions" id="${id}Btns"><button type="button" class="btn hb" data-g="${id}" data-dyn="1"></button>${extraBtns}</div>
     <div class="result" data-g="${id}" hidden></div></div>
@@ -4288,6 +4504,7 @@
     //   1 2 3 4  chute pair (★ ● ◆ ■); a bag dropping into one pops out of the other, leaving toward its only neighbour
     // b: bags already on the belts, 'r2,1' = a red bag at row 2, column 1 (+r,c adds a waypoint its route must pass)
     // t: entry-chute trains, '0,3:ryg' = red, yellow then green drop in at the border square row 0, column 3
+    // bounces: n lets a route bounce off barriers up to n times (a holding pattern while the player sets things up)
     // X: per-square overrides ('r,c': '>' = pusher direction or chute exit), S: start states ('r,c': '<' or 'on'/'off')
     // The compiler finds every bag's route, times it in steps, works out what each control must be when, and
     // checks the level is fair: no control needed two ways at once, no bags overlapping, no clutter.
@@ -4412,19 +4629,23 @@
       const enumerate = r => {
         const goals = new Set(goalOf(r.color)), h0 = r.train ? inward(r.start) : -1, out = [];
         let budget = 400000;
-        const dfs = (u, h, via, seen, moves, len, vi) => {
+        // a barrier bounces a bag back the way it came; levels that use barriers as holding patterns allow a few such bounces
+        const maxB = lv.bounces ?? 0, cap = 1 + maxB, has = (m, k) => (m.get(k) ?? 0) >= cap, add = (m, ...ks) => { const n = new Map(m); ks.forEach(k => n.set(k, (n.get(k) ?? 0) + 1)); return n; };
+        const dfs = (u, h, via, seen, moves, len, vi, nb) => {
           if (--budget < 0 || out.length >= (lv.maxRoutes ?? 300)) return;
           for (const o of opts(u, h < 0 ? 0 : h, via)) {
-            const v = step(u, o.d); if (v < 0 || !enter(o.d, v)) continue;
-            const cv = cell[v], mv = [...moves, { u, d: o.d, cs: [o.ctl, o.ctl2].filter(Boolean) }];
+            let d = o.d, v = step(u, d), wall;
+            if (v >= 0 && cell[v].t === 'wall') { if (h < 0 || nb >= maxB || cell[u].t === 'tp') continue; wall = v; d = (h + 2) % 4; v = step(u, d); }
+            if (v < 0 || !enter(d, v)) continue;
+            const cv = cell[v], mv = [...moves, { u, d: o.d, cs: [o.ctl, o.ctl2].filter(Boolean), wall }];
             let nvi = vi; while (nvi < r.via.length && r.via[nvi] === u) nvi++;
             if (cv.t === 'bin') { if (goals.has(v) && nvi === r.via.length) out.push(mv); continue; }
-            if (cv.t === 'tp') { const w = pair.get(v); if (seen.has(w) || seen.has(v)) continue; dfs(w, o.d, true, new Set([...seen, v, w]), mv, len + 1, nvi); continue; }
-            if (seen.has(v) || len > (lv.maxLen ?? 40)) continue;
-            dfs(v, o.d, false, new Set([...seen, v]), mv, len + 1, nvi);
+            if (cv.t === 'tp') { const w = pair.get(v); if (has(seen, w) || has(seen, v)) continue; dfs(w, d, true, add(seen, v, w), mv, len + 1, nvi, nb); continue; }
+            if (has(seen, v) || len > (lv.maxLen ?? 40)) continue;
+            dfs(v, d, false, add(seen, v), mv, len + 1, nvi, nb + (wall === undefined ? 0 : 1));
           }
         };
-        dfs(r.start, h0, false, new Set([r.start]), [], 0, 0);
+        dfs(r.start, h0, false, new Map([[r.start, 1]]), [], 0, 0, 0);
         if (!out.length) fail(`no route for the ${['red', 'brown', 'yellow', 'green', 'purple', 'orange'][r.color]} bag from ${nm(r.start)}`);
         const time = mv => mv.reduce((s, m, i) => s + (mv[i + 1] ? cost(m.u, mv[i + 1].u) : 0), 0);
         out.forEach(mv => { mv.time = time(mv); mv.nctl = new Set(mv.flatMap(m => m.cs.map(c => String(c[0])))).size; });
@@ -4465,11 +4686,13 @@
         }
         return null;
       };
+      const selfClash = va => va.some((a, x) => va.some((b, y) => y > x && Math.abs(a.t - b.t) < 6 && a.cs.some(p => b.cs.some(q => String(p[0]) === String(q[0]) && p[1] !== q[1]))));
       const bt = ix => {
         if (T || leaves > 20000) return;
         if (ix === order.length) { leaves++; T = settle(); return; }
         const i = order[ix], r = routes[i];
         for (const mv of r.opts) {
+          if (selfClash(visitsOf(mv, 0, i))) continue;
           if (!r.train) {
             const v = visitsOf(mv, 0, i);
             if (order.slice(0, ix).some(j => !routes[j].train && clash(v, visitsOf(pickR[j], 0, j)))) continue;
@@ -4485,7 +4708,7 @@
       const need = new Map();
       V.forEach(v => v.cs.forEach(c => { const key = String(c[0]); if (!need.has(key)) need.set(key, []); need.get(key).push({ t: v.t, v: c[1], i: v.i, u: v.u }); }));
       need.forEach(a => a.sort((x, y) => x.t - y.t));
-      const used = new Set(V.map(v => v.u)); routes.forEach(r => { used.add(r.goal); r.moves.forEach(([u, d]) => { const v = step(u, d); if (v >= 0 && cell[v].t === 'tp') used.add(v); }); });
+      const used = new Set(V.map(v => v.u)); pickR.forEach(mv => mv.forEach(m => { if (m.wall !== undefined) used.add(m.wall); })); routes.forEach(r => { used.add(r.goal); r.moves.forEach(([u, d]) => { const v = step(u, d); if (v >= 0 && cell[v].t === 'tp') used.add(v); }); });
       const problems = [];
       // a bag sitting on a single square hides its arrow, so bags start on long belts (whose other arrows show the way)
       routes.forEach(r => { if (!r.train && (cell[r.start].kind === 'fix' || cell[r.start].kind === 'tile')) problems.push(`a bag starts on the single ${cell[r.start].kind === 'tile' ? 'rotator' : 'belt square'} at ${nm(r.start)}, hiding its arrow`); });
@@ -4558,181 +4781,228 @@
     };
     // </bg-compiler>
     const BG_LEVELS = [
-      // ---- Monday: a couple of bags, one or two blue pieces
+      // ---- Monday: fixed-setting puzzles. Two or three bags, a handful of blue pieces; every bag can be routed with one setting
+      //      per piece, but the first guess (each bag on its own shortest way) never works. No mid-run flips.
       [
         {
-          n: 'Sort Two', g: [
-            'R<o>Y',
-            '..^..',
-            '..^..',
-            '..^..',
-            '..^..'], b: 'r1,2 y4,2'
+          n: 'Long Way Home', g: [
+            'v<<v<<<',
+            'v..v...',
+            'o>>o>>Y',
+            'v..v..^',
+            'v..R..^',
+            '>>>>>>^'], b: 'r0,6 y0,2+5,3'
         },
         {
-          n: 'Two Forks', g: [
-            'R<o>>G',
-            '..^...',
-            '..^...',
-            'U<<o>Y',
-            '...^..',
-            '...^..'], b: 'g2,2 y5,3'
+          n: 'Reverse Gear', g: [
+            '.v.v...',
+            '.v.v...',
+            '.v.v...',
+            'Ro===>v',
+            '.v....v',
+            '.G<<<<<'], b: 'r0,1 g0,3+5,4'
         },
         {
-          n: 'Over the Top', g: [
-            'R====Y',
-            '..^...',
-            '..^...',
-            '..^...',
-            '..^...'], b: 'r0,1 y4,2'
+          n: 'Follow the Leader', g: [
+            '....Y...',
+            '....^...',
+            '>>>oo>>G',
+            '...v^..^',
+            '...v^..^',
+            '...v^..^',
+            '>>>>>>>^'], S: { '2,4': '<' }, b: 'g2,0+4,3 y5,4 g6,0'
         },
         {
-          n: 'Three Ways', g: [
-            '....G.',
-            '....^.',
-            '>>>>oY',
-            '....v.',
-            '....v.',
-            '....R.'], b: 'y2,0 r2,3'
+          n: 'Chute Bridge', S: { '2,3': '>' }, X: { '1,3': 'v', '1,5': '<', '3,3': '^', '3,6': '>' }, g: [
+            '....R...',
+            '...1^1..',
+            '>>>oo>>G',
+            '...2^.2^',
+            '....^...',
+            '....^...'], b: 'g2,0 r5,4'
         },
         {
-          n: 'Back Up', g: [
-            '....U',
-            '....^',
-            'R===o',
-            '..^.v',
-            '..^.G',
-            '..^..'], b: 'u2,3 r5,2'
+          n: 'Punch Out', X: { '1,4': 'v' }, g: [
+            '...R..v',
+            '...^p.v',
+            'Y<<o<<<',
+            '^..^v..',
+            '^..^v..',
+            '^..^v..',
+            '^<<<<..'], b: 'y0,6+6,2 r5,3'
         },
         {
-          n: 'Up or Down', g: [
-            '..Y.....',
-            '..|.....',
-            '>>|<<<<<',
-            '..|.....',
-            '..R.....'], b: 'y2,0 r2,7'
+          n: 'Twin Bins', g: [
+            '.....v..',
+            '.....v..',
+            '.....v..',
+            '>>>o>o>R',
+            '...v.v..',
+            '...v.G..',
+            '...>>>>R'], b: 'g0,5 r3,0+6,4'
         },
         {
-          n: 'Two Turns', g: [
-            'G.....',
-            '^.....',
-            'o<<o>Y',
-            'v..^..',
-            'U..^..',
-            '...^..'], b: 'y3,3 u5,3'
+          n: 'Side Door', g: [
+            '....v...',
+            '....v...',
+            '....v...',
+            '>>>ooG<<',
+            '...vv..^',
+            '...vY..^',
+            '...>>>>^'], b: 'g3,0+6,4 y0,4'
         },
         {
-          n: 'Winding Belts', g: [
-            '>===v',
-            '|...|',
-            '|...|',
-            '^...v',
-            '^...G'], b: 'g4,0'
+          n: 'Dead End', g: [
+            '...R...',
+            'v<<o<<<',
+            'Yx<o<<<',
+            '^..v...',
+            '^..v...',
+            '^<<<...'], b: 'r1,6 y2,6+5,2'
         },
         {
-          n: 'Crossroads', g: [
-            '..Y...',
-            '..^...',
-            '>>o>>G',
-            '..^...',
-            '..^...',
-            '..^...',
-            '..^...'], b: 'g2,0 y6,2'
+          n: 'Swing Gate', g: [
+            '...v...',
+            '...v...',
+            '...v...',
+            '.┌─┴─┐.',
+            '.│...│.',
+            '.│.G<oY',
+            '.│.│.^.',
+            '.└─┘.^.'], S: { '5,5': '^' }, b: 'g0,3+7,2 y7,5'
         },
         {
-          n: 'Side Step', g: [
-            'R====G',
-            '..^...',
-            '..^...',
-            'Y<o...',
-            '..^...',
-            '..^...',
-            '..^...'], b: 'r2,2 y4,2 g6,2'
+          n: 'Domino', S: { '1,3': '<', '5,3': 'v', '5,4': '^' }, g: [
+            '...R....',
+            'v<<o<<<<',
+            'Y..o<<<<',
+            '^..v....',
+            '^..v....',
+            '^<<oo<<<',
+            '...vv...',
+            '...G<...'], b: 'r1,7 y2,7+4,0 g5,7'
         },
       ],
-      // ---- Tuesday: three bags, gray slides, a first pusher
+      // ---- Tuesday: bigger fixed-setting puzzles (3-4 bags, 3-9 pieces): rings of rotators, lanes, slides and chutes, and a
+      //      pusher line. Two deductions deep; still no mid-run flips.
       [
         {
-          n: 'Level Six', src: 'original level 6 screenshot', g: [
-            '...p....',
-            '>=====>Y',
-            '^..|....',
-            '^..|....',
-            '^..O....'], b: 'y2,0 o4,0'
+          n: 'Exit Order', X: { '3,2': '>' }, g: [
+            '...v...',
+            '...v...',
+            '...v...',
+            '..pv>>v',
+            '>>>v..v',
+            '.G<o..v',
+            '...v..v',
+            '..pv>Rv',
+            '......G'], b: 'g0,3+3,5 r4,0'
         },
         {
-          n: 'Slide Down', g: [
-            '...Y...',
-            '>>>o──┐',
-            '...│..│',
-            '...│..│',
-            '...R..G'], b: 'g1,2 r1,0'
+          n: 'Up and Over', S: { '1,1': '<', '5,1': 'v' }, g: [
+            '.G...1.',
+            '.o<<<oY',
+            '.v...|.',
+            '.v...|.',
+            '.v...|.',
+            'Ro>>>o.',
+            '.1.....'], b: 'r5,2 r2,1 g1,4'
         },
         {
-          n: 'Fast Lane', g: [
-            '.┌───┐.',
-            '.│...│.',
-            '.^...│.',
+          n: 'Corner Pocket', S: { '1,5': '^' }, g: [
+            '.R.....',
+            '.o<<<o1',
+            '.│...^.',
+            '.│...^.',
+            '.│...^.',
+            'Yo<<<o1',
+            '.G...R.'], b: 'g1,4 r4,5 g5,4'
+        },
+        {
+          n: 'Purple Parade', S: { '1,1': '<', '5,1': '<' }, g: [
+            '.1...Y.',
+            '.o>>>oR',
             '.^...v.',
             '.^...v.',
-            'R=====G'], b: 'g2,1 r4,1'
+            '.^...v.',
+            '.o<<<o1',
+            '.R...U.'], b: 'r1,2 u4,1 u2,5 u5,4'
         },
         {
-          n: 'Merge', g: [
-            '>>>>>┐.Y..',
-            '.....│.^..',
-            '.....└>o>G',
-            '......^v..',
-            '......^R..'], b: 'r4,6 g0,2 y0,0'
+          n: 'Back Channel', S: { '5,5': 'v' }, g: [
+            '.Y...G.',
+            'Go>>>o1',
+            '.^...v.',
+            '.^...v.',
+            '.^...v.',
+            '.o===o.',
+            '.1.....'], b: 'g1,2 y4,1 g2,5'
         },
         {
-          n: 'Pusher', g: [
-            '.....p..',
-            '>>>>>>>Y',
-            '.....v..',
-            '.....G..'], b: 'g1,4 y1,2 g1,0'
+          n: 'Slide Home', g: [
+            '.R.....',
+            'Yo<<<o1',
+            '.v...│.',
+            '.v...│.',
+            '.v...│.',
+            '.o>>>oG',
+            '.1.....'], b: 'y2,1 y1,4 g5,2'
         },
         {
-          n: 'Drop Off', g: [
-            '>>o>o>v',
-            '^.v.v.v',
-            '^.R.G.Y',
-            '^......'], b: 'r0,1 g1,0 y3,0'
+          n: 'Long Drop', S: { '1,1': '<', '1,5': '^', '5,1': 'v', '9,1': '<', '9,5': 'v' }, g: [
+            '.1.....',
+            '.o>>>oR',
+            '.^...|.',
+            '.^...|.',
+            '.^...|.',
+            'Yo───o.',
+            '.│...^.',
+            '.│...^.',
+            '.│...^.',
+            '.o───o.',
+            '.....1.'], b: 'r1,2 y4,1 r8,5'
         },
         {
-          n: 'Two Pushers', g: [
-            '...G....',
-            '...^.p..',
-            '>>>>>>>Y',
-            '...p.v..',
-            '.....R..'], b: 'r2,4 g2,2 y2,0'
+          n: 'Round the Block', S: { '1,1': '<', '5,1': '<', '9,1': 'v' }, g: [
+            '.R.....',
+            '.o===o.',
+            '.v...|.',
+            '.v...|.',
+            '.v...|.',
+            '.o===o.',
+            '.v...^.',
+            '.v...^.',
+            '.v...^.',
+            'Yo>>>oG',
+            '.R.....'], b: 'r2,1+5,2 y6,1 r8,5 g9,2'
         },
         {
-          n: 'Gray Arms', g: [
-            '.┌─o─┐.',
-            '.│.^.│.',
-            '.│.^.│.',
-            '.│.^.│.',
-            '.R.^.G.'], b: 'g2,3 r4,3'
+          n: 'Keep Climbing', S: { '1,1': '^', '1,5': '^', '5,1': '<', '9,1': '<', '9,5': '>' }, g: [
+            '.......',
+            '.o>>>oG',
+            '.|...v.',
+            '.|...v.',
+            '.|...v.',
+            '.o>>>oG',
+            '.|...|.',
+            '.|...|.',
+            '.|...|.',
+            '.o<<<o.',
+            '.....R.'], b: 'g1,2 r5,2 g9,4+4,1'
         },
         {
-          n: 'Shuttle', g: [
-            '..G....',
-            '>>|....',
-            '..|....',
-            '..|<<<<',
-            '..R....'], b: 'g1,0 r3,6'
-        },
-        {
-          n: 'Three Feeds', g: [
-            '.v.....',
-            '.v.....',
-            '.v...v.',
-            '.v...v.',
-            '.└─v─┘.',
-            '...v...',
-            'Y<<o>>G',
-            '...v...',
-            '...R...'], b: 'y0,1 g2,5 r5,3'
+          n: 'Second Yellow', S: { '1,1': '^', '1,5': '^', '5,1': 'v', '9,5': 'v' }, g: [
+            '.......',
+            '1o<<<oR',
+            '.v...^.',
+            '.v...^.',
+            '.v...^.',
+            'Yo>>>o1',
+            '.....v.',
+            '.....v.',
+            '.....v.',
+            'Go<<<o.',
+            '.Y.....'], b: 'g6,5 y5,2 r4,5'
         },
       ],
       // ---- Wednesday: directors at T-junctions, pushers, first chutes
@@ -5008,6 +5278,176 @@
             '.v....v.',
             '.R....Y.'], t: '2,0:guryg'
         },
+        {
+          n: 'Hold It', bounces: 2, g: [
+            '......R...',
+            '.....x^...',
+            '>>>>>oo<<<',
+            '.....vv...',
+            '.....YG...'], t: '2,9:gr', b: 'r2,4 y2,0 g2,8'
+        },
+        {
+          n: 'Hazard Lane', g: [
+            '..┌─────Y',
+            '..^..a...',
+            '>>o>>>...',
+            '..v..v...',
+            '..R..G...'], t: '2,0:gyrgy'
+        },
+        {
+          n: 'Chute Crossing', g: [
+            '....v....',
+            '....v....',
+            '.1──┴──2.',
+            '.........',
+            'U<o>Y<o>G',
+            '..2...1..'], t: '0,4:uygyg'
+        },
+        {
+          n: 'Staircase', g: [
+            '..v......',
+            '..v......',
+            '.R┴─┐....',
+            '....│....',
+            '...G┴─┐..',
+            '......│..',
+            '.....Y┴O.'], t: '0,2:ygrog'
+        },
+        {
+          n: 'Switchback', g: [
+            '.G...U.',
+            '>>>>>>v',
+            '.p.p.pv',
+            'v<<<<<<',
+            'v..R...',
+            '>>>>>>Y'], X: { '2,1': '^', '2,3': 'v', '2,5': '^' }, t: '1,0:gruygr'
+        },
+        {
+          n: 'Hazard Crossing', g: [
+            '....v....',
+            '...pvG...',
+            '..p.v....',
+            '>>>>o>>>Y',
+            '..R.v....',
+            '...avU...'], t: ['0,4:gyuy', '3,0:ryu']
+        },
+        {
+          n: 'Gray Fork', g: [
+            '....┌─R',
+            '.p..│..',
+            '>>──┤..',
+            '.v..│..',
+            '.U.Y┴─G'], t: '2,0:ruygy'
+        },
+        {
+          n: 'Pusher Gate', g: [
+            '.p.v.p.',
+            'R=====G',
+            '.v...v.',
+            'Y┴O.U┴N'], t: '0,3:ryguon'
+        },
+        {
+          n: 'Three Forks', g: [
+            '...v...',
+            '...v...',
+            '.┌─o─┐.',
+            '.│.│.│.',
+            'R┴G┴Y┴U'], t: '0,3:rgyugy'
+        },
+        {
+          n: 'Twin Lifts', g: [
+            '..R..Y.',
+            '..|..|.',
+            '.p|>>|.',
+            '>>|..|.',
+            '..|..|.',
+            '..G..U.'], X: { '2,1': '>' }, t: '3,0:ryguyr'
+        },
+        {
+          n: 'Horseshoe', g: [
+            '..p....',
+            '.>>>>v.',
+            '.^R.Yvp',
+            '>^...v.',
+            '....Gv.',
+            'O<<<<<.',
+            '....p..'], t: '3,0:rgyorg'
+        },
+        {
+          n: 'Sorting Belt', g: [
+            '..G.v.U..',
+            '..^.vp^..',
+            'R=======Y',
+            '..p..vp..',
+            '.....O...'], X: { '1,5': 'v', '3,6': '^' }, t: '0,4:rgyuor'
+        },
+        {
+          n: 'Holding Yard', bounces: 2, g: [
+            '...xv....',
+            '>>>ov<<<<',
+            '...Yv....',
+            '..R─┴─G..'], t: '0,4:gr', b: 'g1,0 r1,8 y1,2'
+        },
+        {
+          n: 'Mail Slots', g: [
+            '..p.p.p..',
+            '>>>>>>>>R',
+            '..1.2.3..',
+            '.........',
+            'Y3.G1.U2.'], t: '1,0:gyurgu'
+        },
+        {
+          n: 'Shuttle Bay', g: [
+            '.v...v.',
+            'Yvp..v.',
+            '.v..pvU',
+            'R=====G'], X: { '2,4': '>' }, t: ['0,1:ryg', '0,5:gur']
+        },
+        {
+          n: 'Tuning Fork', g: [
+            'RvG',
+            '|v|',
+            '|┴|',
+            '|.|',
+            'Y.U'], t: '0,1:rgyuyg'
+        },
+        {
+          n: 'Elevator', g: [
+            '...R...',
+            '..p|Y..',
+            '..U|p..',
+            '>>>|...',
+            '..p|O..',
+            '..N|p..',
+            '...G...'], X: { '4,2': '>' }, t: '3,0:ryuongy'
+        },
+        {
+          n: 'Hazard Bypass', g: [
+            '..R......',
+            '..^..a...',
+            '>>o>>>...',
+            '..1..O..Y',
+            '.......1o',
+            '........G'], t: '2,0:roygrg'
+        },
+        {
+          n: 'Swap Shop', g: [
+            '.v.....v.',
+            'NoO....v.',
+            '.1.....2.',
+            '.........',
+            '.2.....1.',
+            'R┴G...Y┴U'], t: ['0,1:ynoun', '0,7:rgrg']
+        },
+        {
+          n: 'Switch Tracks', g: [
+            '.v...v.',
+            'pv1..v.',
+            '.v..2vp',
+            '.v2.1v.',
+            '.v...v.',
+            'R┴G.Y┴U'], X: { '3,4': '>', '2,4': '<' }, t: ['0,1:rgyu', '0,5:yurg']
+        },
       ],
       // ---- Saturday: several trains and pieces that interact
       [
@@ -5109,6 +5549,181 @@
             '...pv>>>U',
             '....v....',
             '....O....'], X: { '2,5': '<', '3,3': '>', '5,5': '<', '6,3': '>' }, t: '0,4:gyruoyg'
+        },
+        {
+          n: 'Chute Exchange', g: [
+            '.v.......',
+            '.v.....Y.',
+            'Ro>1..2oG',
+            '.v.......',
+            '.2.....1.',
+            '......UoO'], t: '0,1:rygouyg'
+        },
+        {
+          n: 'Cross Traffic', g: [
+            '....v....',
+            '....v....',
+            '....v..G.',
+            '....v.p^.',
+            '>>>>o>>>R',
+            '....v.vp.',
+            '...pvOY..',
+            '....v....',
+            '....U....'], X: { '3,6': 'v', '5,7': '^' }, t: ['0,4:gyoru', '4,0:yrgo']
+        },
+        {
+          n: 'Hairpin Holds', bounces: 3, g: [
+            '..x.v.x..',
+            '>>o>v<o<<',
+            '....v....',
+            '....v....',
+            '...R┴G...'], t: '0,4:rgr', b: 'r1,0 g1,8 r1,1'
+        },
+        {
+          n: 'Slide City', g: [
+            '....v....',
+            '....v....',
+            '.┌──┴──┐.',
+            '.│.....│.',
+            '.│...1<oY',
+            'R┴G....v.',
+            '...1O..U.'], t: '0,4:rygouyg'
+        },
+        {
+          n: 'Lane Swap', g: [
+            '..p.v.p..',
+            'R=======G',
+            '..1...2..',
+            '..2...1..',
+            'Y=======U',
+            '..p.^.p..'], X: { '2,2': '^', '2,6': '^', '3,2': 'v', '3,6': 'v' }, t: ['0,4:ruyg', '5,4:gyur']
+        },
+        {
+          n: 'Gatekeeper', g: [
+            '.G......',
+            '.^..a...',
+            '>o>>>.>Y',
+            '.v.UO.^.',
+            '.>>>>>^.',
+            '...p....'], t: '2,0:gyouyg'
+        },
+        {
+          n: 'Two Towers', g: [
+            'R┬Y.G┬U',
+            '.|...|.',
+            '>|...|<',
+            '.|...|.',
+            '.O...N.'], t: ['2,0:royro', '2,6:gnugu']
+        },
+        {
+          n: 'Two Way Street', g: [
+            '..p......',
+            '>>>>>>>>R',
+            '.Yv.^....',
+            'G<<<<<<<<',
+            '.p..p....'], t: ['1,0:rgyrg', '3,8:rgygr']
+        },
+        {
+          n: 'Waterfall', g: [
+            '...v...',
+            '...v...',
+            'R<<o>>G',
+            '...v...',
+            'Y<<o>>U',
+            '...v...',
+            'O<<o>>N'], t: '0,3:rgyuonug'
+        },
+        {
+          n: 'Turntable', g: [
+            '...v...',
+            'R..v..G',
+            '├=====┤',
+            'Y.....U'], t: '0,3:rgyuyg', b: 'u2,2'
+        },
+        {
+          n: 'Chute Lane', g: [
+            '....v....',
+            '1=======2',
+            '.........',
+            '.RoG.Y┬U.',
+            '..2...1..'], t: '0,4:ryguyr'
+        },
+        {
+          n: 'Escalator', g: [
+            '.p.......',
+            '>>vY.....',
+            '.R>>vp...',
+            '...p>>vO.',
+            '.....U>>G',
+            '.......p.'], X: { '3,3': '^', '2,5': 'v' }, t: '1,0:ryuogr'
+        },
+        {
+          n: 'Pusher Relay', g: [
+            '...p...U.',
+            '>>>>>>>>R',
+            '...│..Yp.',
+            '...└──>>G',
+            '......p..'], X: { '2,7': '^' }, t: '1,0:rugyrg'
+        },
+        {
+          n: 'Wye', g: [
+            '....v....',
+            '.R..v..Y.',
+            '.├──┴──┤.',
+            '.G.....U.'], t: '0,4:rgyuyrg'
+        },
+        {
+          n: 'Crossfire', g: [
+            '...R┬G...',
+            '....│....',
+            '>>>>o<<<<',
+            '....│....',
+            '...Y┴U...'], t: ['2,0:rygu', '2,8:guyr']
+        },
+        {
+          n: 'Mirror Yards', g: [
+            '.v.....v.',
+            '.v.....v.',
+            'Ro──Y──oG',
+            '.│.....│.',
+            'U┴O....N.'], t: ['0,1:ryuoyr', '0,7:gynyg']
+        },
+        {
+          n: 'Relay Stations', g: [
+            '.v.....Y.',
+            'Ro>1.2<o1',
+            '.v.....v.',
+            '.G.....U.',
+            '...2oN...',
+            '....O....'], t: '0,1:ryguonr'
+        },
+        {
+          n: 'Weaver', g: [
+            '....a....',
+            '>>o>>>o>Y',
+            '..v.O^U..',
+            '..>>>oG..',
+            '.....v...',
+            '.....R...'], t: '1,0:oyugry'
+        },
+        {
+          n: 'Double Fork', g: [
+            '...v...',
+            'R<<o>>G',
+            '...v...',
+            '>>>o>>Y',
+            '...v...',
+            '..U┴O..'], t: ['0,3:rgyuo', '3,0:yuoy']
+        },
+        {
+          n: 'Crossbar', g: [
+            '....p....',
+            '>>>>>>>>R',
+            '....|....',
+            '...p|U...',
+            '....|....',
+            'G<<<<<<<<',
+            '....p....'], t: ['1,0:rgug', '5,8:grur']
         },
       ],
       // ---- Sunday: the biggest boards, long trains, everything at once
@@ -5216,6 +5831,208 @@
             '..Y.3.G..',
             '....v....',
             '....O....'], t: '0,4:uygroyr'
+        },
+        {
+          n: 'Grand Central', g: [
+            '....v....',
+            '....v....',
+            '.┌──┴──┐.',
+            '.│.....│.',
+            'Ro>1.2<oG',
+            '.v.....v.',
+            '.Y.....U.',
+            '...2.1...',
+            '...N.O...'], t: '0,4:rnyguoryg'
+        },
+        {
+          n: 'Pusher Highway', g: [
+            '..v...v..',
+            '..v...v..',
+            '.Yv.p.vO.',
+            'R=======G',
+            '.p..v..p.',
+            '....U....'], t: ['0,2:ryguog', '0,6:goyrug']
+        },
+        {
+          n: 'Slide Labyrinth', g: [
+            '....v....',
+            '...pvN...',
+            '.┌──┴──┐.',
+            '.│.....│.',
+            'R┴─┐.┌─┴U',
+            '...│.│...',
+            '..G┴Y┴O..'], t: '0,4:rnguyoyrg'
+        },
+        {
+          n: 'Hazard Field', g: [
+            '....v....',
+            '...pvG...',
+            '....v....',
+            '..p.v.YO.',
+            '>>>>o>>>.',
+            '..R.v.pa.',
+            '....1....',
+            'U1.......'], t: ['0,4:gyougo', '4,0:ryuoy']
+        },
+        {
+          n: 'Racetrack', g: [
+            '..p...p..',
+            '>>>>o>>>v',
+            '..R.v.Y.v',
+            '....v...v',
+            '...Gv.U.v',
+            'O<<<<<<<<',
+            '...p..p..'], t: '1,0:ryguoryg', b: 'o3,8'
+        },
+        {
+          n: 'Tower of Tees', g: [
+            '...R┬G...',
+            '....|....',
+            '....|<<<<',
+            '....|....',
+            '>>>>|....',
+            '....|....',
+            '...p|O...',
+            '....|....',
+            '...Y┴U...'], t: ['4,0:rgyuo', '2,8:uyogr']
+        },
+        {
+          n: 'Chute Web', g: [
+            '....v....',
+            '....v....',
+            '..1<o>2..',
+            '....v....',
+            '.Y..v..O.',
+            '.├2R┴G1┤.',
+            '.U.....N.'], X: { '5,2': '<', '5,6': '>' }, t: '0,4:ryuognrgo'
+        },
+        {
+          n: 'Interchange', g: [
+            '...RNG...',
+            '...^|^...',
+            '>>>o|o<<<',
+            '...v|v...',
+            '...YOU...'], t: ['2,0:rynoyr', '2,8:gunogu']
+        },
+        {
+          n: 'Freight Yard', g: [
+            '.v..v..v.',
+            '.v..v..v.',
+            '.o>>v<<o.',
+            '.v..v..v.',
+            'R┴GN┴OY┴U'], t: ['0,1:rgno', '0,4:n', '0,7:yuoy']
+        },
+        {
+          n: 'Switch Lanes', g: [
+            '...p.....',
+            '>>>>>>>>R',
+            '.p.v....^',
+            'G<<<<<<<<',
+            '.v.....^p',
+            '>>>>>>>>Y',
+            '.......p.'], X: { '2,1': 'v', '4,8': '^' }, t: ['1,0:rgy', '3,8:gry', '5,0:ygy']
+        },
+        {
+          n: 'Overpass', g: [
+            '....v....',
+            '...pvN...',
+            '....1....',
+            '..p...U..',
+            '>>>>>>>>Y',
+            '..R...p..',
+            '....1....',
+            '....v....',
+            '...G┴O...'], t: ['0,4:ngogn', '4,0:ruyry']
+        },
+        {
+          n: 'Spiral', g: [
+            '.......R.',
+            '>──────┤.',
+            '.....G.│.',
+            '.┌───┤.│.',
+            '.│...│.│.',
+            '.│..U┴O│.',
+            '.│.....│.',
+            '.├─────┴N',
+            '.Y.......'], t: '1,0:rngyuoryg'
+        },
+        {
+          n: 'Gauntlet Run', g: [
+            '..v......',
+            '..v......',
+            '..vUpO...',
+            'R=======G',
+            '...pYa^..',
+            '......^..',
+            '......^..'], X: { '4,5': '^' }, t: ['0,2:ruyoruy', '6,6:gogog']
+        },
+        {
+          n: 'Gridlock', g: [
+            '..R...v..',
+            '..^...v..',
+            '>>o===o>G',
+            '..|...|..',
+            '..|...|..',
+            '..|...|..',
+            'Y<o===o>O',
+            '..v...v..',
+            '..U...N..'], t: ['2,0:rgyuon', '0,6:gonuyr']
+        },
+        {
+          n: 'Express and Local', g: [
+            '....v....',
+            '....vpY..',
+            '┌───┴>>>v',
+            '│....Up.v',
+            '│.......v',
+            '│...R...v',
+            '└───┤...v',
+            '....O...G'], X: { '1,5': 'v' }, t: '0,4:rgyuoygr'
+        },
+        {
+          n: 'Chute Chain', g: [
+            '.v.....O.',
+            'Go>1..1oU',
+            '.v.....v.',
+            '.Y.....2.',
+            '.........',
+            'Ro2......',
+            '.N.......'], t: '0,1:goyurnyr'
+        },
+        {
+          n: 'Double Crossing', g: [
+            '..v...v..',
+            '..v.p.v..',
+            '>>o>>>o>Y',
+            '..v.U.v..',
+            '..R...G..'], t: ['2,0:ryug', '0,2:rgu', '0,6:ygy']
+        },
+        {
+          n: 'Assembly Line', g: [
+            '....v....',
+            '...Gv....',
+            '...^vp..O',
+            '>>>o>>>>>',
+            '...v.U..a',
+            '...Y.....'], X: { '2,5': 'v' }, t: ['3,0:gyuoyu', '0,4:uouo']
+        },
+        {
+          n: 'Lock and Key', g: [
+            '.G.....U.',
+            '.^.....^.',
+            '>o=====o<',
+            '.v.....v.',
+            '.Y.....R.'], t: ['2,0:gruyr', '2,8:ugyrg']
+        },
+        {
+          n: 'Sorting Office', g: [
+            'U2..v....',
+            '...pv1...',
+            '....v....',
+            '...2vp...',
+            '....v....',
+            '....v...1',
+            '...R┴G..O'], t: '0,4:ourgoru'
         },
       ],
     ];
@@ -6150,6 +6967,785 @@
     $('#dailyLegend').innerHTML = LEGEND;
     GAMES.filter(g => !g.unl && !g.broken).forEach(g => { renderTop(g.id); renderHintBtn(g.id); renderResult(g.id); });
     renderHub(); renderStreak();
+    // ================= FREE GAMES: classic-style arcade games, separate from the daily puzzles =================
+    // Each game registers itself with registerArcade({ id, name, icon, blurb, rules, build(api) }).
+    // The shell gives it a view (top bar, HUD, canvas area, touch pad, rules below) and routes keys and pausing.
+    const ARC = [];
+    const arcData = id => ((store.arc ??= {})[id] ??= { best: 0, played: 0 });
+    let arcCur = null; // controller of the arcade game on screen
+    const ink = '#272052';
+    // rounded rectangle with the site's ink outline
+    const rrect = (cx, x, y, w, h, r, fill, stroke = ink, lw = 2) => {
+      cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath();
+      if (fill) { cx.fillStyle = fill; cx.fill(); }
+      if (stroke && lw) { cx.lineWidth = lw; cx.strokeStyle = stroke; cx.stroke(); }
+    };
+    // a canvas that keeps a fixed logical size, scaled crisply to its box
+    const makeCanvas = (parent, W, H, label) => {
+      const cv = document.createElement('canvas'); cv.className = 'arccv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', label);
+      parent.append(cv);
+      const cx = cv.getContext('2d');
+      const fit = () => { const dpr = Math.min(3, window.devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      fit(); cv.style.aspectRatio = `${W} / ${H}`;
+      return { cv, cx, fit };
+    };
+    const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const registerArcade = def => ARC.push(def);
+    const arcView = def => {
+      const sec = document.createElement('section');
+      sec.className = 'view arcview'; sec.id = `v-arc-${def.id}`; sec.hidden = true; sec.setAttribute('aria-labelledby', `arc-${def.id}H`);
+      sec.innerHTML = `<div class="gtop"><button type="button" class="back" aria-label="Back to Free Games"><span class="arr" aria-hidden="true">←</span><span class="blabel">Free Games</span></button><span class="lvlchip">Best <b class="arcbest">0</b></span></div>
+    <div><p class="tag">Free game</p><h2 id="arc-${def.id}H" tabindex="-1">${def.name}</h2></div>
+    <div class="board arcboard"><div class="archud" aria-live="off"></div><div class="arcstage"></div><div class="arcpad"></div><p class="status arcstatus" role="status"></p>
+      <div class="actions"><button type="button" class="btn arcpause">⏸ Pause</button><button type="button" class="btn arcnew">↺ New game</button></div></div>
+    <div class="howto"><h3>How to play</h3><div class="rules">${def.rules}</div></div>`;
+      $('#main').append(sec);
+      $('.back', sec).addEventListener('click', () => show('free'));
+      const api = {
+        sec, stage: $('.arcstage', sec), pad: $('.arcpad', sec), hud: $('.archud', sec),
+        say: (m, cls = '') => { const s = $('.arcstatus', sec); s.textContent = m; s.className = `status arcstatus ${cls}`; },
+        best: () => arcData(def.id).best,
+        // record a finished game; returns true for a new best
+        over: score => { const d = arcData(def.id); d.played++; const nb = score > d.best; if (nb) d.best = score; save(); $('.arcbest', sec).textContent = d.best; renderFree(); return nb; },
+        setPauseLabel: t => { $('.arcpause', sec).textContent = t; },
+        // touch/mouse button that repeats while held, like a key
+        padBtn: (label, aria, key, cls = '') => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = `padbtn ${cls}`; b.innerHTML = label; b.setAttribute('aria-label', aria);
+          const down = e => { e.preventDefault(); b.setPointerCapture?.(e.pointerId); b.classList.add('on'); ctl.key(key, true); };
+          const up = e => { if (!b.classList.contains('on')) return; e.preventDefault?.(); b.classList.remove('on'); ctl.key(key, false); };
+          b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
+          b.addEventListener('contextmenu', e => e.preventDefault());
+          return b;
+        },
+      };
+      const ctl = def.build(api);
+      $('.arcbest', sec).textContent = arcData(def.id).best;
+      $('.arcpause', sec).addEventListener('click', () => ctl.togglePause());
+      $('.arcnew', sec).addEventListener('click', () => ctl.newGame());
+      def.ctl = ctl;
+    };
+    const renderFree = () => {
+      const box = $('#freeGames'); if (!box) return; box.innerHTML = '';
+      ARC.forEach((g, i) => {
+        const b = document.createElement('button'), d = arcData(g.id);
+        b.type = 'button'; b.className = 'gcard'; b.style.setProperty('--cc', ['#ff9eb0', '#7fd4ff', '#9be38c'][i % 3]);
+        b.innerHTML = `<span class="nm"><span class="ico" aria-hidden="true">${g.icon}</span><span class="ttl">${g.name}</span></span><span class="st">${g.blurb}</span><span class="st">${d.played ? `Best ${d.best} · played ${d.played}` : 'Not played yet'}</span><span class="play">Play</span>`;
+        b.addEventListener('click', () => show(`arc-${g.id}`));
+        box.append(b);
+      });
+    };
+    // keys go to the arcade game on screen; arrows and space don't scroll the page while it is
+    const ARC_KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'down', ArrowUp: 'up', KeyZ: 'a', KeyX: 'b', Space: 'up', KeyP: 'pause', Escape: 'pause', ShiftLeft: 'b', ShiftRight: 'b', KeyA: 'left', KeyD: 'right', KeyS: 'down', KeyW: 'up' };
+    const arcKey = (e, down) => {
+      if (!arcCur || e.altKey || e.ctrlKey || e.metaKey) return;
+      const k = ARC_KEYS[e.code]; if (!k) return;
+      const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+      if ((t?.tagName === 'BUTTON' || t?.tagName === 'A') && (e.code === 'Space' || e.code === 'Enter') && !t.classList.contains('padbtn')) return; // let buttons work
+      e.preventDefault();
+      if (k === 'pause') { if (down && !e.repeat) arcCur.togglePause(); return; }
+      if (down && e.repeat) return;
+      arcCur.key(k, down);
+    };
+    document.addEventListener('keydown', e => arcKey(e, true));
+    document.addEventListener('keyup', e => arcKey(e, false));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) arcCur?.autoPause(); });
+    window.addEventListener('blur', () => arcCur?.releaseKeys?.());
+    // called from show(): pause the game being left, wake the one being shown
+    const arcOnShow = v => {
+      const id = v.startsWith('arc-') ? v.slice(4) : null;
+      const next = id ? ARC.find(g => g.id === id)?.ctl ?? null : null;
+      if (arcCur && arcCur !== next) { arcCur.autoPause(); arcCur.releaseKeys?.(); }
+      arcCur = next;
+      if (next) {
+        next.shown(); arcTutor(id);
+        // on short screens, bring the whole board (stage plus buttons) into view
+        const bd = $(`#v-arc-${id} .arcboard`); if (bd && bd.getBoundingClientRect().bottom > innerHeight) bd.scrollIntoView({ block: 'start' });
+      }
+      if (v === 'free') renderFree();
+    };
+    // first visit: the same tutorial pop-up the puzzles use
+    const arcTutor = id => {
+      const g = ARC.find(x => x.id === id), t = tut();
+      if (!g || (t.a ??= {})[id] || dlg.open) return;
+      const steps = (g.tutorial ?? [{ title: `How to play ${g.name}`, html: g.rules }]).map(s => ({ ...s, tag: `${g.icon} ${g.name}` }));
+      arcCur?.autoPause();
+      openTut(steps, () => { t.a[id] = true; save(); });
+    };
+
+    // ----- Block Drop: falling-block puzzle with classic rules (10×20 well, one-piece preview, no hold, no ghost, no hard drop) -----
+    registerArcade({
+      id: 'blocks', name: 'Block Drop', icon: '🟦', blurb: 'Fit falling blocks into full lines',
+      rules: `<p>Pieces made of four blocks fall into the well. Move and turn them so they fill whole rows; a full row clears. Clear four rows at once for the big score.</p>
+    <p><b>Keys:</b> ← → move, ↓ drop faster, ↑ or X turn clockwise, Z turn counter-clockwise, P pause. On a phone, use the buttons under the well.</p>
+    <p>Every 10 rows the level goes up and pieces fall faster. Points per clear: 1 row 40, 2 rows 100, 3 rows 300, 4 rows 1,200, times the level plus one. Pushing a piece down also scores a point a row. The game ends when the stack reaches the top.</p>`,
+      tutorial: [
+        { title: 'Welcome to Block Drop', html: 'Blocks fall one at a time. <b>Move</b> them left and right and <b>turn</b> them to fill whole rows. Full rows clear away.' },
+        { title: 'Controls', html: '<b>← →</b> move, <b>↓</b> fall faster, <b>↑</b> or <b>X</b> turn clockwise, <b>Z</b> turn the other way, <b>P</b> pause. On a phone, use the big buttons under the well.' },
+        { title: 'Scoring', html: 'Clear several rows at once for more points: four at once scores 1,200 × (level + 1). Every 10 rows the level rises and the pieces speed up. Pick a starting level to begin.' },
+      ],
+      build(api) {
+        const COLS = 10, ROWS = 20, CS = 24, W = COLS * CS, H = ROWS * CS;
+        const PIECES = { // block offsets per rotation (classic arcade-style rotation, no wall kicks)
+          I: [[[0, 1], [1, 1], [2, 1], [3, 1]], [[2, 0], [2, 1], [2, 2], [2, 3]]],
+          O: [[[1, 0], [2, 0], [1, 1], [2, 1]]],
+          T: [[[0, 1], [1, 1], [2, 1], [1, 2]], [[1, 0], [0, 1], [1, 1], [1, 2]], [[1, 0], [0, 1], [1, 1], [2, 1]], [[1, 0], [1, 1], [2, 1], [1, 2]]],
+          S: [[[1, 1], [2, 1], [0, 2], [1, 2]], [[1, 0], [1, 1], [2, 1], [2, 2]]],
+          Z: [[[0, 1], [1, 1], [1, 2], [2, 2]], [[2, 0], [1, 1], [2, 1], [1, 2]]],
+          J: [[[0, 1], [1, 1], [2, 1], [2, 2]], [[1, 0], [1, 1], [0, 2], [1, 2]], [[0, 0], [0, 1], [1, 1], [2, 1]], [[1, 0], [2, 0], [1, 1], [1, 2]]],
+          L: [[[0, 1], [1, 1], [2, 1], [0, 2]], [[0, 0], [1, 0], [1, 1], [1, 2]], [[2, 0], [0, 1], [1, 1], [2, 1]], [[1, 0], [1, 1], [1, 2], [2, 2]]],
+        };
+        const KINDS = Object.keys(PIECES);
+        const COLOR = { I: '#4fc3ff', O: '#ffcb2e', T: '#b77bff', S: '#5fd47a', Z: '#ff5d6c', J: '#3f7bff', L: '#ff9a3c' };
+        // frames per row at 60 fps for each level (classic speed curve)
+        const GRAV = [48, 43, 38, 33, 28, 23, 18, 13, 8, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1];
+        const wrap = document.createElement('div'); wrap.className = 'bdwrap';
+        api.stage.append(wrap);
+        const { cv, cx } = makeCanvas(wrap, W, H, 'Block Drop well');
+        const side = document.createElement('div'); side.className = 'bdside';
+        side.innerHTML = `<div class="bdbox"><span>Next</span></div><div class="bdbox"><span>Score</span><b class="bds">0</b></div><div class="bdbox"><span>Rows</span><b class="bdl">0</b></div><div class="bdbox"><span>Level</span><b class="bdv">0</b></div>`;
+        wrap.append(side);
+        const nextC = makeCanvas($('.bdbox', side), 4 * 16 + 8, 3 * 16 + 8, 'Next piece');
+        const overlay = document.createElement('div'); overlay.className = 'arcover'; wrap.append(overlay);
+        // touch pad
+        [['⟲', 'Turn counter-clockwise', 'a'], ['◀', 'Move left', 'left'], ['▼', 'Drop faster', 'down'], ['▶', 'Move right', 'right'], ['⟳', 'Turn clockwise', 'up']].forEach(([l, a, k]) => api.pad.append(api.padBtn(l, a, k)));
+        let well, piece, next, phase = 'title', score, lines, level, startLevel = 0, held = {}, das = 0, dasDir = 0, fallT = 0, softRun = 0, clearing = null, are = 0, raf = 0, last = 0, prevKind = null;
+        const rand = () => { let k = KINDS[Math.floor(Math.random() * 7)]; if (k === prevKind) k = KINDS[Math.floor(Math.random() * 7)]; prevKind = k; return k; }; // one re-roll if it repeats, like the classic
+        const cells = (p, r = p.r, x = p.x, y = p.y) => PIECES[p.k][r % PIECES[p.k].length].map(([dx, dy]) => [x + dx, y + dy]);
+        const fits = (p, r, x, y) => cells(p, r, x, y).every(([cx2, cy2]) => cx2 >= 0 && cx2 < COLS && cy2 < ROWS && (cy2 < 0 || !well[cy2][cx2]));
+        const spawn = () => {
+          piece = { k: next, r: 0, x: 3, y: -1 }; next = rand(); drawNext();
+          if (!fits(piece, 0, 3, -1)) { gameOver(); return; }
+          fallT = 0; softRun = 0;
+        };
+        const hud = () => { $('.bds', side).textContent = score.toLocaleString(); $('.bdl', side).textContent = lines; $('.bdv', side).textContent = level; };
+        const newGame = () => {
+          well = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+          score = 0; lines = 0; level = startLevel; prevKind = null; next = rand(); clearing = null; are = 0; held = {};
+          phase = 'play'; overlay.hidden = true; hud(); spawn(); api.setPauseLabel('⏸ Pause'); api.say(`Level ${level}. Good luck!`);
+          loopStart();
+        };
+        const title = () => {
+          phase = 'title'; overlay.hidden = false;
+          overlay.innerHTML = `<div class="arccard"><h3>Block Drop</h3><p>Starting level</p><div class="lvlpick">${[...Array(10).keys()].map(i => `<button type="button" class="btn small${i === startLevel ? ' primary' : ''}" data-l="${i}" aria-pressed="${i === startLevel}">${i}</button>`).join('')}</div><button type="button" class="btn primary arcgo">▶ Start</button><p class="note">Best: ${api.best().toLocaleString()}</p></div>`;
+          $$('[data-l]', overlay).forEach(b => b.addEventListener('click', () => { startLevel = +b.dataset.l; title(); $(`[data-l="${startLevel}"]`, overlay).focus(); }));
+          $('.arcgo', overlay).addEventListener('click', newGame);
+          draw();
+        };
+        const gameOver = () => {
+          phase = 'over'; cancelAnimationFrame(raf);
+          const nb = api.over(score);
+          overlay.hidden = false;
+          overlay.innerHTML = `<div class="arccard"><h3>Game over</h3><p class="big">${score.toLocaleString()}</p><p>${lines} rows · level ${level}${nb ? ' · <b>New best!</b>' : ''}</p><button type="button" class="btn primary arcgo">↺ Play again</button></div>`;
+          $('.arcgo', overlay).addEventListener('click', title);
+          api.say(nb ? `Game over. New best score: ${score}!` : `Game over with ${score} points.`);
+          draw(); $('.arcgo', overlay).focus();
+        };
+        const lock = () => {
+          cells(piece).forEach(([x, y]) => { if (y >= 0) well[y][x] = piece.k; });
+          if (cells(piece).some(([, y]) => y < 0)) { piece = null; gameOver(); return; }
+          score += softRun; softRun = 0; piece = null;
+          const full = well.map((row, i) => (row.every(Boolean) ? i : -1)).filter(i => i >= 0);
+          if (full.length) { clearing = { rows: full, t: 0 }; } else are = 10;
+          hud();
+        };
+        const finishClear = () => {
+          const n = clearing.rows.length;
+          well = well.filter((_, i) => !clearing.rows.includes(i));
+          while (well.length < ROWS) well.unshift(Array(COLS).fill(null));
+          score += [0, 40, 100, 300, 1200][n] * (level + 1); lines += n;
+          const lv = Math.max(startLevel, Math.floor(lines / 10));
+          if (lv > level) { level = lv; api.say(`Level ${level}!`); } else if (n === 4) api.say('Four rows at once!');
+          clearing = null; are = 10; hud();
+        };
+        const tryMove = (dx, dy, dr = 0) => {
+          const r = (piece.r + dr + 4) % 4;
+          if (fits(piece, r, piece.x + dx, piece.y + dy)) { piece.x += dx; piece.y += dy; piece.r = r; return true; }
+          return false;
+        };
+        // one 60 Hz frame of game logic
+        const frame = () => {
+          if (phase !== 'play') return;
+          if (clearing) { if (++clearing.t >= (REDUCED_MOTION ? 8 : 20)) finishClear(); return; }
+          if (!piece) { if (--are <= 0) spawn(); return; }
+          // auto-repeat sideways: 16 frames, then every 6
+          const dir = held.left && !held.right ? -1 : held.right && !held.left ? 1 : 0;
+          if (dir !== dasDir) { dasDir = dir; das = 0; if (dir) tryMove(dir, 0); }
+          else if (dir) { das++; if (das >= 16 && (das - 16) % 6 === 0) tryMove(dir, 0); }
+          // gravity, or soft drop at one row every 2 frames
+          const soft = held.down;
+          fallT++;
+          const need = soft ? Math.min(2, GRAV[Math.min(level, 29)]) : GRAV[Math.min(level, 29)];
+          if (fallT >= need) {
+            fallT = 0;
+            if (tryMove(0, 1)) { if (soft) softRun++; } else lock();
+          }
+        };
+        const draw = () => {
+          cx.clearRect(0, 0, W, H);
+          cx.fillStyle = '#1f2147'; cx.fillRect(0, 0, W, H);
+          cx.strokeStyle = 'rgba(255,255,255,.05)'; cx.lineWidth = 1;
+          for (let x = 1; x < COLS; x++) { cx.beginPath(); cx.moveTo(x * CS + 0.5, 0); cx.lineTo(x * CS + 0.5, H); cx.stroke(); }
+          for (let y = 1; y < ROWS; y++) { cx.beginPath(); cx.moveTo(0, y * CS + 0.5); cx.lineTo(W, y * CS + 0.5); cx.stroke(); }
+          const flash = clearing && Math.floor(clearing.t / 4) % 2 === 0;
+          if (well) well.forEach((row, y) => row.forEach((k, x) => { if (k) block(cx, x * CS, y * CS, CS, clearing?.rows.includes(y) ? (flash ? '#ffffff' : COLOR[k]) : COLOR[k]); }));
+          if (piece) cells(piece).forEach(([x, y]) => { if (y >= 0) block(cx, x * CS, y * CS, CS, COLOR[piece.k]); });
+          if (phase === 'paused') { cx.fillStyle = 'rgba(20,18,50,.82)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#fff'; cx.font = '700 26px Fredoka, system-ui'; cx.textAlign = 'center'; cx.fillText('Paused', W / 2, H / 2); }
+        };
+        const block = (c, x, y, s, col) => {
+          rrect(c, x + 1.5, y + 1.5, s - 3, s - 3, 5, col, ink, 2);
+          c.fillStyle = 'rgba(255,255,255,.45)'; c.fillRect(x + 5, y + 5, s * 0.35, 3);
+          c.fillStyle = 'rgba(0,0,0,.16)'; c.fillRect(x + 4, y + s - 7, s - 8, 3);
+        };
+        const drawNext = () => {
+          const c = nextC.cx, s = 16; c.clearRect(0, 0, 72, 56);
+          if (!next) return;
+          const bl = PIECES[next][0], xs = bl.map(b => b[0]), ys = bl.map(b => b[1]);
+          const ox = (72 - (Math.max(...xs) - Math.min(...xs) + 1) * s) / 2 - Math.min(...xs) * s, oy = (56 - (Math.max(...ys) - Math.min(...ys) + 1) * s) / 2 - Math.min(...ys) * s;
+          bl.forEach(([x, y]) => block(c, ox + x * s, oy + y * s, s, COLOR[next]));
+        };
+        const loopStart = () => { cancelAnimationFrame(raf); last = performance.now(); acc = 0; raf = requestAnimationFrame(loop); };
+        let acc = 0;
+        const loop = t => {
+          acc += Math.min(250, t - last); last = t;
+          while (acc >= 1000 / 60) { frame(); acc -= 1000 / 60; }
+          draw();
+          if (phase === 'play') raf = requestAnimationFrame(loop);
+        };
+        const pause = () => { if (phase !== 'play') return; phase = 'paused'; cancelAnimationFrame(raf); api.setPauseLabel('▶ Resume'); api.say('Paused.'); draw(); };
+        const resume = () => { if (phase !== 'paused') return; phase = 'play'; held = {}; api.setPauseLabel('⏸ Pause'); api.say(''); loopStart(); };
+        title();
+        return {
+          key(k, down) {
+            if (phase !== 'play') { if (down && phase === 'paused') resume(); return; }
+            held[k] = down;
+            if (!down || !piece || clearing) return;
+            if (k === 'up' || k === 'b') tryMove(0, 0, 1);
+            else if (k === 'a') tryMove(0, 0, -1);
+          },
+          togglePause() { if (phase === 'play') pause(); else if (phase === 'paused') resume(); },
+          autoPause: pause,
+          releaseKeys() { held = {}; },
+          newGame() { cancelAnimationFrame(raf); title(); },
+          shown() { draw(); },
+        };
+      },
+    });
+
+    // ----- Pill Pop: drop two-color capsules into the jar and line up 4 of a color to wipe out the germs -----
+    registerArcade({
+      id: 'pills', name: 'Pill Pop', icon: '💊', blurb: 'Match capsule colors to clear the germs',
+      rules: `<p>Germs in three colors live in the jar. Two-color capsules drop in one at a time. Line up <b>four or more of the same color</b> in a row or column, counting germs and capsule halves, and they all vanish. Clear every germ to finish the level.</p>
+    <p>When part of a capsule is cleared, any half left without support drops down, which can set off chain reactions. Germs never fall.</p>
+    <p><b>Keys:</b> ← → move, ↓ drop faster, ↑ or X turn clockwise, Z turn the other way, P pause. On a phone, use the buttons under the jar.</p>
+    <p>Each level adds four more germs. Clearing several germs with one capsule scores 100, 200, 400, 800… each, times 1, 2 or 3 for low, medium or high speed. The game ends when the jar fills to the top.</p>`,
+      tutorial: [
+        { title: 'Welcome to Pill Pop', html: 'Germs in red, yellow and blue have moved into the jar. Your capsules are the cure: each capsule has <b>two colored halves</b>.' },
+        { title: 'Line up four', html: 'Put <b>four or more of one color</b> in a row or a column, counting germs and capsule halves, and they disappear. Wipe out every germ to clear the level.' },
+        { title: 'Controls', html: '<b>← →</b> move, <b>↓</b> drop faster, <b>↑</b> or <b>X</b> turn clockwise, <b>Z</b> turn the other way, <b>P</b> pause. On a phone, use the buttons under the jar. Pick a level and speed to start.' },
+      ],
+      build(api) {
+        const COLS = 8, ROWS = 16, CS = 26, W = COLS * CS, H = ROWS * CS;
+        const COLORS = ['#ff4f63', '#ffcb2e', '#3f9bff'], NAMES = ['red', 'yellow', 'blue'];
+        const SPEED = [{ n: 'Low', f: 40, m: 1 }, { n: 'Med', f: 26, m: 2 }, { n: 'Hi', f: 14, m: 3 }];
+        const wrap = document.createElement('div'); wrap.className = 'bdwrap';
+        api.stage.append(wrap);
+        const { cx } = makeCanvas(wrap, W, H, 'Pill Pop jar');
+        const side = document.createElement('div'); side.className = 'bdside';
+        side.innerHTML = `<div class="bdbox"><span>Next</span></div><div class="bdbox"><span>Score</span><b class="pps">0</b></div><div class="bdbox"><span>Germs</span><b class="ppg">0</b></div><div class="bdbox"><span>Level</span><b class="ppl">0</b></div>`;
+        wrap.append(side);
+        const nextC = makeCanvas($('.bdbox', side), 64, 36, 'Next capsule');
+        const overlay = document.createElement('div'); overlay.className = 'arcover'; wrap.append(overlay);
+        [['⟲', 'Turn the other way', 'a'], ['◀', 'Move left', 'left'], ['▼', 'Drop faster', 'down'], ['▶', 'Move right', 'right'], ['⟳', 'Turn clockwise', 'up']].forEach(([l, a, k]) => api.pad.append(api.padBtn(l, a, k)));
+        // jar cells: null, or { c: color, germ: true } or { c, pair: [x,y] | null } for capsule halves
+        let jar, cap, nextCap, phase = 'title', level = 0, speedI = 1, score = 0, held = {}, fallT = 0, dasDir = 0, das = 0, pills = 0;
+        let busy = null, chain = 0, raf = 0, last = 0, acc = 0, wob = 0, startLevel = 0;
+        const germsLeft = () => jar.flat().filter(c => c?.germ).length;
+        const randCap = () => [Math.floor(Math.random() * 3), Math.floor(Math.random() * 3)];
+        // capsule: two halves; o = 0 horizontal (second half to the right), 1 vertical (second half above)
+        const halves = (c = cap, o = c.o, x = c.x, y = c.y) => (o === 0 ? [[x, y], [x + 1, y]] : [[x, y], [x, y - 1]]);
+        const free = (x, y) => x >= 0 && x < COLS && y < ROWS && (y < 0 || !jar[y][x]);
+        const fits = (o, x, y) => halves(cap, o, x, y).every(([a, b]) => free(a, b));
+        const fillJar = () => {
+          jar = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+          const n = Math.min(84, 4 * (level + 1)), top = level >= 19 ? 5 : level >= 17 ? 6 : level >= 15 ? 7 : 8; // germs live in the lower part of the jar
+          let placed = 0, guard = 0;
+          while (placed < n && guard++ < 20000) {
+            const x = Math.floor(Math.random() * COLS), y = top + Math.floor(Math.random() * (ROWS - top));
+            if (jar[y][x]) continue;
+            const c = placed % 3 === 0 ? Math.floor(Math.random() * 3) : (placed % 3);
+            // never three of a color in a row or column at the start
+            const same = (dx, dy) => { let k = 0; for (let i = 1; i < 3; i++) { const v = jar[y + dy * i]?.[x + dx * i]; if (v?.c === c) k++; else break; } return k; };
+            if (same(1, 0) + same(-1, 0) >= 2 || same(0, 1) + same(0, -1) >= 2) continue;
+            jar[y][x] = { c, germ: true }; placed++;
+          }
+        };
+        const hud = () => { $('.pps', side).textContent = score.toLocaleString(); $('.ppg', side).textContent = jar ? germsLeft() : 0; $('.ppl', side).textContent = level; };
+        const spawn = () => {
+          cap = { cols: nextCap, o: 0, x: 3, y: 0 }; nextCap = randCap(); drawNext(); fallT = 0; pills++;
+          if (!fits(0, 3, 0)) { cap = null; gameOver(); }
+        };
+        const startLevelPlay = () => { fillJar(); cap = null; busy = null; nextCap = randCap(); hud(); spawn(); phase = 'play'; overlay.hidden = true; api.say(`Level ${level}: ${germsLeft()} germs.`); loopStart(); };
+        const newGame = () => { level = startLevel; score = 0; pills = 0; held = {}; api.setPauseLabel('⏸ Pause'); startLevelPlay(); };
+        const title = () => {
+          phase = 'title'; overlay.hidden = false; cancelAnimationFrame(raf);
+          overlay.innerHTML = `<div class="arccard"><h3>Pill Pop</h3><p>Level</p><div class="lvlpick">${[0, 2, 4, 6, 8, 10, 12, 15, 18, 20].map(i => `<button type="button" class="btn small${i === startLevel ? ' primary' : ''}" data-l="${i}" aria-pressed="${i === startLevel}">${i}</button>`).join('')}</div><p>Speed</p><div class="lvlpick">${SPEED.map((s, i) => `<button type="button" class="btn small${i === speedI ? ' primary' : ''}" data-s="${i}" aria-pressed="${i === speedI}">${s.n}</button>`).join('')}</div><button type="button" class="btn primary arcgo">▶ Start</button><p class="note">Best: ${api.best().toLocaleString()}</p></div>`;
+          $$('[data-l]', overlay).forEach(b => b.addEventListener('click', () => { startLevel = +b.dataset.l; title(); $(`[data-l="${startLevel}"]`, overlay).focus(); }));
+          $$('[data-s]', overlay).forEach(b => b.addEventListener('click', () => { speedI = +b.dataset.s; title(); $(`[data-s="${speedI}"]`, overlay).focus(); }));
+          $('.arcgo', overlay).addEventListener('click', newGame);
+          if (!jar) { level = startLevel; fillJar(); }
+          draw();
+        };
+        const gameOver = () => {
+          phase = 'over'; cancelAnimationFrame(raf);
+          const nb = api.over(score);
+          overlay.hidden = false;
+          overlay.innerHTML = `<div class="arccard"><h3>Jar's full!</h3><p class="big">${score.toLocaleString()}</p><p>Reached level ${level}${nb ? ' · <b>New best!</b>' : ''}</p><button type="button" class="btn primary arcgo">↺ Play again</button></div>`;
+          $('.arcgo', overlay).addEventListener('click', title);
+          api.say(nb ? `Game over. New best score: ${score}!` : `Game over with ${score} points.`);
+          draw(); $('.arcgo', overlay).focus();
+        };
+        const levelClear = () => {
+          phase = 'clear'; cancelAnimationFrame(raf); draw();
+          overlay.hidden = false;
+          overlay.innerHTML = `<div class="arccard"><h3>Level ${level} clear!</h3><p class="big">${score.toLocaleString()}</p><button type="button" class="btn primary arcgo">▶ Next level</button></div>`;
+          $('.arcgo', overlay).addEventListener('click', () => { level = Math.min(level + 1, 20); startLevelPlay(); });
+          api.say(`Level clear! On to level ${Math.min(level + 1, 20)}.`); $('.arcgo', overlay).focus();
+        };
+        // put the capsule into the jar as two linked halves, then resolve matches and falling halves
+        const land = () => {
+          const [[ax, ay], [bx, by]] = halves();
+          if (ay < 0 || by < 0) { cap = null; gameOver(); return; }
+          jar[ay][ax] = { c: cap.cols[0], pair: [bx, by] }; jar[by][bx] = { c: cap.cols[1], pair: [ax, ay] };
+          cap = null; chain = 0; resolve();
+        };
+        const findMatches = () => {
+          const hit = new Set();
+          const scan = (dx, dy) => {
+            for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+              const c = jar[y][x]; if (!c) continue;
+              const px = x - dx, py = y - dy; if (jar[py]?.[px]?.c === c.c) continue; // not the start of a run
+              let n = 0; while (jar[y + dy * n]?.[x + dx * n]?.c === c.c) n++;
+              if (n >= 4) for (let i = 0; i < n; i++) hit.add(`${x + dx * i},${y + dy * i}`);
+            }
+          };
+          scan(1, 0); scan(0, 1);
+          return [...hit].map(s => s.split(',').map(Number));
+        };
+        const resolve = () => {
+          const m = findMatches();
+          if (m.length) {
+            let germs = 0;
+            m.forEach(([x, y]) => { const c = jar[y][x]; if (c.germ) germs++; if (c.pair) { const p = jar[c.pair[1]]?.[c.pair[0]]; if (p) p.pair = null; } });
+            if (germs) { for (let i = 0; i < germs; i++) { score += 100 * 2 ** Math.min(5, chain) * SPEED[speedI].m; chain++; } }
+            busy = { kind: 'pop', cells: m, t: 0 }; hud(); return;
+          }
+          if (dropOnce()) { busy = { kind: 'fall', t: 0 }; return; }
+          busy = null;
+          if (!germsLeft()) { levelClear(); return; }
+          spawn();
+        };
+        // unsupported capsule pieces fall one row (pairs fall together, germs stay put); true if anything moved
+        const dropOnce = () => {
+          let moved = false;
+          for (let y = ROWS - 2; y >= 0; y--) for (let x = 0; x < COLS; x++) {
+            const c = jar[y][x]; if (!c || c.germ) continue;
+            if (c.pair && c.pair[1] === y && c.pair[0] !== x) { // horizontal pair: both must be able to fall
+              if (c.pair[0] < x) continue; // handle the pair once, from its left half
+              const o = jar[y][c.pair[0]];
+              if (!jar[y + 1][x] && !jar[y + 1][c.pair[0]]) { jar[y + 1][x] = c; jar[y + 1][c.pair[0]] = o; jar[y][x] = null; jar[y][c.pair[0]] = null; c.pair = [c.pair[0], y + 1]; o.pair = [x, y + 1]; moved = true; }
+            } else if (c.pair && c.pair[0] === x && c.pair[1] === y - 1) { // bottom of a vertical pair
+              if (!jar[y + 1][x]) { const t = jar[y - 1][x]; jar[y + 1][x] = c; jar[y][x] = t; jar[y - 1][x] = null; c.pair = [x, y]; t.pair = [x, y + 1]; moved = true; }
+            } else if (c.pair && c.pair[0] === x && c.pair[1] === y + 1) { continue; } // top of a vertical pair moves with its bottom
+            else if (!jar[y + 1][x]) { jar[y + 1][x] = c; jar[y][x] = null; moved = true; }
+          }
+          return moved;
+        };
+        const tryMove = (dx, dy) => { if (fits(cap.o, cap.x + dx, cap.y + dy)) { cap.x += dx; cap.y += dy; return true; } return false; };
+        const rotate = dir => {
+          // turning swaps which half leads; a horizontal turn that hits something on the right slides one left
+          const o = 1 - cap.o;
+          let cols = cap.cols;
+          if (cap.o === 0 && dir < 0) cols = [cols[1], cols[0]];
+          if (cap.o === 1 && dir > 0) cols = [cols[1], cols[0]];
+          if (fits(o, cap.x, cap.y)) { cap.o = o; cap.cols = cols; return; }
+          if (o === 0 && fits(o, cap.x - 1, cap.y)) { cap.o = o; cap.x--; cap.cols = cols; }
+        };
+        const frame = () => {
+          wob++;
+          if (phase !== 'play') return;
+          if (busy) { busy.t++; if (busy.t >= (busy.kind === 'pop' ? (REDUCED_MOTION ? 6 : 18) : 6)) { if (busy.kind === 'pop') busy.cells.forEach(([x, y]) => { jar[y][x] = null; }); hud(); resolve(); } return; }
+          if (!cap) return;
+          const dir = held.left && !held.right ? -1 : held.right && !held.left ? 1 : 0;
+          if (dir !== dasDir) { dasDir = dir; das = 0; if (dir) tryMove(dir, 0); }
+          else if (dir) { das++; if (das >= 16 && (das - 16) % 6 === 0) tryMove(dir, 0); }
+          const base = Math.max(6, SPEED[speedI].f - Math.floor(pills / 10)); // creeps faster as you go
+          fallT++;
+          if (fallT >= (held.down ? 2 : base)) { fallT = 0; if (!tryMove(0, 1)) land(); }
+        };
+        // a germ: a round blob with eyes and little bumps, wiggling
+        const germ = (x, y, c, t) => {
+          const cxp = x + CS / 2, cyp = y + CS / 2 + (REDUCED_MOTION ? 0 : Math.sin(t / 9 + x) * 1.2), r = CS * 0.36;
+          cx.beginPath();
+          for (let i = 0; i <= 16; i++) { const a = (i / 16) * Math.PI * 2, rr = r + (i % 2 ? 2.2 : 0); cx.lineTo(cxp + Math.cos(a) * rr, cyp + Math.sin(a) * rr); }
+          cx.closePath(); cx.fillStyle = COLORS[c]; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = ink; cx.stroke();
+          cx.fillStyle = '#fff';[-4, 4].forEach(dx => { cx.beginPath(); cx.arc(cxp + dx, cyp - 2, 3.2, 0, 7); cx.fill(); });
+          cx.fillStyle = ink;[-4, 4].forEach(dx => { cx.beginPath(); cx.arc(cxp + dx + 0.8, cyp - 1.6, 1.5, 0, 7); cx.fill(); });
+          cx.beginPath(); cx.arc(cxp, cyp + 3, 3, 0.15 * Math.PI, 0.85 * Math.PI); cx.lineWidth = 1.6; cx.stroke();
+        };
+        // a capsule half: rounded on its outer end, flat where it joins its partner
+        const half = (_c, x, y, col, toward) => {
+          const p = 2, s = CS - 2 * p, X = x + p, Y = y + p, r = s / 2;
+          cx.beginPath();
+          if (toward == null) cx.arc(X + r, Y + r, r * 0.86, 0, 7);
+          else {
+            const rad = { L: [0, r, r, 0], R: [r, 0, 0, r], U: [0, 0, r, r], D: [r, r, 0, 0] }[toward]; // tl tr br bl corner radii
+            const [tl, tr, br, bl] = rad;
+            cx.moveTo(X + tl, Y); cx.arcTo(X + s, Y, X + s, Y + s, tr || 0.01); cx.arcTo(X + s, Y + s, X, Y + s, br || 0.01); cx.arcTo(X, Y + s, X, Y, bl || 0.01); cx.arcTo(X, Y, X + s, Y, tl || 0.01); cx.closePath();
+          }
+          cx.fillStyle = COLORS[col]; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = ink; cx.stroke();
+          cx.fillStyle = 'rgba(255,255,255,.5)'; cx.fillRect(X + 4, Y + 4, s * 0.3, 3);
+        };
+        const towardOf = (x, y, px, py) => (px > x ? 'L' : px < x ? 'R' : py < y ? 'D' : 'U'); // which end is rounded: away from the partner
+        const draw = () => {
+          cx.clearRect(0, 0, W, H);
+          cx.fillStyle = '#1f2147'; cx.fillRect(0, 0, W, H);
+          cx.fillStyle = 'rgba(255,255,255,.04)'; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if ((x + y) % 2) cx.fillRect(x * CS, y * CS, CS, CS);
+          const popping = busy?.kind === 'pop' ? new Set(busy.cells.map(c => c.join(','))) : null;
+          if (jar) jar.forEach((row, y) => row.forEach((c, x) => {
+            if (!c) return;
+            if (popping?.has(`${x},${y}`) && Math.floor(busy.t / 3) % 2) return; // blink before vanishing
+            if (c.germ) germ(x * CS, y * CS, c.c, wob);
+            else half(cx, x * CS, y * CS, c.c, c.pair ? towardOf(x, y, c.pair[0], c.pair[1]) : null);
+          }));
+          if (cap) halves().forEach(([x, y], i) => { if (y < 0) return; const [ox, oy] = halves()[1 - i]; half(cx, x * CS, y * CS, cap.cols[i], towardOf(x, y, ox, oy)); });
+          if (phase === 'paused') { cx.fillStyle = 'rgba(20,18,50,.85)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#fff'; cx.font = '700 26px Fredoka, system-ui'; cx.textAlign = 'center'; cx.fillText('Paused', W / 2, H / 2); }
+        };
+        const drawNext = () => {
+          const c = nextC.cx, s = CS; c.clearRect(0, 0, 64, 36);
+          if (!nextCap) return;
+          [0, 1].forEach(i => {
+            const X = 32 - s + i * s + 2, Y = 18 - s / 2 + 2, w = s - 4, r = w / 2;
+            c.beginPath();
+            if (i === 0) { c.moveTo(X + w, Y); c.lineTo(X + r, Y); c.arc(X + r, Y + r, r, -Math.PI / 2, Math.PI / 2, true); c.lineTo(X + w, Y + w); c.closePath(); }
+            else { c.moveTo(X, Y); c.lineTo(X + r, Y); c.arc(X + r, Y + r, r, -Math.PI / 2, Math.PI / 2); c.lineTo(X, Y + w); c.closePath(); }
+            c.fillStyle = COLORS[nextCap[i]]; c.fill(); c.lineWidth = 2; c.strokeStyle = ink; c.stroke();
+          });
+        };
+        const loopStart = () => { cancelAnimationFrame(raf); last = performance.now(); acc = 0; raf = requestAnimationFrame(loop); };
+        const loop = t => {
+          acc += Math.min(250, t - last); last = t;
+          while (acc >= 1000 / 60) { frame(); acc -= 1000 / 60; }
+          draw();
+          if (phase === 'play') raf = requestAnimationFrame(loop);
+        };
+        const pause = () => { if (phase !== 'play') return; phase = 'paused'; cancelAnimationFrame(raf); api.setPauseLabel('▶ Resume'); api.say('Paused.'); draw(); };
+        const resume = () => { if (phase !== 'paused') return; phase = 'play'; held = {}; api.setPauseLabel('⏸ Pause'); api.say(''); loopStart(); };
+        title();
+        return {
+          key(k, down) {
+            if (phase !== 'play') { if (down && phase === 'paused') resume(); return; }
+            held[k] = down;
+            if (!down || !cap || busy) return;
+            if (k === 'up' || k === 'b') rotate(1); else if (k === 'a') rotate(-1);
+          },
+          togglePause() { if (phase === 'play') pause(); else if (phase === 'paused') resume(); },
+          autoPause: pause,
+          releaseKeys() { held = {}; },
+          newGame() { title(); },
+          shown() { draw(); },
+          _debug: () => ({ jar, cap, phase, score, level }),
+        };
+      },
+    });
+
+    // ----- Bubble Bounce: aim-and-shoot bubble puzzler. Bank shots off the walls, match 3+ to pop, cut groups loose to drop them -----
+    registerArcade({
+      id: 'bubbles', name: 'Bubble Bounce', icon: '🫧', blurb: 'Bank bubbles off the walls to pop matching groups',
+      rules: `<p>Aim the launcher and shoot bubbles up into the pile. Bubbles bounce off the side walls, so you can bank a shot around others to reach a tricky spot. A shot sticks where it lands.</p>
+    <p>Connect <b>3 or more</b> bubbles of the same color and they pop. Any bubbles left hanging with nothing holding them to the ceiling drop off too, and drops are worth far more than pops. Clear every bubble to finish the round.</p>
+    <p>Every few shots the ceiling pushes the whole pile down; the pile shakes just before it moves. If a bubble crosses the dashed line at the bottom, the game is over. Wait too long to shoot and the launcher fires by itself.</p>
+    <p>Each color also has its own little shape, so you can match by shape too. <b>Keys:</b> ← → aim, ↑, Space, Z or X shoot, P pause. With a mouse or finger, point or drag on the board to aim and let go (or click) to shoot.</p>`,
+      tutorial: [
+        { title: 'Aim and shoot', html: 'Aim the launcher and shoot bubbles into the pile. Shots <b>bounce off the side walls</b>, so you can bank them around other bubbles. Drag or point on the board to aim, then let go or click to shoot.' },
+        { title: 'Make matches', html: 'Connect <b>3 or more</b> of one color to pop them. Bubbles left hanging with nothing holding them up drop away for big points. Clear the board to win the round.' },
+        { title: 'Watch the ceiling', html: 'Every few shots the ceiling pushes the pile down (it shakes first). Don\'t let any bubble cross the dashed line. <b>Keys:</b> ← → aim, ↑ / Space / Z / X shoot, P pause.' },
+      ],
+      build(api) {
+        const R = 16, D = 32, RH = 27.7, W = 8 * D, H = 432, SHOOT_Y = H - 46, LINE_Y = SHOOT_Y - 36, MAXR = 15, SPD = 10;
+        const COLORS = ['#ff4f63', '#ffcb2e', '#3f9bff', '#3fcf6a', '#b57bff', '#ff9a3c'];
+        // rounds: letters a–f are colors, '.' is empty. Even rows hold 8 bubbles, odd rows 7 (shifted half a bubble right)
+        const ROUNDS = [
+          ['aaabbbcc', 'aabbbcc', 'ccaaabbb', 'caaabbb'],
+          ['aaaaaaaa', 'bbbbbbb', 'cccccccc', 'ddddddd'],
+          ['..abba..', '.abcba.', 'abcddcba', '.abcba.', '..abba..'],
+          ['ab....ba', 'ce...ec', 'de....ed', 'ae...ea', 'bbccddbb'],
+          ['aabbccdd', 'abbccdd', 'ddccbbaa', 'dccbbaa', 'aabbccdd'],
+          ['aabbddee', 'a.b.d.e', 'abbccdde', 'cc.cc.c', 'eeddbbaa'],
+          ['abcdeabc', 'bcdeabc', 'cdeabcde', 'deabcde', 'eabcdeab'],
+          ['abcdefab', 'cdefabc', 'efabcdef', 'abcdefa', 'cdefabcd', 'efabcde'],
+        ];
+        const wrap = document.createElement('div'); wrap.className = 'bbwrap';
+        api.stage.append(wrap);
+        const { cv, cx } = makeCanvas(wrap, W, H, 'Bubble Bounce board');
+        const overlay = document.createElement('div'); overlay.className = 'arcover'; wrap.append(overlay);
+        [['◀', 'Aim left', 'left', ''], ['▶', 'Aim right', 'right', ''], ['🫧 Shoot', 'Shoot', 'up', 'wide']].forEach(([l, a, k, c]) => api.pad.append(api.padBtn(l, a, k, c)));
+        let grid, ceilY, shot, cur, nxt, ang = 90, phase = 'title', round = 0, score = 0, held = {}, fx = [], shots = 0, every = 8, idle = 0, t = 0, raf = 0, last = 0, acc = 0, banner = null, aiming = false;
+        const rowLen = r => (r % 2 ? 7 : 8);
+        const inGrid = (r, c) => r >= 0 && r < MAXR && c >= 0 && c < rowLen(r);
+        const XY = (r, c) => [R + c * D + (r % 2 ? R : 0), ceilY + R + r * RH];
+        const nbrs = (r, c) => (r % 2
+          ? [[r, c - 1], [r, c + 1], [r - 1, c], [r - 1, c + 1], [r + 1, c], [r + 1, c + 1]]
+          : [[r, c - 1], [r, c + 1], [r - 1, c - 1], [r - 1, c], [r + 1, c - 1], [r + 1, c]]).filter(([a, b]) => inGrid(a, b));
+        const cells = () => { const out = []; grid.forEach((row, r) => row.forEach((v, c) => { if (v != null) out.push([r, c]); })); return out; };
+        const present = () => [...new Set(cells().map(([r, c]) => grid[r][c]))];
+        // colors come from a shuffled bag (two of each color still on the board), so they stay mixed,
+        // and the same color is never dealt more than twice in a row while other colors remain
+        let bag = [], dealt = [];
+        const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
+        const pick = () => {
+          const p = present(); if (!p.length) return 0;
+          bag = bag.filter(c => p.includes(c));
+          if (!bag.length) bag = shuffle([...p, ...p]);
+          let i = bag.length - 1;
+          if (p.length > 1 && dealt[0] === bag[i] && dealt[1] === bag[i]) {
+            const j = bag.findIndex(c => c !== bag[i]);
+            if (j >= 0) i = j; else { bag.push(...shuffle(p.filter(c => c !== bag[i]))); i = bag.length - 1; }
+          }
+          const c = bag.splice(i, 1)[0];
+          dealt = [c, dealt[0]];
+          return c;
+        };
+        const hud = () => { api.hud.innerHTML = `<span>Score <b>${score.toLocaleString()}</b></span><span>Round <b>${round + 1}</b></span>`; };
+        const makeRound = n => {
+          if (n < ROUNDS.length) return ROUNDS[n];
+          // later rounds are made up: more colors, more rows, clumpy groups
+          const k = Math.min(6, 4 + Math.floor((n - ROUNDS.length) / 3)), rows = Math.min(9, 5 + Math.floor((n - ROUNDS.length) / 2)), out = [];
+          for (let r = 0; r < rows; r++) {
+            let s = '';
+            for (let c = 0; c < rowLen(r); c++) {
+              const up = r ? out[r - 1][Math.min(c, out[r - 1].length - 1)] : null, left = s[c - 1];
+              const roll = Math.random();
+              s += roll < 0.35 && left ? left : roll < 0.6 && up && up !== '.' ? up : 'abcdef'[Math.floor(Math.random() * k)];
+            }
+            out.push(s);
+          }
+          return out;
+        };
+        const loadRound = () => {
+          grid = Array.from({ length: MAXR }, (_, r) => Array(rowLen(r)).fill(null));
+          makeRound(round).forEach((s, r) => { for (let c = 0; c < rowLen(r); c++) { const ch = s[c]; if (ch && ch !== '.') grid[r][c] = 'abcdef'.indexOf(ch); } });
+          ceilY = 0; shot = null; fx = []; shots = 0; idle = 0; ang = 90;
+          every = Math.max(5, 8 - Math.floor(round / 3));
+          bag = []; dealt = []; cur = pick(); nxt = pick();
+          banner = { text: `Round ${round + 1}`, t: 80 };
+          hud();
+        };
+        const fire = () => {
+          if (phase !== 'play' || shot || banner?.t > 40) return;
+          const a = ang * Math.PI / 180;
+          shot = { x: W / 2, y: SHOOT_Y, vx: Math.cos(a) * SPD, vy: -Math.sin(a) * SPD, c: cur };
+          cur = nxt; nxt = pick(); idle = 0;
+        };
+        const stick = (x, y, col) => {
+          // the nearest empty cell that touches the ceiling or another bubble
+          let best = null, bd = Infinity;
+          for (let r = 0; r < MAXR; r++) for (let c = 0; c < rowLen(r); c++) {
+            if (grid[r][c] != null) continue;
+            if (r > 0 && !nbrs(r, c).some(([a, b]) => grid[a][b] != null)) continue;
+            const [px, py] = XY(r, c), d = Math.hypot(px - x, py - y);
+            if (d < bd) { bd = d; best = [r, c]; }
+          }
+          if (!best) return;
+          const [r, c] = best; grid[r][c] = col; shot = null;
+          settle(r, c);
+        };
+        const settle = (r, c) => {
+          const col = grid[r][c], seen = new Set([`${r},${c}`]), group = [[r, c]];
+          for (let i = 0; i < group.length; i++) nbrs(...group[i]).forEach(([a, b]) => { const k = `${a},${b}`; if (!seen.has(k) && grid[a][b] === col) { seen.add(k); group.push([a, b]); } });
+          let msg = '';
+          if (group.length >= 3) {
+            group.forEach(([a, b]) => { const [x, y] = XY(a, b); fx.push({ kind: 'pop', x, y, c: grid[a][b], t: 16 }); grid[a][b] = null; });
+            score += group.length * 10;
+            // whatever no longer hangs from the ceiling drops
+            const held2 = new Set(), q = [];
+            grid[0].forEach((v, b) => { if (v != null) { held2.add(`0,${b}`); q.push([0, b]); } });
+            for (let i = 0; i < q.length; i++) nbrs(...q[i]).forEach(([a, b]) => { const k = `${a},${b}`; if (!held2.has(k) && grid[a][b] != null) { held2.add(k); q.push([a, b]); } });
+            let n = 0;
+            cells().forEach(([a, b]) => { if (!held2.has(`${a},${b}`)) { const [x, y] = XY(a, b); fx.push({ kind: 'fall', x, y, c: grid[a][b], vx: (Math.random() - 0.5) * 2, vy: -2 - Math.random() * 2, t: 90 }); grid[a][b] = null; n++; } });
+            if (n) { const pts = 10 * 2 ** Math.min(n, 10); score += pts; fx.push({ kind: 'txt', x: W / 2, y: H / 2, txt: `${n} dropped! +${pts.toLocaleString()}`, t: 60 }); msg = `${n} dropped for ${pts} points.`; }
+            hud();
+          }
+          if (!cells().length) { roundClear(); return; }
+          if (++shots >= every) { shots = 0; ceilY += RH; api.say('The ceiling moved down.'); }
+          else if (msg) api.say(msg);
+          if (!present().includes(cur)) cur = pick();
+          if (!present().includes(nxt)) nxt = pick();
+          if (cells().some(([a, b]) => XY(a, b)[1] + R > LINE_Y)) gameOver();
+        };
+        const step = () => {
+          const n = 5;
+          for (let i = 0; i < n && shot; i++) {
+            shot.x += shot.vx / n; shot.y += shot.vy / n;
+            if (shot.x < R) { shot.x = 2 * R - shot.x; shot.vx = -shot.vx; }
+            if (shot.x > W - R) { shot.x = 2 * (W - R) - shot.x; shot.vx = -shot.vx; }
+            if (shot.y - R <= ceilY) { stick(shot.x, shot.y, shot.c); break; }
+            const hit = cells().some(([a, b]) => { const [x, y] = XY(a, b); return Math.hypot(x - shot.x, y - shot.y) < D - 6; });
+            if (hit) { stick(shot.x, shot.y, shot.c); break; }
+          }
+        };
+        const frame = () => {
+          t++;
+          if (banner && --banner.t <= 0) banner = null;
+          if (phase !== 'play') return;
+          const dir = (held.left ? 1 : 0) - (held.right ? 1 : 0);
+          if (dir) ang = Math.max(10, Math.min(170, ang + dir * 1.4));
+          if (shot) step();
+          else if (!banner && ++idle >= 600) fire(); // the launcher fires by itself after 10 seconds
+          fx.forEach(f => { f.t--; if (f.kind === 'fall') { f.vy += 0.35; f.x += f.vx; f.y += f.vy; } });
+          fx = fx.filter(f => f.t > 0 && f.y < H + 40);
+        };
+        // ---- drawing ----
+        const shape = (x, y, c, s) => {
+          cx.fillStyle = 'rgba(255,255,255,.85)'; cx.strokeStyle = 'rgba(255,255,255,.85)'; cx.lineWidth = 2.2 * s;
+          const k = 5 * s;
+          cx.beginPath();
+          if (c === 0) cx.arc(x, y, k * 0.8, 0, 7);
+          else if (c === 1) { for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? k * 0.45 : k * 1.05; cx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } cx.closePath(); }
+          else if (c === 2) cx.rect(x - k * 0.75, y - k * 0.75, k * 1.5, k * 1.5);
+          else if (c === 3) { cx.moveTo(x, y - k); cx.lineTo(x + k, y + k * 0.75); cx.lineTo(x - k, y + k * 0.75); cx.closePath(); }
+          else if (c === 4) { cx.moveTo(x, y - k * 1.05); cx.lineTo(x + k * 0.8, y); cx.lineTo(x, y + k * 1.05); cx.lineTo(x - k * 0.8, y); cx.closePath(); }
+          else { cx.arc(x, y, k * 0.75, 0, 7); cx.stroke(); return; }
+          cx.fill();
+        };
+        const bubble = (x, y, c, s = 1) => {
+          cx.beginPath(); cx.arc(x, y, (R - 1) * s, 0, 7);
+          cx.fillStyle = COLORS[c]; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = ink; cx.stroke();
+          cx.beginPath(); cx.arc(x, y + 2 * s, (R - 5) * s, 0.15 * Math.PI, 0.85 * Math.PI); cx.strokeStyle = 'rgba(0,0,0,.18)'; cx.lineWidth = 3 * s; cx.stroke();
+          cx.beginPath(); cx.ellipse(x - 5 * s, y - 6 * s, 4 * s, 2.6 * s, -0.6, 0, 7); cx.fillStyle = 'rgba(255,255,255,.75)'; cx.fill();
+          shape(x + 1 * s, y + 1 * s, c, s * 0.85);
+        };
+        const bloop = (x, y) => {
+          const look = (ang - 90) / 80;
+          cx.beginPath(); cx.arc(x, y, 12, 0, 7); cx.fillStyle = '#6fe0b5'; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = ink; cx.stroke();
+          cx.beginPath(); cx.ellipse(x - 3, y - 14, 3, 6, -0.6, 0, 7); cx.fillStyle = '#3fbf6a'; cx.fill(); cx.stroke();
+          cx.beginPath(); cx.ellipse(x + 3, y - 15, 3, 6, 0.6, 0, 7); cx.fill(); cx.stroke();
+          [-4, 4].forEach(dx => { cx.beginPath(); cx.arc(x + dx, y - 3, 3.8, 0, 7); cx.fillStyle = '#fff'; cx.fill(); cx.lineWidth = 1.5; cx.stroke(); cx.beginPath(); cx.arc(x + dx - look * 1.6, y - 4, 1.9, 0, 7); cx.fillStyle = ink; cx.fill(); });
+          cx.beginPath(); cx.arc(x, y + 3, 3.4, 0.1 * Math.PI, 0.9 * Math.PI); cx.lineWidth = 1.6; cx.strokeStyle = ink; cx.stroke();
+        };
+        const guide = () => {
+          // a short dotted line showing where the shot heads, including its first bounce
+          let x = W / 2, y = SHOOT_Y, a = ang * Math.PI / 180, vx = Math.cos(a) * 4, vy = -Math.sin(a) * 4;
+          cx.fillStyle = 'rgba(255,255,255,.55)';
+          for (let i = 0; i < 60; i++) {
+            x += vx; y += vy;
+            if (x < R) { x = 2 * R - x; vx = -vx; } if (x > W - R) { x = 2 * (W - R) - x; vx = -vx; }
+            if (y < ceilY + R) break;
+            if (i % 4 === 3) { cx.beginPath(); cx.arc(x, y, 2, 0, 7); cx.fill(); }
+          }
+        };
+        const draw = () => {
+          cx.clearRect(0, 0, W, H);
+          cx.fillStyle = '#1f2147'; cx.fillRect(0, 0, W, H);
+          cx.fillStyle = 'rgba(255,255,255,.035)'; for (let i = 0; i < 9; i++) cx.fillRect(i * D - 1, 0, 2, H);
+          // the ceiling plate, which slides down as the round goes on
+          if (ceilY > 0) {
+            cx.fillStyle = '#5b5f8a'; cx.fillRect(0, 0, W, ceilY);
+            cx.fillStyle = '#7a7fb0'; cx.fillRect(0, ceilY - 6, W, 6);
+            cx.fillStyle = ink; cx.fillRect(0, ceilY - 1, W, 2);
+            for (let i = 0; i < 4; i++) { cx.beginPath(); cx.arc(24 + i * 70, ceilY - 12, 3, 0, 7); cx.fillStyle = '#9da2d4'; cx.fill(); }
+          }
+          // danger line
+          cx.setLineDash([6, 6]); cx.strokeStyle = '#ff5a6e'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, LINE_Y); cx.lineTo(W, LINE_Y); cx.stroke(); cx.setLineDash([]);
+          const shake = phase === 'play' && shots >= every - 2 && !REDUCED_MOTION ? Math.sin(t / 2) * (shots === every - 1 ? 2 : 1) : 0;
+          if (grid) grid.forEach((row, r) => row.forEach((v, c) => { if (v == null) return; const [x, y] = XY(r, c); bubble(x + shake, y, v); }));
+          if (phase === 'play' && !shot) guide();
+          // launcher: a round base, a pointer and the loaded bubble
+          const a = ang * Math.PI / 180;
+          cx.save(); cx.translate(W / 2, SHOOT_Y); cx.rotate(-a + Math.PI / 2);
+          rrect(cx, -6, -42, 12, 30, 5, '#ffcb2e', ink, 2);
+          cx.beginPath(); cx.moveTo(0, -54); cx.lineTo(10, -40); cx.lineTo(-10, -40); cx.closePath(); cx.fillStyle = '#ffcb2e'; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = ink; cx.stroke();
+          cx.restore();
+          cx.beginPath(); cx.arc(W / 2, H, 34, Math.PI, 0); cx.fillStyle = '#8b93c8'; cx.fill(); cx.lineWidth = 2.5; cx.strokeStyle = ink; cx.stroke();
+          if (cur != null && phase !== 'title') bubble(W / 2, SHOOT_Y, cur);
+          // Bloop loads the next bubble
+          bloop(42, H - 22);
+          if (nxt != null && phase !== 'title') { bubble(78, H - 20, nxt, 0.75); }
+          cx.fillStyle = 'rgba(255,255,255,.7)'; cx.font = '700 10px Nunito, system-ui'; cx.textAlign = 'center'; cx.fillText('NEXT', 78, H - 3);
+          if (shot) bubble(shot.x, shot.y, shot.c);
+          fx.forEach(f => {
+            if (f.kind === 'pop') { cx.globalAlpha = f.t / 16; bubble(f.x, f.y, f.c, 1 + (16 - f.t) / 20); cx.globalAlpha = 1; }
+            else if (f.kind === 'fall') bubble(f.x, f.y, f.c);
+            else { cx.globalAlpha = Math.min(1, f.t / 20); cx.fillStyle = '#fff'; cx.strokeStyle = ink; cx.lineWidth = 4; cx.font = '700 17px Fredoka, system-ui'; cx.textAlign = 'center'; cx.strokeText(f.txt, f.x, f.y - (60 - f.t) * 0.5); cx.fillText(f.txt, f.x, f.y - (60 - f.t) * 0.5); cx.globalAlpha = 1; }
+          });
+          if (phase === 'play' && !shot && idle > 420) { cx.fillStyle = '#ffcb2e'; cx.font = '700 15px Fredoka, system-ui'; cx.textAlign = 'center'; cx.fillText(`Hurry! ${Math.ceil((600 - idle) / 60)}`, W / 2, LINE_Y - 8); }
+          if (banner && phase === 'play') { cx.fillStyle = 'rgba(20,18,50,.65)'; cx.fillRect(0, H / 2 - 26, W, 52); cx.fillStyle = '#ffcb2e'; cx.strokeStyle = ink; cx.lineWidth = 4; cx.font = '700 28px Fredoka, system-ui'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.strokeText(banner.text, W / 2, H / 2); cx.fillText(banner.text, W / 2, H / 2); cx.textBaseline = 'alphabetic'; }
+          if (phase === 'paused') { cx.fillStyle = 'rgba(20,18,50,.82)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#fff'; cx.font = '700 26px Fredoka, system-ui'; cx.textAlign = 'center'; cx.fillText('Paused', W / 2, H / 2); }
+        };
+        // ---- pointer aiming: point or drag on the board, let go (or click) to shoot ----
+        const toBoard = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * W / b.width, (e.clientY - b.top) * H / b.height]; };
+        const aimAt = e => { const [x, y] = toBoard(e); const dy = SHOOT_Y - y; if (dy < 6) return; ang = Math.max(10, Math.min(170, Math.atan2(dy, x - W / 2) * 180 / Math.PI)); };
+        cv.addEventListener('pointerdown', e => { if (phase !== 'play') return; e.preventDefault(); aiming = true; cv.setPointerCapture?.(e.pointerId); aimAt(e); });
+        cv.addEventListener('pointermove', e => { if (phase !== 'play') return; if (aiming || e.pointerType === 'mouse') aimAt(e); });
+        cv.addEventListener('pointerup', e => { if (!aiming) return; aiming = false; aimAt(e); fire(); });
+        cv.addEventListener('pointercancel', () => { aiming = false; });
+        // ---- flow ----
+        const loopStart = () => { cancelAnimationFrame(raf); last = performance.now(); acc = 0; raf = requestAnimationFrame(loop); };
+        const loop = ts => {
+          acc += Math.min(250, ts - last); last = ts;
+          while (acc >= 1000 / 60) { frame(); acc -= 1000 / 60; if (phase !== 'play') break; }
+          draw();
+          if (phase === 'play') raf = requestAnimationFrame(loop);
+        };
+        const play = () => { phase = 'play'; overlay.hidden = true; held = {}; api.setPauseLabel('⏸ Pause'); loopStart(); };
+        const newGame = () => { score = 0; round = 0; loadRound(); api.say('Round 1. Aim, bounce and match three!'); play(); };
+        const title = () => {
+          phase = 'title'; cancelAnimationFrame(raf); overlay.hidden = false;
+          overlay.innerHTML = `<div class="arccard"><h3>Bubble Bounce</h3><p>Bank shots off the walls and pop groups of 3 or more.</p><button type="button" class="btn primary arcgo">▶ Start</button><p class="note">Best: ${api.best().toLocaleString()}</p></div>`;
+          $('.arcgo', overlay).addEventListener('click', newGame);
+          if (!grid) { round = 0; loadRound(); banner = null; }
+          hud(); draw();
+        };
+        const roundClear = () => {
+          phase = 'clear'; cancelAnimationFrame(raf); shot = null;
+          const bonus = 1000 * (round + 1) + Math.max(0, 6 - Math.floor(ceilY / RH)) * 500;
+          score += bonus; hud();
+          overlay.hidden = false;
+          overlay.innerHTML = `<div class="arccard"><h3>Round ${round + 1} clear!</h3><p>Bonus <b>+${bonus.toLocaleString()}</b></p><p class="big">${score.toLocaleString()}</p><button type="button" class="btn primary arcgo">▶ Next round</button></div>`;
+          $('.arcgo', overlay).addEventListener('click', () => { round++; loadRound(); api.say(`Round ${round + 1}.`); play(); });
+          api.say(`Round ${round + 1} clear! Bonus ${bonus}.`);
+          draw(); $('.arcgo', overlay).focus();
+        };
+        const gameOver = () => {
+          phase = 'over'; cancelAnimationFrame(raf); shot = null;
+          const nb = api.over(score);
+          overlay.hidden = false;
+          overlay.innerHTML = `<div class="arccard"><h3>Game over</h3><p class="big">${score.toLocaleString()}</p><p>Reached round ${round + 1}${nb ? ' · <b>New best!</b>' : ''}</p><button type="button" class="btn primary arcgo">↺ Play again</button></div>`;
+          $('.arcgo', overlay).addEventListener('click', () => { grid = null; title(); });
+          api.say(nb ? `Game over. New best score: ${score}!` : `Game over with ${score} points.`);
+          draw(); $('.arcgo', overlay).focus();
+        };
+        const pause = () => { if (phase !== 'play') return; phase = 'paused'; cancelAnimationFrame(raf); aiming = false; api.setPauseLabel('▶ Resume'); api.say('Paused.'); draw(); };
+        const resume = () => { if (phase !== 'paused') return; api.say(''); play(); };
+        title();
+        return {
+          key(k, down) {
+            if (phase === 'paused') { if (down) resume(); return; }
+            if (phase !== 'play') return;
+            held[k] = down;
+            if (down && (k === 'up' || k === 'a' || k === 'b')) fire();
+          },
+          togglePause() { if (phase === 'play') pause(); else if (phase === 'paused') resume(); },
+          autoPause: pause,
+          releaseKeys() { held = {}; aiming = false; },
+          newGame() { grid = null; title(); },
+          shown() { draw(); },
+          _debug: () => ({ grid, shot, get cur() { return cur; }, set cur(v) { cur = v; }, nxt, phase, score, round, ceilY, set ang(v) { ang = v; }, get ang() { return ang; }, fire }),
+        };
+      },
+    });
+
+    ARC.forEach(arcView);
+    renderFree();
   </script>
 </body>
 
