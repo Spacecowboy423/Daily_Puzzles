@@ -583,6 +583,108 @@
       font-variant-numeric: tabular-nums
     }
 
+    .goalchip {
+      display: inline-block;
+      margin: 6px 0 0;
+      padding: 4px 12px;
+      border: 2.5px solid var(--outline);
+      border-radius: 999px;
+      background: var(--sun);
+      color: var(--sun-ink, #272052);
+      font: 700 .95rem var(--body);
+      box-shadow: 0 3px 0 var(--outline)
+    }
+
+    .celebrate {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      display: grid;
+      place-items: start center;
+      padding-top: max(16px, 9vh);
+      transition: opacity .4s
+    }
+
+    .celebrate.out {
+      opacity: 0
+    }
+
+    .celebrate canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%
+    }
+
+    .cbadge {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border: 4px solid var(--outline);
+      border-radius: 999px;
+      background: var(--sun);
+      color: var(--sun-ink);
+      font: 700 clamp(1.6rem, 7vw, 2.4rem) var(--display);
+      box-shadow: 0 7px 0 var(--outline);
+      animation: cpop .7s cubic-bezier(.2, 1.6, .4, 1) both, cwiggle 1.2s .7s ease-in-out
+    }
+
+    .cbadge .cstar {
+      color: #ff4f63;
+      font-size: .8em;
+      animation: cspin 1.6s linear infinite
+    }
+
+    .cbadge .cstar:last-child {
+      color: #3f9bff;
+      animation-direction: reverse
+    }
+
+    .cbadge.calm,
+    .cbadge.calm .cstar {
+      animation: none
+    }
+
+    @keyframes cpop {
+      0% {
+        transform: scale(.2) rotate(-12deg);
+        opacity: 0
+      }
+
+      60% {
+        opacity: 1
+      }
+
+      100% {
+        transform: scale(1) rotate(0)
+      }
+    }
+
+    @keyframes cwiggle {
+
+      0%,
+      100% {
+        transform: rotate(0)
+      }
+
+      25% {
+        transform: rotate(-4deg)
+      }
+
+      75% {
+        transform: rotate(4deg)
+      }
+    }
+
+    @keyframes cspin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
     .big.outcome {
       font-size: 1.55rem;
       line-height: 1.2;
@@ -2746,10 +2848,92 @@
       max-width: 100%
     }
 
+    /* Block Drop / Dr. Biotic: stats in a strip above the board, board as tall as the screen allows */
+    .bdwrap {
+      flex-direction: column;
+      align-items: center;
+      width: 100%
+    }
+
     .bdwrap>.arccv {
-      height: min(500px, calc(100svh - 170px));
+      height: min(640px, calc(100svh - 190px), calc((100vw - 64px) * 2));
       min-height: 300px;
       width: auto
+    }
+
+    /* Focus mode: the game fills the whole screen; everything but the board steps aside */
+    body.arcfocusing {
+      overflow: hidden
+    }
+
+    .arcview.focus {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      margin: 0;
+      max-width: none;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      background: var(--bg);
+      overflow-y: auto
+    }
+
+    .arcview.focus> :not(.arcboard) {
+      display: none
+    }
+
+    .arcview.focus .arcboard {
+      min-height: 100%;
+      box-sizing: border-box;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 8px;
+      gap: 8px
+    }
+
+    .arcview.focus .actions {
+      display: none
+    }
+
+    .fxbtn {
+      display: none
+    }
+
+    .arcview.focus .fxbtn {
+      display: grid;
+      place-items: center;
+      align-self: center;
+      width: 44px;
+      height: 44px;
+      flex: none;
+      border: 2.5px solid var(--outline);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      font: 700 1rem var(--display);
+      box-shadow: var(--pop-sm);
+      cursor: pointer
+    }
+
+    .arcview.focus .fxpause {
+      background: var(--sun);
+      color: var(--sun-ink)
+    }
+
+    .fxbtn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px
+    }
+
+    .arcview.focus .bdside {
+      justify-content: space-between
+    }
+
+    .arcview.focus .padhint {
+      display: none
+    }
+
+    .arcview.focus .bdwrap>.arccv {
+      height: min(1000px, calc(100svh - 150px), calc((100vw - 40px) * 2))
     }
 
     .bbwrap>.arccv {
@@ -2803,10 +2987,12 @@
     }
 
     .bdside {
+      order: -1;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-width: 78px
+      flex-direction: row;
+      justify-content: center;
+      gap: 6px;
+      width: 100%
     }
 
     .bdbox {
@@ -2817,7 +3003,8 @@
       background: var(--surface);
       border: 2.5px solid var(--outline);
       border-radius: 14px;
-      padding: 6px 8px;
+      padding: 4px 8px;
+      min-width: 54px;
       box-shadow: var(--pop-sm)
     }
 
@@ -2833,9 +3020,9 @@
     .bdbox .arccv {
       border-width: 0;
       box-shadow: none;
-      border-radius: 8px;
-      width: 64px;
-      height: auto
+      border-radius: 6px;
+      width: auto;
+      height: 26px
     }
 
     .arcover {
@@ -3004,7 +3191,8 @@
       <section class="view" id="v-free" hidden aria-labelledby="freeH">
         <h2 id="freeH" tabindex="-1">Free Games</h2>
         <p class="rules">Classic arcade games, just for fun. They don't count toward your daily score or streak, and
-          your best score on each is saved on this device. Play with the keyboard, or with the big buttons on a phone.
+          your best score on each is saved on this device. Play with a keyboard, or right on the screen on a phone or
+          tablet.
         </p>
         <div class="games" id="freeGames"></div>
       </section>
@@ -3033,6 +3221,7 @@
         <div>
           <p class="tag">Logic · spatial</p>
           <h2 id="flH" tabindex="-1">Fault Lines</h2>
+          <p class="goalchip" id="flGoal"></p>
         </div>
         <div class="board">
           <svg id="flSvg" viewBox="0 0 336 336" tabindex="0" role="application" aria-roledescription="puzzle grid"
@@ -3209,6 +3398,44 @@
       r.hints++; save(); renderHintBtn(g); return true;
     };
     const miss = g => { const r = rec(g); if (r.done) return; r.misses++; save(); };
+    // Celebration: a burst of confetti and a bouncy badge (screen readers already hear the status message).
+    // With reduced motion on, only the badge shows, fading in and out.
+    const celebrate = text => {
+      document.querySelector('.celebrate')?.remove();
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const layer = document.createElement('div'); layer.className = 'celebrate'; layer.setAttribute('aria-hidden', 'true');
+      layer.innerHTML = `<div class="cbadge${calm ? ' calm' : ''}"><span class="cstar">✦</span>${text}<span class="cstar">✦</span></div>`;
+      document.body.append(layer);
+      const life = calm ? 1500 : 2200;
+      setTimeout(() => layer.classList.add('out'), life - 400);
+      setTimeout(() => layer.remove(), life);
+      if (calm) return;
+      const cv = document.createElement('canvas'); layer.prepend(cv);
+      const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; const cx = cv.getContext('2d'); cx.scale(dpr, dpr);
+      const COLS = ['#ff4f63', '#ffcb2e', '#3f9bff', '#3fcf6a', '#b57bff', '#ff9a3c', '#ffffff'];
+      // two cannons from the lower corners plus a shower from the top middle
+      const bits = [];
+      const shoot = (x, y, ang, spread, n, sp) => { for (let i = 0; i < n; i++) { const a = ang + (Math.random() - 0.5) * spread, v = sp * (0.55 + Math.random() * 0.6); bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.3, vr: (Math.random() - 0.5) * 0.4, s: 5 + Math.random() * 6, c: COLS[i % COLS.length], k: i % 5 }); } };
+      shoot(0, H * 0.85, -Math.PI / 3, 0.9, 60, Math.min(22, H / 38));
+      shoot(W, H * 0.85, -Math.PI * 2 / 3, 0.9, 60, Math.min(22, H / 38));
+      shoot(W / 2, -10, Math.PI / 2, 2.4, 40, 6);
+      const t0 = performance.now();
+      const step = now => {
+        const t = now - t0; if (!layer.isConnected) return;
+        cx.clearRect(0, 0, W, H); cx.globalAlpha = t > life - 500 ? Math.max(0, (life - t) / 500) : 1;
+        bits.forEach(b => {
+          b.vy += 0.35; b.vx *= 0.985; b.vy *= 0.985; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+          cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c; cx.strokeStyle = '#272052'; cx.lineWidth = 1.2;
+          if (b.k === 0) { cx.beginPath(); cx.arc(0, 0, b.s / 2, 0, 7); cx.fill(); cx.stroke(); }
+          else if (b.k === 1) { cx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5, rr = i % 2 ? b.s * 0.35 : b.s * 0.8; cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } cx.closePath(); cx.fill(); cx.stroke(); }
+          else { cx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2 * Math.abs(Math.cos(b.r * 2)) + 1); }
+          cx.restore();
+        });
+        if (t < life) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
     const finish = (g, ok) => {
       const r = rec(g); if (r.done) return; const def = GBY[g];
       r.done = true; r.ok = ok;
@@ -3220,6 +3447,7 @@
       if (def.unl) { const u = unl(g); u.played++; if (ok) u.solved = (u.solved ?? 0) + 1; if (r.clean) u.perfect++; }
       save();
       renderHintBtn(g); renderResult(g); renderHub(); renderStreak();
+      if (ok) celebrate(r.clean ? 'Solved! 🏅' : 'Solved!');
     };
     // a finished puzzle is one of: solved with no hints, solved with hints, or out of tries
     const outcome = r => (!r.ok ? '❌ Out of tries' : (r.clean ?? r.hints === 0) ? '🏅 No hints' : `💡 ${plural(r.hints, 'hint')}`);
@@ -3388,7 +3616,8 @@
       const { n: N, c: C } = CFG.fl, SZ = N, VB = 336, P = 8, S = (VB - 2 * P) / N, NS = 'http://www.w3.org/2000/svg';
       const svg = $('#flSvg'), st = $('#flStatus'), r0 = rng(seedFor(1));
       const TILE = ['red circle', 'blue square', 'yellow triangle', 'teal diamond'].slice(0, C);
-      GBY.fl.blurb = `${N}×${N} grid · ${C} tile types`;
+      GBY.fl.blurb = `Split into ${N} regions`;
+      $('#flGoal').innerHTML = `🎯 Split the grid into <b>${N} regions</b> of ${N} squares`;
       $('#flRules').innerHTML = `<b>Drag across squares</b> to wall off a region, or tap a single line to add or remove one wall. Split the grid into <b>${N} regions of ${N} squares</b>, each holding <b>exactly one of every tile</b> (${TILE.join(', ')}). Balanced regions turn green. A wrong Check counts as a mistake.`;
 
       // Random partition of the grid into N connected regions of N squares
@@ -3657,10 +3886,11 @@
       const W = base.slice(off, off + len), L = len - 1;
       GBY.cr.blurb = `${CFG.cr.blanks}-word chain`;
       const giveTxt = CFG.cr.show === 0 ? 'No letters are given, only each word\'s length.' : `Each blank starts with ${plural(CFG.cr.show, 'letter')} given.`;
-      $('#crRules').innerHTML = `Fill the chain from top to bottom. Each neighboring pair makes a <b>compound word</b> (SNOW + BALL = snowball). <b>Tap the highlighted word and type.</b> ${giveTxt} A wrong guess reveals a letter. A hint fills in the word.`;
+      $('#crRules').innerHTML = `Fill the chain from top to bottom. Each neighboring pair makes a <b>compound word</b> (SNOW + BALL = snowball). <b>Tap the highlighted word and type.</b> ${giveTxt} A wrong guess reveals a letter, and so does a hint.`;
 
       const R = rec('cr');
       R.prog ??= { cur: 1, shown: W.map((w, i) => (i === 0 || i === L ? w.length : Math.min(CFG.cr.show, w.length - 1))), how: [], tries: [] };
+      R.prog.hl ??= {}; // words that got a hint letter
       const P = R.prog, box = $('#chain'), st = $('#crStatus');
       let input = null;
       const rev = i => i === 0 || i === L || i < P.cur;
@@ -3697,7 +3927,7 @@
             input.setAttribute('aria-label', `Word ${i + 1} of ${W.length}, ${w.length} letters${P.shown[i] ? `, starts with ${w.slice(0, P.shown[i])}` : ''}. Type your guess and press Enter.`);
             input.addEventListener('input', () => { input.value = input.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, w.length); paintActive(); });
             input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
-            input.addEventListener('focus', paintActive);
+            input.addEventListener('focus', () => { paintActive(); keepInView(); });
             input.addEventListener('blur', paintActive);
             d.append(input);
           }
@@ -3710,6 +3940,18 @@
         });
         paintActive();
       };
+      // on phones the keyboard covers most of the screen: scroll so the word being typed sits in the visible
+      // space just above it (visualViewport is the part of the page you can actually see)
+      const keepInView = () => {
+        const go = () => {
+          const row = input?.parentElement; if (!row || document.activeElement !== input) return;
+          const vv = window.visualViewport, top = vv ? vv.offsetTop : 0, h = vv ? vv.height : innerHeight;
+          const r = row.getBoundingClientRect(), want = top + Math.max(12, h * 0.28);
+          if (r.top < top + 8 || r.bottom > top + h - 8 || Math.abs(r.top - want) > h * 0.25) window.scrollBy({ top: r.top - want, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        };
+        go(); setTimeout(go, 320); // again once the keyboard has finished opening
+      };
+      window.visualViewport?.addEventListener('resize', () => { if (input && document.activeElement === input) keepInView(); });
       const advance = how => {
         P.how[P.cur] = how; P.cur++; save();
         if (P.cur >= L) { st.textContent = 'Chain complete!'; st.className = 'status win'; finish('cr', true); }
@@ -3719,7 +3961,7 @@
         const w = W[P.cur], g = input.value;
         if (g.length < w.length) { st.textContent = `Fill in all ${w.length} letters first.`; st.className = 'status'; input.focus(); return; }
         P.tries[P.cur] = (P.tries[P.cur] ?? 0) + 1;
-        if (g === w) { st.textContent = `Yes! ${(W[P.cur - 1] + w).toLowerCase()}.`; st.className = 'status win'; advance('a'); }
+        if (g === w) { st.textContent = `Yes! ${(W[P.cur - 1] + w).toLowerCase()}.`; st.className = 'status win'; advance(P.hl[P.cur] ? 'h' : 'a'); }
         else {
           miss('cr');
           const more = P.shown[P.cur] < w.length - 1;
@@ -3728,12 +3970,18 @@
           st.textContent = more ? 'Not quite. Another letter revealed.' : 'Not quite.'; st.className = 'status err';
         }
         draw();
-        if (!R.done) input?.focus();
+        if (!R.done) { input?.focus({ preventScroll: true }); keepInView(); }
       };
       $('#crSubmit').addEventListener('click', submit);
       GBY.cr.strip = r => { const m = []; for (let i = 1; i < L; i++) m.push(r.prog.how[i] === 'h' ? HINT : r.prog.how[i] ? ATT(r.prog.tries?.[i] ?? 1) : '⬜'); return m.join(''); };
       handlers.cr = {
-        hint() { st.textContent = `Hint: the word was ${W[P.cur]}.`; st.className = 'status'; advance('h'); draw(); if (!R.done) input?.focus(); },
+        hint() {
+          const w = W[P.cur]; P.hl[P.cur] = true;
+          // reveal one more letter; revealing the last one solves the word
+          if (P.shown[P.cur] < w.length - 1) { P.shown[P.cur]++; save(); st.textContent = `Hint: the word starts with ${w.slice(0, P.shown[P.cur])}.`; st.className = 'status'; }
+          else { st.textContent = `Hint: the word was ${w}.`; st.className = 'status'; advance('h'); }
+          draw(); if (!R.done) input?.focus();
+        },
         focus() { input?.focus(); },
       };
       if (R.done) { st.textContent = 'Chain complete!'; st.className = 'status win'; }
@@ -7328,17 +7576,28 @@
       sec.innerHTML = `<div class="gtop"><button type="button" class="back" aria-label="Back to Free Games"><span class="arr" aria-hidden="true">←</span><span class="blabel">Free Games</span></button><span class="lvlchip">Best <b class="arcbest">0</b></span></div>
     <div><p class="tag">Free game</p><h2 id="arc-${def.id}H" tabindex="-1">${def.name}</h2></div>
     <div class="board arcboard"><div class="archud" aria-live="off"></div><div class="arcstage"></div><div class="arcpad"></div><p class="status arcstatus" role="status"></p>
-      <div class="actions"><button type="button" class="btn arcpause">⏸ Pause</button><button type="button" class="btn arcnew">↺ New game</button></div></div>
+      <div class="actions"><button type="button" class="btn arcpause">⏸ Pause</button><button type="button" class="btn arcnew">↺ New game</button>${def.focus ? '<button type="button" class="btn arcfocus" aria-pressed="false">⛶ Focus mode</button>' : ''}</div></div>
     <div class="howto"><h3>How to play</h3><div class="rules">${def.rules}</div></div>`;
       $('#main').append(sec);
       $('.back', sec).addEventListener('click', () => show('free'));
+      if (def.focus) $('.arcfocus', sec).addEventListener('click', () => { store.arcFocus = !store.arcFocus; save(); applyFocus(def.id); });
+      // in Focus mode the stats strip carries its own leave and pause buttons, so there's no extra row
+      const addFocusButtons = () => {
+        const strip = $('.bdside', sec); if (!def.focus || !strip) return;
+        const ex = document.createElement('button'); ex.type = 'button'; ex.className = 'fxbtn fxexit'; ex.textContent = '✕'; ex.setAttribute('aria-label', 'Exit focus mode');
+        const pz = document.createElement('button'); pz.type = 'button'; pz.className = 'fxbtn fxpause'; pz.textContent = '❚❚'; pz.setAttribute('aria-label', 'Pause or resume');
+        ex.addEventListener('click', () => $('.arcfocus', sec).click());
+        pz.addEventListener('click', () => $('.arcpause', sec).click());
+        strip.prepend(ex); strip.append(pz);
+      };
+      queueMicrotask(addFocusButtons);
       const api = {
         sec, stage: $('.arcstage', sec), pad: $('.arcpad', sec), hud: $('.archud', sec),
         say: (m, cls = '') => { const s = $('.arcstatus', sec); s.textContent = m; s.className = `status arcstatus ${cls}`; },
         best: () => arcData(def.id).best,
         // record a finished game; returns true for a new best
         over: score => { const d = arcData(def.id); d.played++; const nb = score > d.best; if (nb) d.best = score; save(); $('.arcbest', sec).textContent = d.best; renderFree(); return nb; },
-        setPauseLabel: t => { $('.arcpause', sec).textContent = t; },
+        setPauseLabel: t => { $('.arcpause', sec).textContent = t; const f = $('.fxpause', sec); if (f) { f.textContent = /Resume/.test(t) ? '▶' : '❚❚'; f.setAttribute('aria-label', /Resume/.test(t) ? 'Resume' : 'Pause'); } },
         // touch/mouse button that repeats while held, like a key
         padBtn: (label, aria, key, cls = '') => {
           const b = document.createElement('button'); b.type = 'button'; b.className = `padbtn ${cls}`; b.innerHTML = label; b.setAttribute('aria-label', aria);
@@ -7350,23 +7609,30 @@
         },
         // touch play for falling-piece games, right on the board: drag sideways to move (one column per column-width),
         // tap to turn, and drag down to drop faster until you let go
+        // Each drag commits to one direction once it has moved a little: sideways moves the piece, down drops it
+        // faster. A sideways drag never turns into a drop, and a drop needs a clear, mostly straight pull down.
         swipe: (el, cols, h) => {
-          let pid = null, sx = 0, sy = 0, col = 0, t0 = 0, moved = false, soft = false;
+          let pid = null, sx = 0, sy = 0, col = 0, t0 = 0, moved = false, soft = false, axis = null;
           el.style.touchAction = 'none';
           el.addEventListener('pointerdown', e => {
             if (e.pointerType === 'mouse' && e.button !== 0) return;
             e.preventDefault(); pid = e.pointerId; try { el.setPointerCapture(pid); } catch { /* ignore */ }
-            sx = e.clientX; sy = e.clientY; col = 0; t0 = performance.now(); moved = false; soft = false;
+            sx = e.clientX; sy = e.clientY; col = 0; t0 = performance.now(); moved = false; soft = false; axis = null;
           });
           el.addEventListener('pointermove', e => {
             if (e.pointerId !== pid) return;
             const cw = el.getBoundingClientRect().width / cols, dx = e.clientX - sx, dy = e.clientY - sy;
             if (Math.hypot(dx, dy) > 9) moved = true;
-            const c = Math.trunc(dx / (cw * 0.9));
-            while (c > col) { h.step(1); col++; }
-            while (c < col) { h.step(-1); col--; }
-            const want = dy > cw * 0.9 && dy > Math.abs(dx) * 0.8;
-            if (want !== soft) { soft = want; h.soft(soft); }
+            if (!axis && Math.hypot(dx, dy) > Math.max(14, cw * 0.5)) axis = Math.abs(dx) >= Math.abs(dy) * 0.6 ? 'x' : dy > 0 ? 'down' : 'up';
+            if (axis === 'x') {
+              const c = Math.trunc(dx / (cw * 0.9));
+              while (c > col) { h.step(1); col++; }
+              while (c < col) { h.step(-1); col--; }
+            } else if (axis === 'down') {
+              // drop faster only after a firm pull (about two squares) that stays mostly straight down
+              const want = dy > cw * 2 && Math.abs(dx) < dy * 0.5;
+              if (want !== soft) { soft = want; h.soft(soft); }
+            }
           });
           const end = (e, tap) => { if (e.pointerId !== pid) return; pid = null; if (soft) { soft = false; h.soft(false); } if (tap && !moved && performance.now() - t0 < 400) h.tap(); };
           el.addEventListener('pointerup', e => end(e, true));
@@ -7408,15 +7674,25 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) arcCur?.autoPause(); });
     window.addEventListener('blur', () => arcCur?.releaseKeys?.());
     // called from show(): pause the game being left, wake the one being shown
+    // Focus mode: the board fills the screen; the choice is remembered for Block Drop and Dr. Biotic
+    const applyFocus = id => {
+      const g = id && ARC.find(x => x.id === id), on = !!(g?.focus && store.arcFocus);
+      $$('.arcview').forEach(sec => sec.classList.toggle('focus', on && sec.id === `v-arc-${id}`));
+      document.body.classList.toggle('arcfocusing', on);
+      if (g?.focus) { const b = $(`#v-arc-${id} .arcfocus`); b.textContent = on ? '✕ Exit focus' : '⛶ Focus mode'; b.setAttribute('aria-pressed', String(on)); }
+      if (on) $(`#v-arc-${id}`).scrollTop = 0;
+      g?.ctl?.shown();
+    };
     const arcOnShow = v => {
       const id = v.startsWith('arc-') ? v.slice(4) : null;
       const next = id ? ARC.find(g => g.id === id)?.ctl ?? null : null;
       if (arcCur && arcCur !== next) { arcCur.autoPause(); arcCur.releaseKeys?.(); }
       arcCur = next;
+      applyFocus(id);
       if (next) {
         next.shown(); arcTutor(id);
         // on short screens, bring the whole board (stage plus buttons) into view
-        const bd = $(`#v-arc-${id} .arcboard`); if (bd && bd.getBoundingClientRect().bottom > innerHeight) bd.scrollIntoView({ block: 'start' });
+        const bd = $(`#v-arc-${id} .arcboard`); if (bd && !store.arcFocus && bd.getBoundingClientRect().bottom > innerHeight) bd.scrollIntoView({ block: 'start' });
       }
       if (v === 'free') renderFree();
     };
@@ -7431,13 +7707,13 @@
 
     // ----- Block Drop: falling-block puzzle with classic rules (10×20 well, one-piece preview, no hold, no ghost, no hard drop) -----
     registerArcade({
-      id: 'blocks', name: 'Block Drop', icon: '🟦', blurb: 'Fit falling blocks into full lines',
+      id: 'blocks', name: 'Block Drop', focus: true, icon: '🟦', blurb: 'Fit falling blocks into full lines',
       rules: `<p>Pieces made of four blocks fall into the well. Move and turn them so they fill whole rows; a full row clears. Clear four rows at once for the big score.</p>
-    <p><b>Touch:</b> drag left or right on the well to move, tap it to turn, drag down to drop faster. <b>Keys:</b> ← → move, ↓ drop faster, ↑ or X turn clockwise, Z turn counter-clockwise, P pause.</p>
+    <p><b>Touch:</b> drag left or right on the well to move, tap it to turn, drag down to drop faster. <b>Keys:</b> ← → move, ↓ drop faster, ↑ or X turn, P pause. Pieces turn one way (clockwise).</p>
     <p>Every 10 rows the level goes up and pieces fall faster. Points per clear: 1 row 40, 2 rows 100, 3 rows 300, 4 rows 1,200, times the level plus one. Pushing a piece down also scores a point a row. The game ends when the stack reaches the top.</p>`,
       tutorial: [
         { title: 'Welcome to Block Drop', html: 'Blocks fall one at a time. <b>Move</b> them left and right and <b>turn</b> them to fill whole rows. Full rows clear away.' },
-        { title: 'Controls', html: 'On a touch screen, <b>drag</b> left or right on the well to move, <b>tap</b> to turn, and <b>drag down</b> to drop faster. With a keyboard: <b>← →</b> move, <b>↓</b> fall faster, <b>↑</b> or <b>X</b> turn, <b>Z</b> turn the other way, <b>P</b> pause.' },
+        { title: 'Controls', html: 'On a touch screen, <b>drag</b> left or right on the well to move, <b>tap</b> to turn, and <b>drag down</b> to drop faster. With a keyboard: <b>← →</b> move, <b>↓</b> fall faster, <b>↑</b> or <b>X</b> turn, <b>P</b> pause. Pieces always turn the same way.' },
         { title: 'Scoring', html: 'Clear several rows at once for more points: four at once scores 1,200 × (level + 1). Every 10 rows the level rises and the pieces speed up. Pick a starting level to begin.' },
       ],
       build(api) {
@@ -7516,7 +7792,7 @@
           while (well.length < ROWS) well.unshift(Array(COLS).fill(null));
           score += [0, 40, 100, 300, 1200][n] * (level + 1); lines += n;
           const lv = Math.max(startLevel, Math.floor(lines / 10));
-          if (lv > level) { level = lv; api.say(`Level ${level}!`); } else if (n === 4) api.say('Four rows at once!');
+          if (lv > level) { level = lv; api.say(`Level ${level}!`); celebrate(`Level ${level}!`); } else if (n === 4) api.say('Four rows at once!');
           clearing = null; are = 10; hud();
         };
         const tryMove = (dx, dy, dr = 0) => {
@@ -7581,8 +7857,7 @@
             if (phase !== 'play') { if (down && phase === 'paused') resume(); return; }
             held[k] = down;
             if (!down || !piece || clearing) return;
-            if (k === 'up' || k === 'b') tryMove(0, 0, 1);
-            else if (k === 'a') tryMove(0, 0, -1);
+            if (k === 'up' || k === 'b' || k === 'a') tryMove(0, 0, 1); // one turn direction only
           },
           togglePause() { if (phase === 'play') pause(); else if (phase === 'paused') resume(); },
           autoPause: pause,
@@ -7596,15 +7871,15 @@
     // ----- Dr. Biotic: drop two-color capsules into the jar and line up 4 of a color to wipe out the germs -----
     // (saved under the id 'pills' so best scores from when it was called Pill Pop carry over)
     registerArcade({
-      id: 'pills', name: 'Dr. Biotic', icon: '💊', blurb: 'Dr. Biotic\'s capsules: match colors to wipe out the germs',
+      id: 'pills', name: 'Dr. Biotic', focus: true, icon: '💊', blurb: 'Dr. Biotic\'s capsules: match colors to wipe out the germs',
       rules: `<p>Germs in three colors live in the jar. Two-color capsules drop in one at a time. Line up <b>four or more of the same color</b> in a row or column, counting germs and capsule halves, and they all vanish. Clear every germ to finish the level.</p>
     <p>When part of a capsule is cleared, any half left without support drops down, which can set off chain reactions. Germs never fall.</p>
-    <p><b>Touch:</b> drag left or right on the jar to move the capsule, tap to turn it, drag down to drop it faster. <b>Keys:</b> ← → move, ↓ drop faster, ↑ or X turn clockwise, Z turn the other way, P pause.</p>
+    <p><b>Touch:</b> drag left or right on the jar to move the capsule, tap to turn it, drag down to drop it faster. <b>Keys:</b> ← → move, ↓ drop faster, ↑ or X turn, P pause. Capsules turn one way (clockwise).</p>
     <p>Each level adds four more germs. Clearing several germs with one capsule scores 100, 200, 400, 800… each, times 1, 2 or 3 for low, medium or high speed. The game ends when the jar fills to the top.</p>`,
       tutorial: [
         { title: 'Dr. Biotic needs you', html: 'Germs in red, yellow and blue have moved into Dr. Biotic\'s jar. The doctor\'s capsules are the cure: each capsule has <b>two colored halves</b>.' },
         { title: 'Line up four', html: 'Put <b>four or more of one color</b> in a row or a column, counting germs and capsule halves, and they disappear. Wipe out every germ to clear the level.' },
-        { title: 'Controls', html: 'On a touch screen, <b>drag</b> left or right on the jar to move, <b>tap</b> to turn the capsule, and <b>drag down</b> to drop it faster. With a keyboard: <b>← →</b> move, <b>↓</b> drop faster, <b>↑</b> or <b>X</b> turn, <b>Z</b> turn the other way, <b>P</b> pause. Pick a level and speed to start.' },
+        { title: 'Controls', html: 'On a touch screen, <b>drag</b> left or right on the jar to move, <b>tap</b> to turn the capsule, and <b>drag down</b> to drop it faster. With a keyboard: <b>← →</b> move, <b>↓</b> drop faster, <b>↑</b> or <b>X</b> turn, <b>P</b> pause. Capsules always turn the same way. Pick a level and speed to start.' },
       ],
       build(api) {
         const COLS = 8, ROWS = 16, CS = 26, W = COLS * CS, H = ROWS * CS;
@@ -7628,7 +7903,22 @@
         let jar, cap, nextCap, phase = 'title', level = 0, speedI = 1, score = 0, held = {}, fallT = 0, dasDir = 0, das = 0, pills = 0;
         let busy = null, chain = 0, raf = 0, last = 0, acc = 0, wob = 0, startLevel = 0;
         const germsLeft = () => jar.flat().filter(c => c?.germ).length;
-        const randCap = () => [Math.floor(Math.random() * 3), Math.floor(Math.random() * 3)];
+        // capsules come from a shuffled set of all 9 color pairs (so every color turns up evenly), and once
+        // germs of only some colors are left, at most 2 capsules in a row can miss all of those colors
+        let capBag = [], dry = 0;
+        const randCap = () => {
+          if (!capBag.length) { capBag = [0, 1, 2].flatMap(a => [0, 1, 2].map(b => [a, b])); for (let i = capBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[capBag[i], capBag[j]] = [capBag[j], capBag[i]]; } }
+          const need = jar ? new Set(jar.flat().filter(c => c?.germ).map(c => c.c)) : new Set([0, 1, 2]);
+          const hits = p => p.some(c => need.has(c));
+          let i = capBag.length - 1;
+          if (need.size && dry >= 2 && !hits(capBag[i])) {
+            const j = capBag.findIndex(hits);
+            if (j >= 0) i = j; else { const c = [...need][Math.floor(Math.random() * need.size)]; capBag.push([c, Math.floor(Math.random() * 3)]); i = capBag.length - 1; }
+          }
+          const p = capBag.splice(i, 1)[0];
+          dry = hits(p) ? 0 : dry + 1;
+          return Math.random() < 0.5 ? p : [p[1], p[0]];
+        };
         // capsule: two halves; o = 0 horizontal (second half to the right), 1 vertical (second half above)
         const halves = (c = cap, o = c.o, x = c.x, y = c.y) => (o === 0 ? [[x, y], [x + 1, y]] : [[x, y], [x, y - 1]]);
         const free = (x, y) => x >= 0 && x < COLS && y < ROWS && (y < 0 || !jar[y][x]);
@@ -7652,7 +7942,7 @@
           cap = { cols: nextCap, o: 0, x: 3, y: 0 }; nextCap = randCap(); drawNext(); fallT = 0; pills++;
           if (!fits(0, 3, 0)) { cap = null; gameOver(); }
         };
-        const startLevelPlay = () => { fillJar(); cap = null; busy = null; nextCap = randCap(); hud(); spawn(); phase = 'play'; overlay.hidden = true; api.say(`Level ${level}: ${germsLeft()} germs.`); loopStart(); };
+        const startLevelPlay = () => { fillJar(); cap = null; busy = null; capBag = []; dry = 0; nextCap = randCap(); hud(); spawn(); phase = 'play'; overlay.hidden = true; api.say(`Level ${level}: ${germsLeft()} germs.`); loopStart(); };
         const newGame = () => { level = startLevel; score = 0; pills = 0; held = {}; api.setPauseLabel('⏸ Pause'); startLevelPlay(); };
         const title = () => {
           phase = 'title'; overlay.hidden = false; cancelAnimationFrame(raf);
@@ -7677,7 +7967,7 @@
           overlay.hidden = false;
           overlay.innerHTML = `<div class="arccard"><h3>Level ${level} clear!</h3><p class="big">${score.toLocaleString()}</p><button type="button" class="btn primary arcgo">▶ Next level</button></div>`;
           $('.arcgo', overlay).addEventListener('click', () => { level = Math.min(level + 1, 20); startLevelPlay(); });
-          api.say(`Level clear! On to level ${Math.min(level + 1, 20)}.`); $('.arcgo', overlay).focus();
+          api.say(`Level clear! On to level ${Math.min(level + 1, 20)}.`); $('.arcgo', overlay).focus(); celebrate(`Level ${level} clear!`);
         };
         // put the capsule into the jar as two linked halves, then resolve matches and falling halves
         const land = () => {
@@ -7819,7 +8109,7 @@
             if (phase !== 'play') { if (down && phase === 'paused') resume(); return; }
             held[k] = down;
             if (!down || !cap || busy) return;
-            if (k === 'up' || k === 'b') rotate(1); else if (k === 'a') rotate(-1);
+            if (k === 'up' || k === 'b' || k === 'a') rotate(1); // one turn direction only
           },
           togglePause() { if (phase === 'play') pause(); else if (phase === 'paused') resume(); },
           autoPause: pause,
@@ -7913,7 +8203,13 @@
         };
         const hud = () => { const L = look(data.cleared ?? 0); api.hud.innerHTML = `<span>Score <b>${score.toLocaleString()}</b></span><span>Round <b>${round + 1}</b></span><span>Lottie: <b>${L.n}</b></span>`; };
         const makeRound = n => {
-          if (n < ROUNDS.length) return ROUNDS[n];
+          if (n < ROUNDS.length) {
+            // the hand-made rounds look different each game: colors are swapped around, and half the time the
+            // whole round is flipped left to right (reversing each row mirrors the offset rows exactly)
+            const perm = shuffle([...'abcdef']), map = Object.fromEntries([...'abcdef'].map((ch, i) => [ch, perm[i]]));
+            const flip = Math.random() < 0.5;
+            return ROUNDS[n].map(row => { const r = [...row].map(ch => map[ch] ?? ch); return (flip ? r.reverse() : r).join(''); });
+          }
           // later rounds are made up: all six colors, more rows, clumpy groups
           const rows = Math.min(10, 7 + Math.floor((n - ROUNDS.length) / 2)), out = [];
           for (let r = 0; r < rows; r++) {
@@ -8176,7 +8472,7 @@
           data.cleared = (data.cleared ?? 0) + 1; save();
           const up = tierOf(data.cleared) > before, L = look(data.cleared);
           const bonus = 1000 * (round + 1) + Math.max(0, 6 - Math.floor(ceilY / RH)) * 500;
-          score += bonus; hud(); cheer = 90;
+          score += bonus; hud(); cheer = 90; celebrate(`Round ${round + 1} clear!`);
           overlay.hidden = false;
           overlay.innerHTML = `<div class="arccard"><h3>Round ${round + 1} clear!</h3><p>Bonus <b>+${bonus.toLocaleString()}</b></p><p class="big">${score.toLocaleString()}</p>${up ? `<p><b>Lottie got a new look: ${L.n}${L.gear ? ` with ${{ spots: 'spots', bandana: 'a bandana', cap: 'a cap', shades: 'shades', crown: 'a crown' }[L.gear]}` : ''}!</b></p>` : ''}<button type="button" class="btn primary arcgo">▶ Next round</button></div>`;
           $('.arcgo', overlay).addEventListener('click', () => { round++; loadRound(); api.say(`Round ${round + 1}.`); play(); });
