@@ -3942,16 +3942,23 @@
       };
       // on phones the keyboard covers most of the screen: scroll so the word being typed sits in the visible
       // space just above it (visualViewport is the part of the page you can actually see)
-      const keepInView = () => {
-        const go = () => {
+      // On phones the keyboard covers most of the screen. Once the keyboard has finished opening (no size change
+      // for a moment), scroll ONCE, instantly, and only if the word being typed is actually hidden. Never re-centre,
+      // and ignore the size changes our own scroll causes: on iPhone, scrolling with the keyboard open fires
+      // visualViewport resize events, and reacting to those made the page bounce up and down.
+      let kvTimer = 0, kvQuietUntil = 0;
+      const keepInView = (wait = 350) => {
+        clearTimeout(kvTimer);
+        kvTimer = setTimeout(() => {
           const row = input?.parentElement; if (!row || document.activeElement !== input) return;
           const vv = window.visualViewport, top = vv ? vv.offsetTop : 0, h = vv ? vv.height : innerHeight;
-          const r = row.getBoundingClientRect(), want = top + Math.max(12, h * 0.28);
-          if (r.top < top + 8 || r.bottom > top + h - 8 || Math.abs(r.top - want) > h * 0.25) window.scrollBy({ top: r.top - want, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-        };
-        go(); setTimeout(go, 320); // again once the keyboard has finished opening
+          const r = row.getBoundingClientRect(), pad = 12;
+          if (r.top >= top + pad && r.bottom <= top + h - pad) return; // already visible: leave the page alone
+          kvQuietUntil = performance.now() + 800;
+          window.scrollTo(0, Math.max(0, window.scrollY + r.top - (top + Math.min(h * 0.25, 90))));
+        }, wait);
       };
-      window.visualViewport?.addEventListener('resize', () => { if (input && document.activeElement === input) keepInView(); });
+      window.visualViewport?.addEventListener('resize', () => { if (input && document.activeElement === input && performance.now() > kvQuietUntil) keepInView(); });
       const advance = how => {
         P.how[P.cur] = how; P.cur++; save();
         if (P.cur >= L) { st.textContent = 'Chain complete!'; st.className = 'status win'; finish('cr', true); }
