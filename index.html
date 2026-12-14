@@ -2928,6 +2928,41 @@
       justify-content: space-between
     }
 
+    .fxbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%
+    }
+
+    .arcview.focus .fxbar {
+      justify-content: space-between
+    }
+
+    .arcview.focus .arcboard,
+    .arcview.focus .arcstage,
+    .arcview.focus .bbwrap {
+      width: 100%
+    }
+
+    .arcview.focus .bbwrap {
+      gap: 8px
+    }
+
+    .arcview.focus .bbwrap>.arccv {
+      width: min(calc(100% - 62px), 600px, calc((100svh - 110px) * 256 / 432))
+    }
+
+    .arcview.focus .bbside .cwheel.vert {
+      width: 48px
+    }
+
+    .arcview.focus .firebtn {
+      width: 54px;
+      height: 54px
+    }
+
     .arcview.focus .padhint {
       display: none
     }
@@ -7590,7 +7625,12 @@
       if (def.focus) $('.arcfocus', sec).addEventListener('click', () => { store.arcFocus = !store.arcFocus; save(); applyFocus(def.id); });
       // in Focus mode the stats strip carries its own leave and pause buttons, so there's no extra row
       const addFocusButtons = () => {
-        const strip = $('.bdside', sec); if (!def.focus || !strip) return;
+        if (!def.focus) return;
+        let strip = $('.bdside', sec);
+        if (!strip) { // games without a stats strip: the score bar becomes the strip
+          const hud = $('.archud', sec); strip = document.createElement('div'); strip.className = 'fxbar';
+          hud.before(strip); strip.append(hud);
+        }
         const ex = document.createElement('button'); ex.type = 'button'; ex.className = 'fxbtn fxexit'; ex.textContent = '✕'; ex.setAttribute('aria-label', 'Exit focus mode');
         const pz = document.createElement('button'); pz.type = 'button'; pz.className = 'fxbtn fxpause'; pz.textContent = '❚❚'; pz.setAttribute('aria-label', 'Pause or resume');
         ex.addEventListener('click', () => $('.arcfocus', sec).click());
@@ -8131,7 +8171,7 @@
     // ----- Bubble Bounce: aim-and-shoot marble puzzler. Bank shots off the walls, match 3+ to pop, cut groups loose to drop them -----
     // Lottie the axolotl (an original character) runs the cannon and changes color and outfit as you clear rounds.
     registerArcade({
-      id: 'bubbles', name: 'Bubble Bounce', icon: '🫧', blurb: 'Bank marbles off the walls to pop matching groups',
+      id: 'bubbles', name: 'Bubble Bounce', focus: true, icon: '🫧', blurb: 'Bank marbles off the walls to pop matching groups',
       rules: `<p>Roll the wheel to aim Lottie's cannon, then press the red <b>★</b> button to fire. Marbles bounce off the side walls, so you can bank a shot around others to reach a tricky spot. A shot sticks where it lands.</p>
     <p>Connect <b>3 or more</b> marbles of the same color and they pop. Any marbles left hanging with nothing holding them to the ceiling drop off too, and drops are worth far more than pops. Clear every marble to finish the round.</p>
     <p>Every few shots the ceiling pushes the whole pile down; the pile shakes just before it moves. Later rounds bring more colors, a faster ceiling and a shorter aiming guide. If a marble crosses the dashed line, the game is over. Wait too long to fire and the cannon fires by itself.</p>
@@ -8146,15 +8186,29 @@
         const R = 16, D = 32, RH = 27.7, W = 8 * D, H = 432, PIV_Y = H - 20, BARREL = 42, LINE_Y = H - 84, MAXR = 15, SPD = 10;
         const COLORS = ['#ff4f63', '#ffcb2e', '#3f9bff', '#3fcf6a', '#b57bff', '#ff9a3c'];
         // rounds: letters a–f are colors, '.' is empty. Even rows hold 8 marbles, odd rows 7 (shifted half a marble right)
+        // 20 hand-made rounds, ordered so a careful player's win rate slides from about 100% (round 1)
+        // to about 20% (round 20); measured with a simulator of the game and a test player. Made-up rounds start at 21.
         const ROUNDS = [
           ['aabbccdd', 'abbccdd', 'ccddaabb', 'cddaabb', 'aabbccdd', 'abbccdd'],
-          ['abcdabcd', 'bcdabcd', 'cdabcdab', 'dabcdab', 'abcdabcd', 'bcdabcd'],
-          ['aaabbbcc', 'cceeedd', 'ddaaaeee', 'bbbcccd', 'eeddaabb', 'aabbcce'],
-          ['ab....ba', 'cd...dc', 'ee....ee', 'da...ad', 'bcdeedcb', 'aecccea', 'bbddccbb'],
-          ['abcdeabc', 'cdeabcd', 'eabcdeab', 'bcdeabc', 'deabcdea', 'abcdeab', 'cdeabcde'],
-          ['aabbccdd', 'eeffaab', 'ccddeeff', 'aabbccd', 'eeffaabb', 'ccddeef', 'aabbccdd'],
-          ['abcdefab', 'cdefabc', 'efabcdef', 'bcdefab', 'defabcde', 'fabcdef', 'abcdefab'],
-          ['abababab', 'cdcdcdc', 'efefefef', 'bababab', 'dcdcdcdc', 'fefefef', 'abababab', 'cdcdcdc'],
+          ['abbbabaa', 'ada.aba', 'aab..cdc', 'ad...ca', 'ba....dd', 'c.....d', 'cd....dd'],
+          ['...bd...', '.baaab.', '.baaccc.', 'abaacca', 'bdcadaca', 'bdcbbcc', 'ddadacbd', 'ddabbba', '..dccc..'],
+          ['cebadbbd', 'cdb.dee', 'cbb..deb', 'ea...dd', 'ea....ca', 'd.....c'],
+          ['beeeeddb', 'b.....d', 'b......c', 'a.....a', 'a......e', 'c.....c', 'c......c', 'beeccdc'],
+          ['ddddccbb', 'dccbcdd', '.b....b.', '.a...d.', '.c....b.', '.b...b.', '.d....d.', 'ddbaabd', 'dddaacbd'],
+          ['bbcccccd', 'bbbbccc', '.b....c.', '.b...c.', '.b....b.', '.b...c.', '.a....a.', 'aaccbbb', 'bbbddbbd'],
+          ['aa....cc', 'ac....c', 'cc....ca', 'ca....c', 'da....cc', 'da....d', 'abbabaad', 'ccaacbb', 'cbadcdbb'],
+          ['...be...', '...c...', '...af...', '...e...', '...ee...', 'ccbdddb', 'dcfddaaa', 'dcbdcab'],
+          ['bbbaaedc', 'bae.aea', 'bee..ccd', 'cc...cc', 'cc....ba'],
+          ['febeffff', 'fecceee', 'feee....', 'faaee..', 'eeefcf..', 'ceeaabb', 'ddffabbf'],
+          ['...cc...', '.bccab.', '.bdddcc.', 'dbadbbb', 'daaabacb', 'ddbaabb', '.aacdba.', '.bdabd.'],
+          ['aeebcdad', 'abbbbbb', '.b....d.', '.d...c.', '.a....b.', '.e...b.', '.d....d.', 'bcabacb', 'dccaeeeb'],
+          ['cbaaaccc', 'bbbbccc', '.b....c.', '.b...c.', '.d....d.', '.c...b.', '.c....c.', 'aaddcca', 'abddbdaa'],
+          ['ad....dd', 'aa....d', 'aa....dd', 'aa....b', 'ac....bb', 'ee....a', 'edddddde', 'eeedcce', 'eeecccea'],
+          ['eaedaeee', 'ecaacce', '.d....e.', '.a...a.', 'dbbbaadd', 'eebdcbb'],
+          ['...cc...', '.bcddd.', '.cdddab.', 'aadcbcb', 'aaaccbbc', 'aabaacc', 'cbcdabdb', 'acbaadb', '..babd..'],
+          ['dcdcccca', 'aaabcda', 'aacbbbdd', 'dbcaaaa', 'dbbcbdcc', 'caaaadc', 'ccccaacc', 'dbdbcab', 'dbaabbbd'],
+          ['efffbdde', 'effcaad', 'eeed....', 'bffaf..', 'cfeaad..', 'ffdaeaf', 'fdeeeddd', 'fdcbebb'],
+          ['bbbeeafc', 'ffaccbb', 'ceecaabb', 'eeddaae', 'eedaadce', 'dddfffc', 'eedfceed', 'dddffbb'],
         ];
         // Lottie's looks: a new color every two rounds cleared, and a new accessory as she goes
         const LOOKS = [
@@ -8233,7 +8287,7 @@
           grid = Array.from({ length: MAXR }, (_, r) => Array(rowLen(r)).fill(null));
           makeRound(round).forEach((s, r) => { for (let c = 0; c < rowLen(r); c++) { const ch = s[c]; if (ch && ch !== '.') grid[r][c] = 'abcdef'.indexOf(ch); } });
           ceilY = 0; shot = null; fx = []; shots = 0; idle = 0; ang = 90;
-          every = Math.max(4, 7 - Math.floor(round / 2)); // the ceiling comes down sooner in later rounds
+          every = Math.max(4, 8 - Math.floor(round / 3)); // the ceiling comes down sooner every three rounds
           bag = []; dealt = []; cur = pick(); nxt = pick();
           banner = { text: `Round ${round + 1}`, t: 80 };
           hud(); syncWheel();
@@ -8390,7 +8444,7 @@
         };
         const guide = () => {
           // a dotted line showing where the shot heads; it gets shorter in later rounds
-          const steps = round < 2 ? 60 : round < 5 ? 32 : 18;
+          const steps = round < 4 ? 60 : round < 8 ? 32 : 18;
           let [x, y] = muzzle(), a = ang * Math.PI / 180, vx = Math.cos(a) * 4, vy = -Math.sin(a) * 4;
           cx.fillStyle = 'rgba(255,255,255,.55)';
           for (let i = 0; i < steps; i++) {
@@ -8510,7 +8564,7 @@
           releaseKeys() { held = {}; aiming = false; },
           newGame() { grid = null; title(); },
           shown() { draw(); },
-          _debug: () => ({ grid, shot, get cur() { return cur; }, set cur(v) { cur = v; }, nxt, phase, score, round, ceilY, data, set ang(v) { setAng(v); }, get ang() { return ang; }, fire }),
+          _debug: () => ({ grid, shot, get cur() { return cur; }, set cur(v) { cur = v; }, nxt, phase, score, get round() { return round; }, set round(v) { round = v; loadRound(); }, get ceilY() { return ceilY; }, get shots() { return shots; }, get every() { return every; }, data, set ang(v) { setAng(v); }, get ang() { return ang; }, fire }),
         };
       },
     });
