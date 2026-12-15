@@ -606,16 +606,9 @@
       transition: opacity .4s
     }
 
-    .celebrate.out {
-      opacity: 0
-    }
+    .celebrate.out { opacity: 0 }
 
-    .celebrate canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%
-    }
+    .celebrate canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 
     .cbadge {
       position: relative;
@@ -632,58 +625,17 @@
       animation: cpop .7s cubic-bezier(.2, 1.6, .4, 1) both, cwiggle 1.2s .7s ease-in-out
     }
 
-    .cbadge .cstar {
-      color: #ff4f63;
-      font-size: .8em;
-      animation: cspin 1.6s linear infinite
-    }
+    .cbadge .cstar { color: #ff4f63; font-size: .8em; animation: cspin 1.6s linear infinite }
 
-    .cbadge .cstar:last-child {
-      color: #3f9bff;
-      animation-direction: reverse
-    }
+    .cbadge .cstar:last-child { color: #3f9bff; animation-direction: reverse }
 
-    .cbadge.calm,
-    .cbadge.calm .cstar {
-      animation: none
-    }
+    .cbadge.calm, .cbadge.calm .cstar { animation: none }
 
-    @keyframes cpop {
-      0% {
-        transform: scale(.2) rotate(-12deg);
-        opacity: 0
-      }
+    @keyframes cpop { 0% { transform: scale(.2) rotate(-12deg); opacity: 0 } 60% { opacity: 1 } 100% { transform: scale(1) rotate(0) } }
 
-      60% {
-        opacity: 1
-      }
+    @keyframes cwiggle { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-4deg) } 75% { transform: rotate(4deg) } }
 
-      100% {
-        transform: scale(1) rotate(0)
-      }
-    }
-
-    @keyframes cwiggle {
-
-      0%,
-      100% {
-        transform: rotate(0)
-      }
-
-      25% {
-        transform: rotate(-4deg)
-      }
-
-      75% {
-        transform: rotate(4deg)
-      }
-    }
-
-    @keyframes cspin {
-      to {
-        transform: rotate(360deg)
-      }
-    }
+    @keyframes cspin { to { transform: rotate(360deg) } }
 
     .big.outcome {
       font-size: 1.55rem;
@@ -691,13 +643,8 @@
       text-align: center
     }
 
-    .big.outcome.clean {
-      color: var(--good)
-    }
-
-    .big.outcome.lost {
-      color: var(--bad, #d6455d)
-    }
+    .big.outcome.clean { color: var(--good) }
+    .big.outcome.lost { color: var(--bad, #d6455d) }
 
     /* fault lines */
     #flSvg {
@@ -1522,10 +1469,7 @@
       width: 100%
     }
 
-    .cube-wrap .cube-scene {
-      grid-area: scene;
-      width: 100%
-    }
+    .cube-wrap .cube-scene { grid-area: scene; width: 100% }
 
     .cwheel {
       position: relative;
@@ -1540,36 +1484,16 @@
       -webkit-user-select: none
     }
 
-    .cwheel.grab {
-      cursor: grabbing
-    }
+    .cwheel.grab { cursor: grabbing }
 
-    .cwheel:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px
-    }
+    .cwheel:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
 
-    .cwheel.vert {
-      grid-area: v;
-      width: 48px;
-      height: min(280px, 72vw);
-      justify-self: start
-    }
+    .cwheel.vert { grid-area: v; width: 48px; height: min(280px, 72vw); justify-self: start }
 
-    .cwheel.horz {
-      grid-area: h;
-      height: 48px;
-      width: min(300px, 78%);
-      justify-self: center
-    }
+    .cwheel.horz { grid-area: h; height: 48px; width: min(300px, 78%); justify-self: center }
 
     .cwheel .ridges,
-    .cwheel .gloss {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none
-    }
+    .cwheel .gloss { position: absolute; inset: 0; border-radius: inherit; pointer-events: none }
 
     .cwheel.vert .ridges {
       background: repeating-linear-gradient(to bottom, #2f4a86 0 4px, #8fb0ee 4px 7px, #b9cff6 7px 14px);
@@ -1582,13 +1506,9 @@
     }
 
     /* shading that makes the roller look round: dark where it curves away, a soft shine down the middle */
-    .cwheel.vert .gloss {
-      background: linear-gradient(to bottom, rgba(10, 20, 50, .7), rgba(10, 20, 50, .05) 28%, rgba(255, 255, 255, .18) 50%, rgba(10, 20, 50, .05) 72%, rgba(10, 20, 50, .7)), linear-gradient(to right, rgba(255, 255, 255, .25), transparent 40%, rgba(0, 0, 0, .2))
-    }
+    .cwheel.vert .gloss { background: linear-gradient(to bottom, rgba(10, 20, 50, .7), rgba(10, 20, 50, .05) 28%, rgba(255, 255, 255, .18) 50%, rgba(10, 20, 50, .05) 72%, rgba(10, 20, 50, .7)), linear-gradient(to right, rgba(255, 255, 255, .25), transparent 40%, rgba(0, 0, 0, .2)) }
 
-    .cwheel.horz .gloss {
-      background: linear-gradient(to right, rgba(10, 20, 50, .7), rgba(10, 20, 50, .05) 28%, rgba(255, 255, 255, .18) 50%, rgba(10, 20, 50, .05) 72%, rgba(10, 20, 50, .7)), linear-gradient(to bottom, rgba(255, 255, 255, .25), transparent 40%, rgba(0, 0, 0, .2))
-    }
+    .cwheel.horz .gloss { background: linear-gradient(to right, rgba(10, 20, 50, .7), rgba(10, 20, 50, .05) 28%, rgba(255, 255, 255, .18) 50%, rgba(10, 20, 50, .05) 72%, rgba(10, 20, 50, .7)), linear-gradient(to bottom, rgba(255, 255, 255, .25), transparent 40%, rgba(0, 0, 0, .2)) }
 
     /* road block */
     .rbboard {
@@ -2862,9 +2782,7 @@
     }
 
     /* Focus mode: the game fills the whole screen; everything but the board steps aside */
-    body.arcfocusing {
-      overflow: hidden
-    }
+    body.arcfocusing { overflow: hidden }
 
     .arcview.focus {
       position: fixed;
@@ -2877,9 +2795,7 @@
       overflow-y: auto
     }
 
-    .arcview.focus> :not(.arcboard) {
-      display: none
-    }
+    .arcview.focus> :not(.arcboard) { display: none }
 
     .arcview.focus .arcboard {
       min-height: 100%;
@@ -2890,13 +2806,9 @@
       gap: 8px
     }
 
-    .arcview.focus .actions {
-      display: none
-    }
+    .arcview.focus .actions { display: none }
 
-    .fxbtn {
-      display: none
-    }
+    .fxbtn { display: none }
 
     .arcview.focus .fxbtn {
       display: grid;
@@ -2914,62 +2826,86 @@
       cursor: pointer
     }
 
-    .arcview.focus .fxpause {
-      background: var(--sun);
-      color: var(--sun-ink)
-    }
+    .arcview.focus .fxpause { background: var(--sun); color: var(--sun-ink) }
 
-    .fxbtn:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 2px
-    }
+    .fxbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
 
-    .arcview.focus .bdside {
-      justify-content: space-between
-    }
+    .arcview.focus .bdside { justify-content: space-between }
 
-    .fxbar {
+    .fxbar { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100% }
+
+    .arcview.focus .fxbar { justify-content: space-between }
+
+    .arcview.focus .arcboard, .arcview.focus .arcstage, .arcview.focus .bbwrap { width: 100% }
+
+    .arcview.focus .bbwrap { gap: 8px }
+
+    .arcview.focus .bbwrap>.arccv { width: min(calc(100% - 62px), 600px, calc((100svh - 175px) * 256 / 432)) }
+
+    /* Bubble Bounce power-up tray: its own row under the board */
+    #v-arc-bubbles .arcpad { flex-wrap: wrap; max-width: none }
+
+    #v-arc-bubbles .padhint { width: 100% }
+
+    .arcview.focus .archud span:nth-child(3) { display: none }
+
+    .bbtray { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; width: 100%; padding-top: 8px }
+
+    .pwbtn {
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%
+      gap: 6px;
+      min-height: 44px;
+      padding: 4px 12px 4px 8px;
+      border: 2.5px solid var(--outline);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      font: 700 .85rem var(--body);
+      box-shadow: var(--pop-sm);
+      cursor: pointer
     }
 
-    .arcview.focus .fxbar {
-      justify-content: space-between
+    .pwbtn .pwic { font-size: 1.3rem; line-height: 1 }
+
+    .pwbtn .pwn {
+      position: absolute;
+      top: -9px;
+      right: -9px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      box-sizing: border-box;
+      border: 2px solid var(--outline);
+      border-radius: 999px;
+      background: var(--sun);
+      color: var(--sun-ink);
+      font: 700 .78rem/18px var(--display);
+      text-align: center
     }
 
-    .arcview.focus .arcboard,
-    .arcview.focus .arcstage,
-    .arcview.focus .bbwrap {
-      width: 100%
-    }
+    .pwbtn:disabled { opacity: .45; cursor: default; box-shadow: none }
 
-    .arcview.focus .bbwrap {
-      gap: 8px
-    }
+    .pwbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
 
-    .arcview.focus .bbwrap>.arccv {
-      width: min(calc(100% - 62px), 600px, calc((100svh - 110px) * 256 / 432))
-    }
+    .pwgift { margin: 0; padding: 8px 10px; border: 2px dashed var(--outline); border-radius: 12px; background: #fff7d6; color: #272052 }
 
-    .arcview.focus .bbside .cwheel.vert {
-      width: 48px
-    }
+    .pwgift h3 { margin: 2px 0 6px }
 
-    .arcview.focus .firebtn {
-      width: 54px;
-      height: 54px
-    }
+    .pwnew { margin: 0; font: 700 .85rem var(--body); color: #b0461c }
 
-    .arcview.focus .padhint {
-      display: none
-    }
+    .pwdemo { display: block; width: 200px; height: 120px; margin: 4px auto 8px; border: 2.5px solid var(--outline); border-radius: 12px }
 
-    .arcview.focus .bdwrap>.arccv {
-      height: min(1000px, calc(100svh - 150px), calc((100vw - 40px) * 2))
-    }
+    @media (max-width: 420px) { .pwbtn .pwlb { display: none } .pwbtn { padding: 4px 12px } }
+
+    .arcview.focus .bbside .cwheel.vert { width: 48px }
+
+    .arcview.focus .firebtn { width: 54px; height: 54px }
+
+    .arcview.focus .padhint { display: none }
+
+    .arcview.focus .bdwrap>.arccv { height: min(1000px, calc(100svh - 150px), calc((100vw - 40px) * 2)) }
 
     .bbwrap>.arccv {
       width: min(calc(100% - 78px), 340px, calc((100svh - 170px) * 256 / 432));
@@ -3006,20 +2942,11 @@
       touch-action: manipulation
     }
 
-    .firebtn svg {
-      width: 38px;
-      height: 38px
-    }
+    .firebtn svg { width: 38px; height: 38px }
 
-    .firebtn:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--outline)
-    }
+    .firebtn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--outline) }
 
-    .firebtn:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px
-    }
+    .firebtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
 
     .bdside {
       order: -1;
@@ -3166,10 +3093,7 @@
       text-align: center
     }
 
-    .arccard .drb {
-      margin: -4px auto 0;
-      display: block
-    }
+    .arccard .drb { margin: -4px auto 0; display: block }
 
     .arcstatus:empty {
       display: none
@@ -3201,8 +3125,7 @@
       <section class="view" id="v-today" aria-labelledby="todayH">
         <h2 id="todayH" class="sr-only" tabindex="-1">Today's puzzles</h2>
         <p class="rules">New puzzles every day, easiest on Monday and hardest on Sunday. Hints are unlimited, so
-          you never get stuck; your result just shows whether you solved it with or without them. Finish them all to
-          keep your streak going.</p>
+            you never get stuck; your result just shows whether you solved it with or without them. Finish them all to keep your streak going.</p>
         <div class="games" id="games"></div>
         <div class="card" style="display:flex;flex-direction:column;gap:10px">
           <h3>Today's results</h3>
@@ -3226,8 +3149,7 @@
       <section class="view" id="v-free" hidden aria-labelledby="freeH">
         <h2 id="freeH" tabindex="-1">Free Games</h2>
         <p class="rules">Classic arcade games, just for fun. They don't count toward your daily score or streak, and
-          your best score on each is saved on this device. Play with a keyboard, or right on the screen on a phone or
-          tablet.
+          your best score on each is saved on this device. Play with a keyboard, or right on the screen on a phone or tablet.
         </p>
         <div class="games" id="freeGames"></div>
       </section>
@@ -5229,28 +5151,23 @@
       // a hint-driven bot wins, and doing nothing fails. Daily play uses each tier's first 10.
       // ---- Monday: set-it-once puzzles (every piece keeps one setting for the whole run; the obvious setting fails)
       [
-        {
-          n: 'Grand Split', g: [
+        { n: 'Grand Split', g: [
             '.......',
             '....┌─U',
             '.p..│..',
             '>>>>┤..',
             '.v..│..',
             '.v..└─R',
-            '.U.....'], b: 'u3,0 u5,1 r3,2'
-        },
-        {
-          n: 'Cargo Fork', g: [
+            '.U.....'], b: 'u3,0 u5,1 r3,2' },
+        { n: 'Cargo Fork', g: [
             '..O..O...',
             '..^..^...',
             '..^..^...',
             '>>o>>o>>O',
             '..v..v...',
             '..v..v...',
-            '..Y..Y...'], b: 'o3,0 o3,3 y4,5'
-        },
-        {
-          n: 'Quiet Ring Road', g: [
+            '..Y..Y...'], b: 'o3,0 o3,3 y4,5' },
+        { n: 'Quiet Ring Road', g: [
             '....R....',
             '..v<o<<..',
             '..v...^..',
@@ -5259,20 +5176,16 @@
             '..v...^..',
             '..>>o>^..',
             '....v.^..',
-            '....R.^..'], b: 'r8,6 r6,2 r7,6'
-        },
-        {
-          n: 'Big Split', g: [
+            '....R.^..'], b: 'r8,6 r6,2 r7,6' },
+        { n: 'Big Split', g: [
             '...v...',
             'Y<<vp..',
             '...v...',
             '...v...',
             '.┌─┴─┐.',
             '.│...│.',
-            '.Y...O.'], b: 'y0,3 o2,3 y1,2'
-        },
-        {
-          n: 'Double Ring Road', g: [
+            '.Y...O.'], b: 'y0,3 o2,3 y1,2' },
+        { n: 'Double Ring Road', g: [
             '..v.O....',
             '..v.^....',
             '..v<o<<..',
@@ -5281,18 +5194,14 @@
             '..v...^..',
             '..v...^..',
             '..>>o>^..',
-            '....N....'], b: 'r0,2 o4,6 o5,2'
-        },
-        {
-          n: 'Holiday Shuffle', g: [
+            '....N....'], b: 'r0,2 o4,6 o5,2' },
+        { n: 'Holiday Shuffle', g: [
             '........',
             'Uo<<<<<<',
             '.>>>>>oR',
             'No<<<<<.',
-            '........'], b: 'u1,7 u3,6 u1,6'
-        },
-        {
-          n: 'Morning Zig-Zag', g: [
+            '........'], b: 'u1,7 u3,6 u1,6' },
+        { n: 'Morning Zig-Zag', g: [
             '.U.U.',
             '.ovo.',
             '.^v^.',
@@ -5302,37 +5211,29 @@
             'p^v^.',
             '.^v^.',
             '.^o^.',
-            '.^U..'], b: 'u9,1 u5,1 u8,3'
-        },
-        {
-          n: 'Express Bypass', X: { '3,3': '^' }, g: [
+            '.^U..'], b: 'u9,1 u5,1 u8,3' },
+        { n: 'Express Bypass', X: { '3,3': '^' }, g: [
             '...G..v..',
             '...^..v..',
             'G=======O',
             '...p.....',
-            '.........'], b: 'g0,6 o2,7'
-        },
-        {
-          n: 'Windy Bypass', X: { '1,6': 'v' }, g: [
+            '.........'], b: 'g0,6 o2,7' },
+        { n: 'Windy Bypass', X: { '1,6': 'v' }, g: [
             '..........',
             '......p...',
             'O========N',
             '...^..v...',
-            '...^..O...'], b: 'o4,3 o2,5'
-        },
-        {
-          n: 'Baggage Zig-Zag', g: [
+            '...^..O...'], b: 'o4,3 o2,5' },
+        { n: 'Baggage Zig-Zag', g: [
             '.........',
             'Ro<<<<<<.',
             '.>>>>>>oG',
             'Oo<<<<<<<',
-            '....p....'], b: 'g3,8 o3,2 r1,4'
-        }
+            '....p....'], b: 'g3,8 o3,2 r1,4' }
       ],
       // ---- Tuesday: bigger set-it-once puzzles
       [
-        {
-          n: 'Tricky Loop-de-Loop', g: [
+        { n: 'Tricky Loop-de-Loop', g: [
             '....Y....',
             '..v<o<<..',
             '..v...^..',
@@ -5341,10 +5242,8 @@
             '..v...^..',
             '..>>o>^..',
             '....v.^..',
-            '....Y.^..'], b: 'y8,6 y6,2 y3,6'
-        },
-        {
-          n: 'Checkpoint Ring Road', g: [
+            '....Y.^..'], b: 'y8,6 y6,2 y3,6' },
+        { n: 'Checkpoint Ring Road', g: [
             '....U....',
             '....^....',
             '..v<o<<<.',
@@ -5353,18 +5252,14 @@
             '..v....^.',
             '>>>>o>>^.',
             '....v....',
-            '....Y....'], b: 'y6,0 u2,5 y5,2 u6,5'
-        },
-        {
-          n: 'Late Weave', g: [
+            '....Y....'], b: 'y6,0 u2,5 y5,2 u6,5' },
+        { n: 'Late Weave', g: [
             '.........',
             '.>>>>>>oY',
             'Yo<<<<<<.',
             '>>>>>>>oY',
-            '.........'], b: 'y3,0 y1,6 y1,3 y2,6'
-        },
-        {
-          n: 'Tower Zig-Zag', g: [
+            '.........'], b: 'y3,0 y1,6 y1,3 y2,6' },
+        { n: 'Tower Zig-Zag', g: [
             '..R.G.',
             '.vovo.',
             '.v^v^.',
@@ -5373,10 +5268,8 @@
             '.v^v^.',
             '.v^v^.',
             '.o^o^.',
-            '.R.G^.'], b: 'g8,4 r1,1 g5,2'
-        },
-        {
-          n: 'Night Kick Line', X: { '2,1': '>' }, g: [
+            '.R.G^.'], b: 'g8,4 r1,1 g5,2' },
+        { n: 'Night Kick Line', X: { '2,1': '>' }, g: [
             '..N..',
             '..|..',
             '.p|>N',
@@ -5384,18 +5277,14 @@
             '..|<<',
             '..|..',
             '..|..',
-            '..Y..'], b: 'y4,4 n1,2 n3,2'
-        },
-        {
-          n: 'Arrival Exits', X: { '3,4': '^', '1,2': 'v' }, g: [
+            '..Y..'], b: 'y4,4 n1,2 n3,2' },
+        { n: 'Arrival Exits', X: { '3,4': '^', '1,2': 'v' }, g: [
             '....Y.v..',
             '..p.^.v..',
             'O=======Y',
             '..v.p....',
-            '..U......'], b: 'y0,6 u2,3 y2,5'
-        },
-        {
-          n: 'Sideways Merry-Go-Round', X: { '3,2': '>', '4,2': '<' }, g: [
+            '..U......'], b: 'y0,6 u2,3 y2,5' },
+        { n: 'Sideways Merry-Go-Round', X: { '3,2': '>', '4,2': '<' }, g: [
             'G...O',
             '|...|',
             '|v<<|',
@@ -5403,18 +5292,14 @@
             '|vp^|',
             '|>>^|',
             '|^..|',
-            'R^..G'], b: 'o7,1 o5,2 g2,3 o4,3'
-        },
-        {
-          n: 'Layover Racetrack', X: { '2,4': '^', '2,5': 'v' }, g: [
+            'R^..G'], b: 'o7,1 o5,2 g2,3 o4,3' },
+        { n: 'Layover Racetrack', X: { '2,4': '^', '2,5': 'v' }, g: [
             'N=======Y',
             '..v<<<<..',
             '..v.pp^..',
             '..>>>>^<<',
-            'N=======Y'], b: 'y3,8 y1,2 y1,3 y1,6'
-        },
-        {
-          n: 'Gate Roundabout', g: [
+            'N=======Y'], b: 'y3,8 y1,2 y1,3 y1,6' },
+        { n: 'Gate Roundabout', g: [
             '....Y.v..',
             '....^.v..',
             '..>>o>v..',
@@ -5423,21 +5308,17 @@
             '..^...v..',
             '..^...v..',
             '..^<o<<..',
-            '....U....'], b: 'u0,6 y2,3 y7,5 y5,6'
-        },
-        {
-          n: 'Last Call Shuffle', g: [
+            '....U....'], b: 'u0,6 y2,3 y7,5 y5,6' },
+        { n: 'Last Call Shuffle', g: [
             '....p...',
             'Yo<<<<<<',
             '.>>>>>oY',
             'Oo<<<<<.',
-            '........'], b: 'o1,7 o3,2 o1,3'
-        }
+            '........'], b: 'o1,7 o3,2 o1,3' }
       ],
       // ---- Wednesday: bags arrive in a stream; switch pieces while they roll
       [
-        {
-          n: 'Sunny Island Hop', g: [
+        { n: 'Sunny Island Hop', g: [
             '..2<o<1.',
             '....v...',
             '....O...',
@@ -5446,29 +5327,23 @@
             '^.....^.',
             'o>G...^.',
             '^...G<o<',
-            '2.......'], t: '7,7:gugo'
-        },
-        {
-          n: 'Rush Hour Shuffle', g: [
+            '2.......'], t: '7,7:gugo' },
+        { n: 'Rush Hour Shuffle', g: [
             '.........',
             '.>>>>>>oR',
             'No<<<<<<.',
             '.>>>>>>oU',
             'Go<<<<<<<',
-            '.........'], t: '4,8:urnr'
-        },
-        {
-          n: 'Busy Weave', g: [
+            '.........'], t: '4,8:urnr' },
+        { n: 'Busy Weave', g: [
             '........',
             '>>>>>>oY',
             'Uo<<<<<.',
             '.>>>>>oG',
             'Oo<<<<<.',
             '.>>>>>oR',
-            '........'], t: '1,0:rgo'
-        },
-        {
-          n: 'Little Loop-de-Loop', g: [
+            '........'], t: '1,0:rgo' },
+        { n: 'Little Loop-de-Loop', g: [
             '....Y....',
             '....^....',
             '..v<o<<<.',
@@ -5477,26 +5352,20 @@
             '..v....^.',
             '>>>>o>>^.',
             '....v....',
-            '....O....'], t: '6,0:yoru'
-        },
-        {
-          n: 'Transfer Symbols', g: [
+            '....O....'], t: '6,0:yoru' },
+        { n: 'Transfer Symbols', g: [
             '....v....',
             '1=======2',
             '.........',
             '.1...2...',
-            '.Y...R...'], t: '0,4:yrry'
-        },
-        {
-          n: 'Shuttle Kick Line', X: { '1,3': 'v', '3,5': '^' }, g: [
+            '.Y...R...'], t: '0,4:yrry' },
+        { n: 'Shuttle Kick Line', X: { '1,3': 'v', '3,5': '^' }, g: [
             '.....G....',
             '...p.^....',
             'O========O',
             '...v.p.^..',
-            '...R...^..'], t: '4,7:ggrg'
-        },
-        {
-          n: 'Carousel Mail Slots', g: [
+            '...R...^..'], t: '4,7:ggrg' },
+        { n: 'Carousel Mail Slots', g: [
             '.1...',
             '.|.1U',
             '.|...',
@@ -5505,10 +5374,8 @@
             '.|.2R',
             '.|...',
             '.|...',
-            '.2...'], t: '4,0:rurr'
-        },
-        {
-          n: 'Midday Rungs', g: [
+            '.2...'], t: '4,0:rurr' },
+        { n: 'Midday Rungs', g: [
             '..N...',
             '..|...',
             '..|...',
@@ -5517,10 +5384,8 @@
             '..|...',
             '..|...',
             '..|...',
-            '..Y...'], t: '4,0:gny'
-        },
-        {
-          n: 'Runway Exits', X: { '5,3': '<' }, g: [
+            '..Y...'], t: '4,0:gny' },
+        { n: 'Runway Exits', X: { '5,3': '<' }, g: [
             '..N..',
             '..|..',
             '..|..',
@@ -5528,22 +5393,18 @@
             '..|..',
             'R<|p.',
             '..|..',
-            '..Y..'], t: '3,0:nyrn'
-        },
-        {
-          n: 'Weekend Ladder', g: [
+            '..Y..'], t: '3,0:nyrn' },
+        { n: 'Weekend Ladder', g: [
             '....v....',
             '....v....',
             'O===o===G',
             '....v....',
             '....v....',
-            '....U....'], t: '0,4:ggog'
-        }
+            '....U....'], t: '0,4:ggog' }
       ],
       // ---- Thursday: longer streams, chutes, pushers, swing arms and turntable grids
       [
-        {
-          n: 'Lobby Swing Arms', g: [
+        { n: 'Lobby Swing Arms', g: [
             '.....v.....',
             '....pv>>>>N',
             '.....v.....',
@@ -5552,18 +5413,14 @@
             '..│.....│..',
             '.┌┴┐...┌┴┐.',
             '.│.│...│.│.',
-            '.R.R...G.O.'], t: '0,5:rrngo'
-        },
-        {
-          n: 'Red-Eye Crossroads', traps: 12, g: [
+            '.R.R...G.O.'], t: '0,5:rrngo' },
+        { n: 'Red-Eye Crossroads', traps: 12, g: [
             '.v...',
             'Ro─oG',
             '.│.│.',
             'Ro─oR',
-            '.U.O.'], t: '0,1:ogrur'
-        },
-        {
-          n: 'Boarding Shuffle', g: [
+            '.U.O.'], t: '0,1:ogrur' },
+        { n: 'Boarding Shuffle', g: [
             '..O.Nv.',
             '.vovov.',
             '.v^v^v.',
@@ -5573,10 +5430,8 @@
             '.v^v^v.',
             '.v^v^v.',
             '.o^o^o.',
-            '.Y.R.R.'], t: '0,5:rony'
-        },
-        {
-          n: 'Early Roundabout', g: [
+            '.Y.R.R.'], t: '0,5:rony' },
+        { n: 'Early Roundabout', g: [
             '....O....',
             '....^....',
             '.v<<o<<<<',
@@ -5585,10 +5440,8 @@
             '.v....^..',
             '.>>>o>^..',
             '....v....',
-            '....G....'], t: '2,8:uouog'
-        },
-        {
-          n: 'Upside Ladder', g: [
+            '....G....'], t: '2,8:uouog' },
+        { n: 'Upside Ladder', g: [
             '..O...',
             '..|...',
             '..|...',
@@ -5597,43 +5450,33 @@
             '..|...',
             '..|...',
             '..|...',
-            '..G...'], t: '4,0:ogro'
-        },
-        {
-          n: 'Terminal Steps', g: [
+            '..G...'], t: '4,0:ogro' },
+        { n: 'Terminal Steps', g: [
             '....Y....',
             '....^....',
             '....^....',
             'O===o===N',
             '....^....',
-            '....^....'], t: '5,4:ynoy'
-        },
-        {
-          n: 'Departure Side Doors', X: { '1,5': 'v' }, g: [
+            '....^....'], t: '5,4:ynoy' },
+        { n: 'Departure Side Doors', X: { '1,5': 'v' }, g: [
             '........',
             '.....p..',
             'N======Y',
             '...^.v..',
-            '...^.G..'], t: '4,3:yyngy'
-        },
-        {
-          n: 'Overnight Symbols', g: [
+            '...^.G..'], t: '4,3:yyngy' },
+        { n: 'Overnight Symbols', g: [
             '.......v..',
             '1========2',
             '..........',
             '.1...2....',
-            '.N...R....'], t: '0,7:nnrnr'
-        },
-        {
-          n: 'Rainy Exits', X: { '3,7': '^', '1,2': 'v' }, g: [
+            '.N...R....'], t: '0,7:nnrnr' },
+        { n: 'Rainy Exits', X: { '3,7': '^', '1,2': 'v' }, g: [
             '....v..U..',
             '..p.v..^..',
             'O========O',
             '..v....p..',
-            '..N.......'], t: '0,4:nounu'
-        },
-        {
-          n: 'Lucky Circling', X: { '3,2': '<', '4,2': '>' }, g: [
+            '..N.......'], t: '0,4:nounu' },
+        { n: 'Lucky Circling', X: { '3,2': '<', '4,2': '>' }, g: [
             'N...N',
             '|...|',
             '|>>v|',
@@ -5641,13 +5484,11 @@
             '|^pv|',
             '|^<<|',
             '|..^|',
-            'Y..^G'], t: '7,3:yygyg'
-        }
+            'Y..^G'], t: '7,3:yygyg' }
       ],
       // ---- Friday: bigger boards, more bags at once
       [
-        {
-          n: 'Transfer Snake', g: [
+        { n: 'Transfer Snake', g: [
             '.vG.N.',
             '.vovo.',
             '.v^v^.',
@@ -5657,10 +5498,8 @@
             '.v^v^.',
             '.v^v^.',
             '.o^o^.',
-            '.U.O..'], t: '0,1:nuggg'
-        },
-        {
-          n: 'Layover Snake', g: [
+            '.U.O..'], t: '0,1:nuggg' },
+        { n: 'Layover Snake', g: [
             '.G.R.O.',
             '.ovovo.',
             '.^v^v^.',
@@ -5670,18 +5509,14 @@
             '.^v^v^.',
             '.^v^v^.',
             '.^o^o^.',
-            '.^G.U..'], t: '9,1:rorgr'
-        },
-        {
-          n: 'Midday Exits', X: { '3,4': '^' }, g: [
+            '.^G.U..'], t: '9,1:rorgr' },
+        { n: 'Midday Exits', X: { '3,4': '^' }, g: [
             '..v.N..',
             '..v.^..',
             'G=====O',
             '....p..',
-            '.......'], t: '0,2:ggonon'
-        },
-        {
-          n: 'Sunny Ladder', g: [
+            '.......'], t: '0,2:ggonon' },
+        { n: 'Sunny Ladder', g: [
             '...O...',
             '...^...',
             '...^...',
@@ -5690,10 +5525,8 @@
             '...^...',
             'G==o==N',
             '...^...',
-            '...^...'], t: '8,3:ungog'
-        },
-        {
-          n: 'Tower Kick Line', X: { '6,1': '>' }, g: [
+            '...^...'], t: '8,3:ungog' },
+        { n: 'Tower Kick Line', X: { '6,1': '>' }, g: [
             '..U..',
             '..|..',
             '..|..',
@@ -5702,38 +5535,30 @@
             '..|..',
             '.p|>G',
             '..|..',
-            '..Y..'], t: '3,4:yyuyg'
-        },
-        {
-          n: 'Holiday Rungs', g: [
+            '..Y..'], t: '3,4:yyuyg' },
+        { n: 'Holiday Rungs', g: [
             '..R..G...',
             '..^..|...',
             '..^..|...',
             '>>o>>o>>N',
             '..v..|...',
             '..v..|...',
-            '..U..Y...'], t: '3,0:gyunyu'
-        },
-        {
-          n: 'Busy Merry-Go-Round', X: { '2,3': '^', '2,4': 'v' }, g: [
+            '..U..Y...'], t: '3,0:gyunyu' },
+        { n: 'Busy Merry-Go-Round', X: { '2,3': '^', '2,4': 'v' }, g: [
             'O======N',
             '..>>>v..',
             '..^ppv..',
             '>>^<<<..',
-            'R======R'], t: '3,0:rnoor'
-        },
-        {
-          n: 'Little Checkerboard', traps: 12, g: [
+            'R======R'], t: '3,0:rnoor' },
+        { n: 'Little Checkerboard', traps: 12, g: [
             '.O.O.R.',
             '.o─o─oG',
             '.│.│.│.',
             '>o─o─oY',
             '.│.│.│.',
             '.o─o─oY',
-            '.N.R.U.'], t: '3,0:gurny'
-        },
-        {
-          n: 'Ladder', g: [
+            '.N.R.U.'], t: '3,0:gurny' },
+        { n: 'Ladder', g: [
             '....v....',
             'R===o===Y',
             '....v....',
@@ -5741,20 +5566,16 @@
             '....v....',
             'N===o===O',
             '....v....',
-            '....R....'], t: '0,4:yrugonr'
-        },
-        {
-          n: 'Slide Tree', g: [
+            '....R....'], t: '0,4:yrugonr' },
+        { n: 'Slide Tree', g: [
             '.....v.....',
             'N<<<<vp....',
             '..┌──┴──┐..',
             '..│.....│..',
             '.┌┴┐...┌┴┐.',
             '.│.│...│.│.',
-            '.R.G...Y.U.'], t: '0,5:ryngur'
-        },
-        {
-          n: 'Night Snake', g: [
+            '.R.G...Y.U.'], t: '0,5:ryngur' },
+        { n: 'Night Snake', g: [
             '.vG.R.',
             '.vovo.',
             '.v^v^.',
@@ -5763,10 +5584,8 @@
             'pv^v^.',
             '.v^v^.',
             '.o^o^.',
-            '.U.N..'], t: '0,1:unnrnr'
-        },
-        {
-          n: 'Grand Snake', g: [
+            '.U.N..'], t: '0,1:unnrnr' },
+        { n: 'Grand Snake', g: [
             '..R.O.',
             '.vovo.',
             '.v^v^.',
@@ -5774,10 +5593,8 @@
             '.v^v^p',
             '.v^v^.',
             '.o^o^.',
-            '.U.R^.'], t: '7,4:orouou'
-        },
-        {
-          n: 'Big Snake', g: [
+            '.U.R^.'], t: '7,4:orouou' },
+        { n: 'Big Snake', g: [
             '.Y.Nv.',
             '.ovov.',
             '.^v^v.',
@@ -5785,18 +5602,14 @@
             '.^v^v.',
             '.^v^v.',
             '.^o^o.',
-            '..O.U.'], t: '0,4:uyynuo'
-        },
-        {
-          n: 'Baggage Kick Line', X: { '1,2': 'v' }, g: [
+            '..O.U.'], t: '0,4:uyynuo' },
+        { n: 'Baggage Kick Line', X: { '1,2': 'v' }, g: [
             '........',
             '..p.....',
             'U======G',
             '..v.^...',
-            '..Y.^...'], t: '4,4:uygggu'
-        },
-        {
-          n: 'Checkpoint Exits', X: { '2,3': '<', '7,3': '<' }, g: [
+            '..Y.^...'], t: '4,4:uygggu' },
+        { n: 'Checkpoint Exits', X: { '2,3': '<', '7,3': '<' }, g: [
             '..U..',
             '..|..',
             'R<|p.',
@@ -5806,10 +5619,8 @@
             '..|..',
             'O<|p.',
             '..|..',
-            '..N..'], t: '4,0:noorrn'
-        },
-        {
-          n: 'Quiet Exits', X: { '5,3': '<' }, g: [
+            '..N..'], t: '4,0:noorrn' },
+        { n: 'Quiet Exits', X: { '5,3': '<' }, g: [
             '..N..',
             '..|..',
             '..|..',
@@ -5818,10 +5629,8 @@
             'O<|p.',
             '..|..',
             '..|..',
-            '..U..'], t: '3,0:unnono'
-        },
-        {
-          n: 'Gate Ladder', g: [
+            '..U..'], t: '3,0:unnono' },
+        { n: 'Gate Ladder', g: [
             '..N..U...',
             '..|..^...',
             '..|..^...',
@@ -5830,10 +5639,8 @@
             '..|..v...',
             '..|..v...',
             '..|..v...',
-            '..Y..G...'], t: '4,0:unyyug'
-        },
-        {
-          n: 'Tower Ladder', g: [
+            '..Y..G...'], t: '4,0:unyyug' },
+        { n: 'Tower Ladder', g: [
             '...R..G..',
             '...^..|..',
             '...^..|..',
@@ -5842,10 +5649,8 @@
             '...v..|..',
             '...v..|..',
             '...v..|..',
-            '...N..R..'], t: '4,8:grrogn'
-        },
-        {
-          n: 'Double Exits', X: { '6,3': '<', '2,3': '<' }, g: [
+            '...N..R..'], t: '4,8:grrogn' },
+        { n: 'Double Exits', X: { '6,3': '<', '2,3': '<' }, g: [
             '..O..',
             '..|..',
             'G<|p.',
@@ -5855,10 +5660,8 @@
             'U<|p.',
             '..|..',
             '..|..',
-            '..Y..'], t: '4,0:oygou'
-        },
-        {
-          n: 'Baggage Ladder', g: [
+            '..Y..'], t: '4,0:oygou' },
+        { n: 'Baggage Ladder', g: [
             '....v....',
             '....v....',
             'N===o===G',
@@ -5867,50 +5670,40 @@
             'G<<<o>>>R',
             '....v....',
             '....v....',
-            '....Y....'], t: '0,4:grgngy'
-        },
-        {
-          n: 'Morning Ladder', g: [
+            '....Y....'], t: '0,4:grgngy' },
+        { n: 'Morning Ladder', g: [
             '..G..Y...',
             '..|..|...',
             '..|..|...',
             '>>o>>o>>U',
             '..|..|...',
             '..|..|...',
-            '..U..N...'], t: '3,0:ynnuug'
-        },
-        {
-          n: 'Last Call Checkerboard', traps: 12, g: [
+            '..U..N...'], t: '3,0:ynnuug' },
+        { n: 'Last Call Checkerboard', traps: 12, g: [
             '.G.U.Y.',
             '.o─o─oO',
             '.│.│.│.',
             '>o─o─oY',
             '.│.│.│.',
             '.o─o─oN',
-            '.U.R.U.'], t: '3,0:nrurog'
-        },
-        {
-          n: 'Tricky Checkerboard', traps: 12, g: [
+            '.U.R.U.'], t: '3,0:nrurog' },
+        { n: 'Tricky Checkerboard', traps: 12, g: [
             '...v...',
             'No─o─oR',
             '.│.│.│.',
             'Go─o─oU',
             '.│.│.│.',
             'Yo─o─oN',
-            '.N.N.O.'], t: '0,3:rooyng'
-        },
-        {
-          n: 'Holiday Checkerboard', traps: 12, g: [
+            '.N.N.O.'], t: '0,3:rooyng' },
+        { n: 'Holiday Checkerboard', traps: 12, g: [
             '.U.Y.O.',
             'Go─o─o.',
             '.│.│.│.',
             'Go─o─o<',
             '.│.│.│.',
             'Ro─o─o.',
-            '.N.Y.Y.'], t: '3,6:gryrun'
-        },
-        {
-          n: 'Late Merry-Go-Round', X: { '4,2': '>', '3,2': '<' }, g: [
+            '.N.Y.Y.'], t: '3,6:gryrun' },
+        { n: 'Late Merry-Go-Round', X: { '4,2': '>', '3,2': '<' }, g: [
             'Uv..O',
             '|v..|',
             '|>>v|',
@@ -5918,28 +5711,22 @@
             '|^pv|',
             '|^<<|',
             '|...|',
-            'U...N'], t: '0,1:nunonn'
-        },
-        {
-          n: 'Grand Waiting Room', X: { '2,4': '^', '2,3': 'v' }, g: [
+            'U...N'], t: '0,1:nunonn' },
+        { n: 'Grand Waiting Room', X: { '2,4': '^', '2,3': 'v' }, g: [
             'N======G',
             '..>>>v..',
             '..^ppv..',
             '>>^<<<..',
-            'N======Y'], t: '3,0:ngnny'
-        },
-        {
-          n: 'Cargo Checkerboard', traps: 12, g: [
+            'N======Y'], t: '3,0:ngnny' },
+        { n: 'Cargo Checkerboard', traps: 12, g: [
             '.N.Y.Y.',
             'Ro─o─o.',
             '.│.│.│.',
             'Uo─o─o<',
             '.│.│.│.',
             'Go─o─o.',
-            '.O.G.N.'], t: '3,6:nyorou'
-        },
-        {
-          n: 'Windy Merry-Go-Round', X: { '4,2': '>', '3,2': '<' }, g: [
+            '.O.G.N.'], t: '3,6:nyorou' },
+        { n: 'Windy Merry-Go-Round', X: { '4,2': '>', '3,2': '<' }, g: [
             'Ov..N',
             '|v..|',
             '|>>v|',
@@ -5947,10 +5734,8 @@
             '|^pv|',
             '|^<<|',
             '|...|',
-            'G...R'], t: '0,1:nrgrg'
-        },
-        {
-          n: 'Express Merry-Go-Round', X: { '4,2': '<', '3,2': '>' }, g: [
+            'G...R'], t: '0,1:nrgrg' },
+        { n: 'Express Merry-Go-Round', X: { '4,2': '<', '3,2': '>' }, g: [
             'O..vN',
             '|..v|',
             '|v<<|',
@@ -5958,21 +5743,17 @@
             '|vp^|',
             '|>>^|',
             '|...|',
-            'N...Y'], t: '0,3:noonoy'
-        },
-        {
-          n: 'Six Exits', X: { '1,4': 'v', '1,7': 'v', '3,8': '^' }, g: [
+            'N...Y'], t: '0,3:noonoy' },
+        { n: 'Six Exits', X: { '1,4': 'v', '1,7': 'v', '3,8': '^' }, g: [
             '..R..v..Y..',
             '..^.pv.p^..',
             'G=========U',
             '..p.v..vp..',
-            '....N..O...'], t: '0,5:rnyogu'
-        }
+            '....N..O...'], t: '0,5:rnyogu' }
       ],
       // ---- Saturday: long streams on big boards
       [
-        {
-          n: 'Double Bypass', X: { '3,1': '>' }, g: [
+        { n: 'Double Bypass', X: { '3,1': '>' }, g: [
             '..N..',
             '..|..',
             '..|..',
@@ -5982,10 +5763,8 @@
             '..|<<',
             '..|..',
             '..|..',
-            '..Y..'], t: '6,4:yoyon'
-        },
-        {
-          n: 'Rainy Weave', g: [
+            '..Y..'], t: '6,4:yoyon' },
+        { n: 'Rainy Weave', g: [
             '.O.G.Y.',
             '.ovovo.',
             '.^v^v^.',
@@ -5994,38 +5773,30 @@
             '.^v^v^.',
             '.^v^v^.',
             '.^o^o^.',
-            '..Y.N^.'], t: '8,5:gnooyoy'
-        },
-        {
-          n: 'Windy Weave', g: [
+            '..Y.N^.'], t: '8,5:gnooyoy' },
+        { n: 'Windy Weave', g: [
             '.........',
             'Yo<<<<<<.',
             '.>>>>>>oR',
             'No<<<<<<.',
             '.>>>>>>oG',
             'Go<<<<<<<',
-            '...p.....'], t: '5,8:rnngyyg'
-        },
-        {
-          n: 'Early Kick Line', X: { '1,5': 'v' }, g: [
+            '...p.....'], t: '5,8:rnngyyg' },
+        { n: 'Early Kick Line', X: { '1,5': 'v' }, g: [
             '.........',
             '.....p...',
             'R=======U',
             '...^.v...',
-            '...^.Y...'], t: '4,3:uyuuuru'
-        },
-        {
-          n: 'Boarding Rungs', g: [
+            '...^.Y...'], t: '4,3:uyuuuru' },
+        { n: 'Boarding Rungs', g: [
             '..R..U..Y...',
             '..|..^..^...',
             '..|..^..^...',
             '>>o>>o>>o>>N',
             '..|..v..v...',
             '..|..v..v...',
-            '..Y..G..O...'], t: '3,0:urnroyn'
-        },
-        {
-          n: 'Checkpoint Rungs', g: [
+            '..Y..G..O...'], t: '3,0:urnroyn' },
+        { n: 'Checkpoint Rungs', g: [
             '...G..Y..N..',
             '...^..^..|..',
             '...^..^..|..',
@@ -6034,20 +5805,16 @@
             '...v..v..|..',
             '...v..v..|..',
             '...v..v..|..',
-            '...N..O..G..'], t: '4,11:rroggny'
-        },
-        {
-          n: 'Lobby Lattice', traps: 12, g: [
+            '...N..O..G..'], t: '4,11:rroggny' },
+        { n: 'Lobby Lattice', traps: 12, g: [
             '.Y.N.N.',
             'No─o─o.',
             '.│.│.│.',
             'Ro─o─o<',
             '.│.│.│.',
             'No─o─o.',
-            '.U.G.G.'], t: '3,6:ryurynr'
-        },
-        {
-          n: 'Tower Lattice', traps: 12, g: [
+            '.U.G.G.'], t: '3,6:ryurynr' },
+        { n: 'Tower Lattice', traps: 12, g: [
             '.N..U..U.',
             'No──o──o.',
             '.│..│..│.',
@@ -6056,46 +5823,36 @@
             '.│..│..│.',
             '.│..│..│.',
             'Ro──o──o.',
-            '.Y..O..G.'], t: '4,8:rgnooyn'
-        },
-        {
-          n: 'Holding Pattern', X: { '2,4': '^', '2,3': 'v' }, g: [
+            '.Y..O..G.'], t: '4,8:rgnooyn' },
+        { n: 'Holding Pattern', X: { '2,4': '^', '2,3': 'v' }, g: [
             'G=======Y',
             '..>>>>v..',
             '..^pp.v..',
             '>>^<<<<..',
-            'R=======U'], t: '3,0:gruyrg'
-        },
-        {
-          n: 'Express Slide', g: [
+            'R=======U'], t: '3,0:gruyrg' },
+        { n: 'Express Slide', g: [
             '....v....',
             '....v....',
             'R<<<vp...',
             '....v....',
             '┌───┴───┐',
             '│.......│',
-            'Y.......G'], t: '0,4:yrgrgy'
-        },
-        {
-          n: 'Lucky Switchback', g: [
+            'Y.......G'], t: '0,4:yrgrgy' },
+        { n: 'Lucky Switchback', g: [
             '....p...',
             '>>>>>>oG',
             'No<<<<<.',
             '.>>>>>oU',
             'Uo<<<<<.',
             '.>>>>>oR',
-            '........'], t: '1,0:rrgngun'
-        },
-        {
-          n: 'Morning Pushers', X: { '3,4': '^', '1,7': 'v' }, g: [
+            '........'], t: '1,0:rrgngun' },
+        { n: 'Morning Pushers', X: { '3,4': '^', '1,7': 'v' }, g: [
             '..v.Y.....',
             '..v.^..p..',
             'G========O',
             '....p..v..',
-            '.......U..'], t: '0,2:ouuyoo'
-        },
-        {
-          n: 'Upside Zig-Zag', g: [
+            '.......U..'], t: '0,2:ouuyoo' },
+        { n: 'Upside Zig-Zag', g: [
             '.vO.Y..',
             '.vovov.',
             '.v^v^v.',
@@ -6105,10 +5862,8 @@
             'pv^v^v.',
             '.v^v^v.',
             '.o^o^o.',
-            '.Y.N.G.'], t: '0,1:noygoyg'
-        },
-        {
-          n: 'Boarding Side Doors', X: { '4,1': '>', '6,1': '>' }, g: [
+            '.Y.N.G.'], t: '0,1:noygoyg' },
+        { n: 'Boarding Side Doors', X: { '4,1': '>', '6,1': '>' }, g: [
             '..N..',
             '..|..',
             '..|<<',
@@ -6117,10 +5872,8 @@
             '..|..',
             '.p|>R',
             '..|..',
-            '..Y..'], t: '2,4:yruruyy'
-        },
-        {
-          n: 'Departure Fork', g: [
+            '..Y..'], t: '2,4:yruruyy' },
+        { n: 'Departure Fork', g: [
             '....v....',
             '....v....',
             'O===o===Y',
@@ -6132,10 +5885,8 @@
             'U<<<o>>>O',
             '....v....',
             '....v....',
-            '....R....'], t: '0,4:nuyonr'
-        },
-        {
-          n: 'Lobby Steps', g: [
+            '....R....'], t: '0,4:nuyonr' },
+        { n: 'Lobby Steps', g: [
             '....O....',
             '....^....',
             '....^....',
@@ -6147,10 +5898,8 @@
             '....^....',
             'O<<<o>>>Y',
             '....^....',
-            '....^....'], t: '11,4:ngyyuoy'
-        },
-        {
-          n: 'Carousel Bypass', X: { '5,3': '<', '7,3': '<' }, g: [
+            '....^....'], t: '11,4:ngyyuoy' },
+        { n: 'Carousel Bypass', X: { '5,3': '<', '7,3': '<' }, g: [
             '..R..',
             '..|..',
             '>>|..',
@@ -6160,38 +5909,30 @@
             '..|..',
             'U<|p.',
             '..|..',
-            '..G..'], t: '2,0:ururng'
-        },
-        {
-          n: 'Overnight Crossroads', traps: 12, g: [
+            '..G..'], t: '2,0:ururng' },
+        { n: 'Overnight Crossroads', traps: 12, g: [
             '...v...',
             'Uo─o─oR',
             '.│.│.│.',
             'Go─o─oR',
             '.│.│.│.',
             'Ro─o─oG',
-            '.O.R.Y.'], t: '0,3:gurygor'
-        },
-        {
-          n: 'Terminal Waffle', traps: 12, g: [
+            '.O.R.Y.'], t: '0,3:gurygor' },
+        { n: 'Terminal Waffle', traps: 12, g: [
             '.O.U.G.',
             'Go─o─o.',
             '.│.│.│.',
             'Ro─o─o<',
             '.│.│.│.',
             'Ro─o─o.',
-            '.N.G.G.'], t: '3,6:rgrorno'
-        },
-        {
-          n: 'Holiday Waiting Room', X: { '2,4': 'v', '2,3': '^' }, g: [
+            '.N.G.G.'], t: '3,6:rgrorno' },
+        { n: 'Holiday Waiting Room', X: { '2,4': 'v', '2,3': '^' }, g: [
             'G========Y',
             '..>>>>>v<<',
             '..^pp..v..',
             '..^<<<<<..',
-            'N========Y'], t: '1,9:nnygygg'
-        },
-        {
-          n: 'Shuttle Climb', g: [
+            'N========Y'], t: '1,9:nnygygg' },
+        { n: 'Shuttle Climb', g: [
             '...R...',
             '...^...',
             '...^...',
@@ -6203,18 +5944,14 @@
             '...^...',
             'R==o==N',
             '...^...',
-            '...^...'], t: '11,3:yuyrng'
-        },
-        {
-          n: 'Overnight Waiting Room', X: { '2,3': 'v', '2,5': '^' }, g: [
+            '...^...'], t: '11,3:yuyrng' },
+        { n: 'Overnight Waiting Room', X: { '2,3': 'v', '2,5': '^' }, g: [
             'Y=======N',
             '>>v<<<<..',
             '..vp.p^..',
             '..>>>>^..',
-            'R=======Y'], t: '1,0:nyrnrrn'
-        },
-        {
-          n: 'Red-Eye Racetrack', X: { '5,2': '<', '4,2': '>' }, g: [
+            'R=======Y'], t: '1,0:nyrnrrn' },
+        { n: 'Red-Eye Racetrack', X: { '5,2': '<', '4,2': '>' }, g: [
             'N...R',
             '|...|',
             '|>>v|',
@@ -6223,30 +5960,24 @@
             '|^pv|',
             '|^<<|',
             '|..^|',
-            'U..^N'], t: '8,3:rrnnurn'
-        },
-        {
-          n: 'Big Symbols', X: { '6,4': '^' }, g: [
+            'U..^N'], t: '8,3:rrnnurn' },
+        { n: 'Big Symbols', X: { '6,4': '^' }, g: [
             'U.R.N.O.',
             '2.4.3.1.',
             '........',
             '4======3',
             '....^...',
             '2======1',
-            '..^.p...'], t: '6,2:rourun'
-        },
-        {
-          n: 'Double Drop Zone', X: { '6,3': '^' }, g: [
+            '..^.p...'], t: '6,2:rourun' },
+        { n: 'Double Drop Zone', X: { '6,3': '^' }, g: [
             '.R.N.Y.G',
             '.1.2.3.4',
             '........',
             '3======4',
             '...^....',
             '1======2',
-            '...p^...'], t: '6,4:ygnyrgy'
-        },
-        {
-          n: 'Early Chute Row', X: { '4,0': '>' }, g: [
+            '...p^...'], t: '6,4:ygnyrgy' },
+        { n: 'Early Chute Row', X: { '4,0': '>' }, g: [
             '.1.3...',
             '.|.|.4U',
             '>|.|...',
@@ -6254,10 +5985,8 @@
             'p|>|...',
             '.|.|.2G',
             '.|.|...',
-            '.2.4.1R'], t: '2,0:urugrng'
-        },
-        {
-          n: 'Rush Hour Signal Row', X: { '4,6': '<' }, g: [
+            '.2.4.1R'], t: '2,0:urugrng' },
+        { n: 'Rush Hour Signal Row', X: { '4,6': '<' }, g: [
             'Y2.4.2.',
             '...|.|.',
             'N1.|.|.',
@@ -6265,10 +5994,8 @@
             'R4.|<|p',
             '...|.|<',
             'O3.|.|.',
-            '...3.1.'], t: '5,6:yrrnyno'
-        },
-        {
-          n: 'Rainy Circling', X: { '4,2': '>', '5,2': '<' }, g: [
+            '...3.1.'], t: '5,6:yrrnyno' },
+        { n: 'Rainy Circling', X: { '4,2': '>', '5,2': '<' }, g: [
             'Ov..U',
             '|v..|',
             '|>>v|',
@@ -6278,20 +6005,16 @@
             '|^.v|',
             '|^<<|',
             '|...|',
-            'O...N'], t: '0,1:nunonon'
-        },
-        {
-          n: 'Symbol Row', g: [
+            'O...N'], t: '0,1:nunonon' },
+        { n: 'Symbol Row', g: [
             '.v..p.....',
             '2========1',
             '....v.....',
             '3========4',
             '..........',
             '.1.2.3.4..',
-            '.R.Y.G.U..'], t: '0,1:ryguyr'
-        },
-        {
-          n: 'Island Hop', g: [
+            '.R.Y.G.U..'], t: '0,1:ryguyr' },
+        { n: 'Island Hop', g: [
             '.v.......',
             '.o>>1...1',
             '.v......v',
@@ -6299,13 +6022,11 @@
             '........v',
             '..G.....2',
             '..^......',
-            '2>o>U....'], t: '0,1:ygrugy'
-        }
+            '2>o>U....'], t: '0,1:ygrugy' }
       ],
       // ---- Sunday: the biggest boards and longest streams
       [
-        {
-          n: 'Red-Eye Kick Line', X: { '6,3': '<' }, g: [
+        { n: 'Red-Eye Kick Line', X: { '6,3': '<' }, g: [
             '..G..',
             '..|..',
             '..|..',
@@ -6314,38 +6035,30 @@
             '..|..',
             'O<|p.',
             '..|..',
-            '..N..'], t: '3,0:ongogo'
-        },
-        {
-          n: 'Lobby Bypass', X: { '3,4': '^', '3,2': '^' }, g: [
+            '..N..'], t: '3,0:ongogo' },
+        { n: 'Lobby Bypass', X: { '3,4': '^', '3,2': '^' }, g: [
             '..U.G.v...',
             '..^.^.v...',
             'G========O',
             '..p.p.....',
-            '..........'], t: '0,6:ggouugu'
-        },
-        {
-          n: 'Lucky Grid', traps: 12, g: [
+            '..........'], t: '0,6:ggouugu' },
+        { n: 'Lucky Grid', traps: 12, g: [
             '.Y.R.G.',
             '.o─o─oG',
             '.│.│.│.',
             '>o─o─oY',
             '.│.│.│.',
             '.o─o─oO',
-            '.R.N.Y.'], t: '3,0:ynrooogr'
-        },
-        {
-          n: 'Runway Waffle', traps: 12, g: [
+            '.R.N.Y.'], t: '3,0:ynrooogr' },
+        { n: 'Runway Waffle', traps: 12, g: [
             '.G.Y.N.',
             'Oo─o─o.',
             '.│.│.│.',
             'Go─o─o<',
             '.│.│.│.',
             'Ro─o─o.',
-            '.G.U.N.'], t: '3,6:oyogorgy'
-        },
-        {
-          n: 'Early Holding Pattern', X: { '4,2': '>', '3,2': '<' }, g: [
+            '.G.U.N.'], t: '3,6:oyogorgy' },
+        { n: 'Early Holding Pattern', X: { '4,2': '>', '3,2': '<' }, g: [
             'Yv..N',
             '|v..|',
             '|>>v|',
@@ -6353,10 +6066,8 @@
             '|^pv|',
             '|^<<|',
             '|...|',
-            'N...R'], t: '0,1:nnryrryn'
-        },
-        {
-          n: 'Weekend Racetrack', X: { '3,2': '>', '4,2': '<' }, g: [
+            'N...R'], t: '0,1:nnryrryn' },
+        { n: 'Weekend Racetrack', X: { '3,2': '>', '4,2': '<' }, g: [
             'Y...G',
             '|...|',
             '|v<<|',
@@ -6364,30 +6075,24 @@
             '|vp^|',
             '|>>^|',
             '|^..|',
-            'G^..R'], t: '7,1:rgrgyyyg'
-        },
-        {
-          n: 'Boarding Signal Row', X: { '0,2': 'v' }, g: [
+            'G^..R'], t: '7,1:rgrgyyyg' },
+        { n: 'Boarding Signal Row', X: { '0,2': 'v' }, g: [
             '..p.v...',
             '2======1',
             '..v.....',
             '4======3',
             '........',
             '4.3.1.2.',
-            'O.Y.U.G.'], t: '0,4:yyguoug'
-        },
-        {
-          n: 'Sunny Chute Row', X: { '6,6': '^' }, g: [
+            'O.Y.U.G.'], t: '0,4:yyguoug' },
+        { n: 'Sunny Chute Row', X: { '6,6': '^' }, g: [
             '.U.N.O.G.',
             '.3.4.2.1.',
             '.........',
             '4=======3',
             '......^..',
             '2=======1',
-            '....^.p..'], t: '6,4:uonougn'
-        },
-        {
-          n: 'Zig-Zag', g: [
+            '....^.p..'], t: '6,4:uonougn' },
+        { n: 'Zig-Zag', g: [
             '.vU.N..',
             '.vovov.',
             '.v^v^v.',
@@ -6396,28 +6101,22 @@
             '.v^v^v.',
             '.v^v^v.',
             '.o^o^o.',
-            '.R.G.Y.'], t: '0,1:rugnyr'
-        },
-        {
-          n: 'Chute Loop', g: [
+            '.R.G.Y.'], t: '0,1:rugnyr' },
+        { n: 'Chute Loop', g: [
             '1>>>o>>>R',
             '....v....',
             '....o>>>Y',
             '....v....',
             '>>>>o>>>G',
             '....v....',
-            '....>>>>1'], t: '4,0:rgyrgy'
-        },
-        {
-          n: 'Rush Hour Side Doors', X: { '3,3': '^' }, g: [
+            '....>>>>1'], t: '4,0:rgyrgy' },
+        { n: 'Rush Hour Side Doors', X: { '3,3': '^' }, g: [
             '...G.v..',
             '...^.v..',
             'N======Y',
             '...p....',
-            '........'], t: '0,5:gngngnyn'
-        },
-        {
-          n: 'Little Side Doors', X: { '3,3': '<' }, g: [
+            '........'], t: '0,5:gngngnyn' },
+        { n: 'Little Side Doors', X: { '3,3': '<' }, g: [
             '..G..',
             '..|..',
             '..|..',
@@ -6427,10 +6126,8 @@
             '>>|..',
             '..|..',
             '..|..',
-            '..Y..'], t: '6,0:oygogoo'
-        },
-        {
-          n: 'Tricky Side Doors', X: { '3,3': '<', '7,1': '>' }, g: [
+            '..Y..'], t: '6,0:oygogoo' },
+        { n: 'Tricky Side Doors', X: { '3,3': '<', '7,1': '>' }, g: [
             '..U..',
             '..|..',
             '..|..',
@@ -6440,10 +6137,8 @@
             '..|..',
             '.p|>Y',
             '..|..',
-            '..N..'], t: '5,0:ynugnyn'
-        },
-        {
-          n: 'Last Call Side Doors', X: { '2,3': '<', '4,1': '>' }, g: [
+            '..N..'], t: '5,0:ynugnyn' },
+        { n: 'Last Call Side Doors', X: { '2,3': '<', '4,1': '>' }, g: [
             '..Y..',
             '..|..',
             'O<|p.',
@@ -6453,28 +6148,22 @@
             '>>|..',
             '..|..',
             '..|..',
-            '..U..'], t: '6,0:yyougyu'
-        },
-        {
-          n: 'Shuttle Crossroads', traps: 12, g: [
+            '..U..'], t: '6,0:yyougyu' },
+        { n: 'Shuttle Crossroads', traps: 12, g: [
             '...v...',
             'Go─o─oU',
             '.│.│.│.',
             'Oo─o─oR',
             '.│.│.│.',
             'No─o─oO',
-            '.Y.R.Y.'], t: '0,3:grnuyoyg'
-        },
-        {
-          n: 'Midday Circling', X: { '2,5': 'v', '2,3': '^' }, g: [
+            '.Y.R.Y.'], t: '0,3:grnuyoyg' },
+        { n: 'Midday Circling', X: { '2,5': 'v', '2,3': '^' }, g: [
             'Y=======R',
             '..>>>>v<<',
             '..^p.pv..',
             '..^<<<<..',
-            'R=======O'], t: '1,8:ryroryo'
-        },
-        {
-          n: 'Transfer Crossroads', traps: 12, g: [
+            'R=======O'], t: '1,8:ryroryo' },
+        { n: 'Transfer Crossroads', traps: 12, g: [
             '.N..O..O.',
             'No──o──o.',
             '.│..│..│.',
@@ -6483,28 +6172,22 @@
             '.│..│..│.',
             '.│..│..│.',
             'Ro──o──o.',
-            '.Y..O..G.'], t: '4,8:roygnoru'
-        },
-        {
-          n: 'Runway Circling', X: { '2,3': 'v', '2,5': '^' }, g: [
+            '.Y..O..G.'], t: '4,8:roygnoru' },
+        { n: 'Runway Circling', X: { '2,3': 'v', '2,5': '^' }, g: [
             'Y=======R',
             '>>v<<<<..',
             '..vp.p^..',
             '..>>>>^..',
-            'G=======U'], t: '1,0:urrgurrg'
-        },
-        {
-          n: 'Layover Crossroads', traps: 12, g: [
+            'G=======U'], t: '1,0:urrgurrg' },
+        { n: 'Layover Crossroads', traps: 12, g: [
             '.N.Y.G.',
             '.o─o─oU',
             '.│.│.│.',
             '>o─o─oY',
             '.│.│.│.',
             '.o─o─oR',
-            '.G.O.Y.'], t: '3,0:guonrnoy'
-        },
-        {
-          n: 'Arrival Circling', X: { '3,2': '<', '5,2': '>' }, g: [
+            '.G.O.Y.'], t: '3,0:guonrnoy' },
+        { n: 'Arrival Circling', X: { '3,2': '<', '5,2': '>' }, g: [
             'R...Y',
             '|...|',
             '|>>v|',
@@ -6513,38 +6196,30 @@
             '|^pv|',
             '|^<<|',
             '|..^|',
-            'N..^R'], t: '8,3:rnryynyy'
-        },
-        {
-          n: 'Upside Chute Row', X: { '0,4': 'v' }, g: [
+            'N..^R'], t: '8,3:rnryynyy' },
+        { n: 'Upside Chute Row', X: { '0,4': 'v' }, g: [
             '...vp....',
             '2=======1',
             '....v....',
             '4=======3',
             '.........',
             '.4.1.2.3.',
-            '.N.Y.U.O.'], t: '0,3:oyunnoy'
-        },
-        {
-          n: 'Weekend Chute Row', X: { '0,3': 'v' }, g: [
+            '.N.Y.U.O.'], t: '0,3:oyunnoy' },
+        { n: 'Weekend Chute Row', X: { '0,3': 'v' }, g: [
             '...p.v...',
             '2=======1',
             '...v.....',
             '4=======3',
             '.........',
             '.3.2.1.4.',
-            '.R.N.O.U.'], t: '0,5:ornununo'
-        },
-        {
-          n: 'Carousel Exits', X: { '1,5': 'v' }, g: [
+            '.R.N.O.U.'], t: '0,5:ornununo' },
+        { n: 'Carousel Exits', X: { '1,5': 'v' }, g: [
             '........',
             '.....p..',
             'U======N',
             '...^.v..',
-            '...^.G..'], t: '4,3:ngunnu'
-        },
-        {
-          n: 'Gate Chute Row', X: { '4,6': '<' }, g: [
+            '...^.G..'], t: '4,3:ngunnu' },
+        { n: 'Gate Chute Row', X: { '4,6': '<' }, g: [
             '...3.1.',
             'O3.|.|.',
             '...|.|<',
@@ -6553,18 +6228,14 @@
             'Y4.|.|.',
             '...|.|.',
             'G1.|.|.',
-            '...4.2.'], t: '2,6:royygory'
-        },
-        {
-          n: 'Busy Bypass', X: { '1,5': 'v' }, g: [
+            '...4.2.'], t: '2,6:royygory' },
+        { n: 'Busy Bypass', X: { '1,5': 'v' }, g: [
             '........',
             '.....p..',
             'O======R',
             '..^..v..',
-            '..^..U..'], t: '4,2:ououruo'
-        },
-        {
-          n: 'Sideways Steps', g: [
+            '..^..U..'], t: '4,2:ououruo' },
+        { n: 'Sideways Steps', g: [
             '.......v.......',
             '.......v.......',
             'N<<<<<<o>>>>>>O',
@@ -6576,10 +6247,8 @@
             'Y======o======G',
             '.......v.......',
             '.......v.......',
-            '.......R.......'], t: '0,7:nnoygroy'
-        },
-        {
-          n: 'Late Drop Zone', X: { '3,6': '<' }, g: [
+            '.......R.......'], t: '0,7:nnoygroy' },
+        { n: 'Late Drop Zone', X: { '3,6': '<' }, g: [
             'U2.4.2.',
             '...|.|.',
             'R3.|.|.',
@@ -6587,10 +6256,8 @@
             'O4.|.|.',
             '...|.|<',
             'Y1.|.|.',
-            '...3.1.'], t: '5,6:yoyorruy'
-        },
-        {
-          n: 'Roundabout', g: [
+            '...3.1.'], t: '5,6:yoyorruy' },
+        { n: 'Roundabout', g: [
             '....R....',
             '....^....',
             '>>>>o>>v.',
@@ -6599,10 +6266,8 @@
             '..^....v.',
             '..^<o<<<.',
             '....v....',
-            '....U....'], t: '2,0:ugyrgu'
-        },
-        {
-          n: 'Lattice', traps: 8, g: [
+            '....U....'], t: '2,0:ugyrgu' },
+        { n: 'Lattice', traps: 8, g: [
             '....v....',
             'Ro──o──oO',
             '.│..│..│.',
@@ -6611,10 +6276,8 @@
             '.│..│..│.',
             '.│..│..│.',
             'Yo──o──oU',
-            '.........'], t: '0,4:rgoyunr'
-        },
-        {
-          n: 'Mirror Chutes', g: [
+            '.........'], t: '0,4:rgoyunr' },
+        { n: 'Mirror Chutes', g: [
             'R...v...U',
             '^...v...^',
             '1...v...2',
@@ -6623,8 +6286,7 @@
             '..1<o>2..',
             '3...v...4',
             'v...v...v',
-            'O...N...G'], t: '0,4:ourgnu'
-        }
+            'O...N...G'], t: '0,4:ourgnu' }
       ],
     ];
 
@@ -7954,7 +7616,7 @@
         // germs of only some colors are left, at most 2 capsules in a row can miss all of those colors
         let capBag = [], dry = 0;
         const randCap = () => {
-          if (!capBag.length) { capBag = [0, 1, 2].flatMap(a => [0, 1, 2].map(b => [a, b])); for (let i = capBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[capBag[i], capBag[j]] = [capBag[j], capBag[i]]; } }
+          if (!capBag.length) { capBag = [0, 1, 2].flatMap(a => [0, 1, 2].map(b => [a, b])); for (let i = capBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [capBag[i], capBag[j]] = [capBag[j], capBag[i]]; } }
           const need = jar ? new Set(jar.flat().filter(c => c?.germ).map(c => c.c)) : new Set([0, 1, 2]);
           const hits = p => p.some(c => need.has(c));
           let i = capBag.length - 1;
@@ -8176,10 +7838,12 @@
     <p>Connect <b>3 or more</b> marbles of the same color and they pop. Any marbles left hanging with nothing holding them to the ceiling drop off too, and drops are worth far more than pops. Clear every marble to finish the round.</p>
     <p>Every few shots the ceiling pushes the whole pile down; the pile shakes just before it moves. Later rounds bring more colors, a faster ceiling and a shorter aiming guide. If a marble crosses the dashed line, the game is over. Wait too long to fire and the cannon fires by itself.</p>
     <p>Lottie the axolotl changes color and picks up a new look every two rounds you clear, and keeps it between games. Each marble color also has its own little shape, so you can match by shape too.</p>
-    <p><b>Keys:</b> ← → aim, ↑, Space, Z or X fire, P pause. With a mouse, point at the board to aim and click to fire.</p>`,
+    <p><b>Power-ups:</b> every 5 rounds you clear earns a random power-up, kept in your tray between games, so you can use it now or save it for a deeper run. 🔭 <b>Long Sight</b> shows the full aiming line, bounces and all, for the rest of the round. ⚡ <b>Lightning Shot</b> charges your next marble: the marble it hits, and every touching marble of that color, gets zapped. 🧹 <b>Sweep</b> clears the bottom three rows. ⏫ <b>Lift</b> pushes the whole pile back up to where it started. 🌩️ <b>Lightning Storm</b> strikes every marble on the board that matches the one in your cannon. The stronger power-ups turn up less often, and Lightning Storm is the rarest. Power-ups don't use up a shot, and the first time you use one, a card shows how it works.</p>
+    <p><b>Keys:</b> ← → aim, ↑, Space, Z or X fire, 1–5 use a power-up, P pause. With a mouse, point at the board to aim and click to fire.</p>`,
       tutorial: [
         { title: 'Meet Lottie', html: 'Lottie the axolotl runs the marble cannon. <b>Roll the wheel</b> on the right up and down to swing the cannon, then press the red <b>★</b> button to fire.' },
         { title: 'Make matches', html: 'Shots <b>bounce off the side walls</b>. Connect <b>3 or more</b> of one color to pop them; marbles left hanging with nothing holding them up drop away for big points. Clear the board to win the round.' },
+        { title: 'Power-ups', html: 'Every <b>5 rounds</b> you clear earns a random power-up: 🔭 Long Sight, ⚡ Lightning Shot, 🧹 Sweep, ⏫ Lift or the rare 🌩️ Lightning Storm. They wait in the tray under the board, even between games, so use them when you need them or save them up.' },
         { title: 'Watch the ceiling', html: 'Every few shots the ceiling pushes the pile down (it shakes first). Don\'t let a marble cross the dashed line. Clear rounds to give Lottie new colors and outfits. <b>Keys:</b> ← → aim, ↑ / Space / Z / X fire, P pause.' },
       ],
       build(api) {
@@ -8237,6 +7901,27 @@
         api.padHint('Roll the wheel to aim · press ★ to fire');
         let grid, ceilY, shot, cur, nxt, ang = 90, phase = 'title', round = 0, score = 0, held = {}, fx = [], shots = 0, every = 7, idle = 0, t = 0, raf = 0, last = 0, acc = 0, banner = null, aiming = false, cheer = 0;
         const data = arcData('bubbles');
+        // power-ups: earned every 5 rounds cleared, saved between games
+        // w = how likely it is when one is handed out (the stronger ones are rarer)
+        const POW = {
+          sight: { icon: '🔭', name: 'Long Sight', w: 30, does: 'shows the full aiming line for the rest of the round', how: 'Tap 🔭 in the tray. A yellow line shows exactly where your shot will go, bounces and all, with a ring where it lands. It lasts for the rest of the round.' },
+          bolt: { icon: '⚡', name: 'Lightning Shot', w: 26, does: 'charges your next marble: whatever it hits is zapped, along with every touching marble of that same color', how: 'Tap ⚡, then aim and fire as usual. Your marble crackles with lightning. The marble it hits, and every marble of that color touching it, gets zapped. Other colors are safe.' },
+          sweep: { icon: '🧹', name: 'Sweep', w: 20, does: 'clears the bottom three rows', how: 'Tap 🧹 and a bar sweeps across, clearing the lowest three rows of the pile. Great when the pile is close to the line.' },
+          lift: { icon: '⏫', name: 'Lift', w: 16, does: 'pushes the pile back up to where it started', how: 'Tap ⏫ when the ceiling has come down. The whole pile slides back up to the top, and you get a full set of shots before it drops again.' },
+          zap: { icon: '🌩️', name: 'Lightning Storm', w: 8, does: 'strikes every marble on the board the color of the one in your cannon', how: 'Tap 🌩️ and lightning strikes every marble on the whole board that matches the marble loaded in your cannon. The rarest power-up, so save it for a tough spot.' },
+        };
+        data.powers = { sight: 0, bolt: 0, sweep: 0, lift: 0, zap: 0, ...(data.powers ?? {}) };
+        data.seenPow ??= {};
+        let sightOn = false, anim = null, armed = false; // anim: the power-up animation playing; armed: next shot is a Lightning Shot
+        const tray = document.createElement('div'); tray.className = 'bbtray'; tray.setAttribute('role', 'group'); tray.setAttribute('aria-label', 'Power-ups');
+        api.pad.append(tray);
+        const renderTray = () => {
+          tray.innerHTML = Object.entries(POW).map(([k, p], i) => {
+            const n = data.powers[k] ?? 0, off = !n || phase !== 'play' || !!shot || !!anim || (k === 'sight' && sightOn) || (k === 'lift' && !(ceilY > 0)) || (k === 'bolt' && armed);
+            return `<button type="button" class="pwbtn" data-p="${k}" ${off ? 'disabled' : ''} aria-label="${p.name}: ${p.does}. ${n} saved. Key ${i + 1}."><span class="pwic" aria-hidden="true">${p.icon}</span><span class="pwlb">${p.name}</span><span class="pwn" aria-hidden="true">${n}</span></button>`;
+          }).join('');
+        };
+        tray.addEventListener('click', e => { const b = e.target.closest('.pwbtn'); if (b && !b.disabled) tryPower(b.dataset.p); });
         const rowLen = r => (r % 2 ? 7 : 8);
         const inGrid = (r, c) => r >= 0 && r < MAXR && c >= 0 && c < rowLen(r);
         const XY = (r, c) => [R + c * D + (r % 2 ? R : 0), ceilY + R + r * RH];
@@ -8248,7 +7933,7 @@
         // colors come from a shuffled bag (two of each color still on the board), so they stay mixed,
         // and the same color is never dealt more than twice in a row while other colors remain
         let bag = [], dealt = [];
-        const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
+        const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
         const pick = () => {
           const p = present(); if (!p.length) return 0;
           bag = bag.filter(c => p.includes(c));
@@ -8288,17 +7973,17 @@
           makeRound(round).forEach((s, r) => { for (let c = 0; c < rowLen(r); c++) { const ch = s[c]; if (ch && ch !== '.') grid[r][c] = 'abcdef'.indexOf(ch); } });
           ceilY = 0; shot = null; fx = []; shots = 0; idle = 0; ang = 90;
           every = Math.max(4, 8 - Math.floor(round / 3)); // the ceiling comes down sooner every three rounds
-          bag = []; dealt = []; cur = pick(); nxt = pick();
+          bag = []; dealt = []; cur = pick(); nxt = pick(); sightOn = false; anim = null; armed = false;
           banner = { text: `Round ${round + 1}`, t: 80 };
           hud(); syncWheel();
         };
         const muzzle = () => { const a = ang * Math.PI / 180; return [W / 2 + Math.cos(a) * BARREL, PIV_Y - Math.sin(a) * BARREL]; };
         const fire = () => {
           if (phase === 'paused') { resume(); return; }
-          if (phase !== 'play' || shot || banner?.t > 40) return;
+          if (phase !== 'play' || shot || anim || banner?.t > 40) return;
           const a = ang * Math.PI / 180, [mx, my] = muzzle();
-          shot = { x: mx, y: my, vx: Math.cos(a) * SPD, vy: -Math.sin(a) * SPD, c: cur };
-          cur = nxt; nxt = pick(); idle = 0; cheer = 24;
+          shot = { x: mx, y: my, vx: Math.cos(a) * SPD, vy: -Math.sin(a) * SPD, c: cur, bolt: armed }; armed = false;
+          cur = nxt; nxt = pick(); idle = 0; cheer = 24; renderTray();
         };
         const stick = (x, y, col) => {
           // the nearest empty cell that touches the ceiling or another marble
@@ -8311,7 +7996,7 @@
           }
           if (!best) return;
           const [r, c] = best; grid[r][c] = col; shot = null;
-          settle(r, c);
+          settle(r, c); renderTray();
         };
         const settle = (r, c) => {
           const col = grid[r][c], seen = new Set([`${r},${c}`]), group = [[r, c]];
@@ -8330,7 +8015,7 @@
             hud();
           }
           if (!cells().length) { roundClear(); return; }
-          if (++shots >= every) { shots = 0; ceilY += RH; api.say('The ceiling moved down.'); }
+          if (++shots >= every) { shots = 0; ceilY += RH; api.say('The ceiling moved down.'); renderTray(); }
           else if (msg) api.say(msg);
           if (!present().includes(cur)) cur = pick();
           if (!present().includes(nxt)) nxt = pick();
@@ -8342,10 +8027,158 @@
             shot.x += shot.vx / n; shot.y += shot.vy / n;
             if (shot.x < R) { shot.x = 2 * R - shot.x; shot.vx = -shot.vx; }
             if (shot.x > W - R) { shot.x = 2 * (W - R) - shot.x; shot.vx = -shot.vx; }
-            if (shot.y - R <= ceilY) { stick(shot.x, shot.y, shot.c); break; }
+            if (shot.y - R <= ceilY) { if (shot.bolt) boltHit(); else stick(shot.x, shot.y, shot.c); break; }
             const hit = cells().some(([a, b]) => { const [x, y] = XY(a, b); return Math.hypot(x - shot.x, y - shot.y) < D - 6; });
-            if (hit) { stick(shot.x, shot.y, shot.c); break; }
+            if (hit) { if (shot.bolt) boltHit(); else stick(shot.x, shot.y, shot.c); break; }
           }
+        };
+        // marbles that no longer hang from the ceiling fall away; returns how many
+        const dropLoose = () => {
+          const held2 = new Set(), q = [];
+          grid[0].forEach((v, b) => { if (v != null) { held2.add(`0,${b}`); q.push([0, b]); } });
+          for (let i = 0; i < q.length; i++) nbrs(...q[i]).forEach(([a, b]) => { const k = `${a},${b}`; if (!held2.has(k) && grid[a][b] != null) { held2.add(k); q.push([a, b]); } });
+          let n = 0;
+          cells().forEach(([a, b]) => { if (!held2.has(`${a},${b}`)) { const [x, y] = XY(a, b); fx.push({ kind: 'fall', x, y, c: grid[a][b], vx: (Math.random() - 0.5) * 2, vy: -2 - Math.random() * 2, t: 90 }); grid[a][b] = null; n++; } });
+          if (n) { const pts = 10 * 2 ** Math.min(n, 10); score += pts; fx.push({ kind: 'txt', x: W / 2, y: H / 2, txt: `${n} dropped! +${pts.toLocaleString()}`, t: 60 }); cheer = 50; }
+          return n;
+        };
+        const afterPower = () => {
+          hud();
+          if (!cells().length) { roundClear(); return; }
+          if (!present().includes(cur)) cur = pick();
+          if (!present().includes(nxt)) nxt = pick();
+        };
+        // a Lightning Shot hits: the marble it touched and every touching marble of that color are zapped
+        const boltHit = () => {
+          const sx = shot.x, sy = shot.y; shot = null;
+          let best = null, bd = D * 1.2;
+          cells().forEach(([r, c]) => { const [x, y] = XY(r, c), d = Math.hypot(x - sx, y - sy); if (d < bd) { bd = d; best = [r, c]; } });
+          if (!best) { fx.push({ kind: 'pop', x: sx, y: sy, c: 1, t: 16 }); api.say('The Lightning Shot hit the ceiling.'); renderTray(); return; }
+          const col = grid[best[0]][best[1]], seen = new Set([best.join()]), grp = [best];
+          for (let i = 0; i < grp.length; i++) nbrs(...grp[i]).forEach(([a, b]) => { const k = `${a},${b}`; if (!seen.has(k) && grid[a][b] === col) { seen.add(k); grp.push([a, b]); } });
+          anim = { k: 'bolt', t: 0, end: REDUCED_MOTION ? 1 : 34, hit: grp, from: [sx, sy], seed: Math.random() * 1000 };
+          api.say(`Lightning Shot! ${grp.length} ${grp.length === 1 ? 'marble' : 'marbles'} zapped.`);
+          renderTray();
+        };
+        // the first time you use a power-up, a card shows what it does (with a little looping demo)
+        const tryPower = k => {
+          if (!(data.powers[k] > 0) || phase !== 'play') return;
+          if (data.seenPow[k]) { usePower(k); return; }
+          data.seenPow[k] = 1; save(); pause();
+          overlay.hidden = false;
+          overlay.innerHTML = `<div class="arccard">${introHTML(k)}<div class="row"><button type="button" class="btn primary arcgo">${POW[k].icon} Use it now</button><button type="button" class="btn pwlater">Not yet</button></div></div>`;
+          startDemo(k);
+          $('.arcgo', overlay).addEventListener('click', () => { stopDemo(); resume(); usePower(k); });
+          $('.pwlater', overlay).addEventListener('click', () => { stopDemo(); resume(); });
+          $('.arcgo', overlay).focus();
+        };
+        const introHTML = k => `<p class="pwnew">New power-up!</p><h3>${POW[k].icon} ${POW[k].name}</h3><canvas class="pwdemo" width="200" height="120" aria-hidden="true"></canvas><p>${POW[k].how}</p>`;
+        let demoRaf = 0;
+        const stopDemo = () => cancelAnimationFrame(demoRaf);
+        // tiny looping demos of each power-up, drawn on the card's own canvas
+        const startDemo = k => {
+          stopDemo();
+          const c = $('.pwdemo', overlay); if (!c) return;
+          const dpr = Math.min(2, devicePixelRatio || 1); c.width = 200 * dpr; c.height = 120 * dpr; const g = c.getContext('2d'); g.scale(dpr, dpr);
+          const dot = (x, y, col, r = 8.5) => { const gr = g.createRadialGradient(x - 3, y - 3, 1, x, y, r); gr.addColorStop(0, '#fff8'); gr.addColorStop(0.35, COLORS[col]); gr.addColorStop(1, '#0005'); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = gr; g.fill(); g.lineWidth = 1.5; g.strokeStyle = ink; g.stroke(); };
+          const zig = (x0, y0, x1, y1, s0) => { let sd = s0; const rr = () => { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }; g.beginPath(); g.moveTo(x0, y0); for (let i = 1; i < 5; i++) g.lineTo(x0 + (x1 - x0) * i / 5 + (rr() - 0.5) * 12, y0 + (y1 - y0) * i / 5); g.lineTo(x1, y1); g.lineWidth = 4; g.strokeStyle = 'rgba(255,214,64,.6)'; g.stroke(); g.lineWidth = 1.6; g.strokeStyle = '#fffbe0'; g.stroke(); };
+          // a small pile: rows of 9 marbles, colors from a fixed pattern
+          const pile = (rows, off = 0) => { const out = []; for (let r = 0; r < rows; r++) for (let i = 0; i < 9 - (r % 2); i++) out.push({ x: 12 + i * 20 + (r % 2) * 10, y: 10 + off + r * 17, col: [0, 1, 2, 3, 2, 1, 0, 3, 1][(i + r * 2) % 9] % 4 }); return out; };
+          let t = 0;
+          const loop = () => {
+            t = (t + 1) % 150;
+            g.clearRect(0, 0, 200, 120); g.fillStyle = '#1f2147'; g.fillRect(0, 0, 200, 120);
+            if (k === 'sight') {
+              pile(3).forEach(m => dot(m.x, m.y, m.col));
+              const pts = [[100, 115], [192, 72], [150, 52]]; g.fillStyle = '#ffd640';
+              for (let s = 0; s < 2; s++) { const [a, b] = [pts[s], pts[s + 1]]; const len = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let d = (t * 0.8) % 10; d < len; d += 10) { g.beginPath(); g.arc(a[0] + (b[0] - a[0]) * d / len, a[1] + (b[1] - a[1]) * d / len, 1.8, 0, 7); g.fill(); } }
+              g.setLineDash([3, 3]); g.strokeStyle = '#ffd640'; g.lineWidth = 1.5; g.beginPath(); g.arc(150, 52, 9, 0, 7); g.stroke(); g.setLineDash([]);
+              dot(100, 112, 2);
+            } else if (k === 'bolt' || k === 'zap') {
+              const ms = pile(3), target = 2, hit = k === 'zap' ? ms.filter(m => m.col === target) : ms.filter(m => m.col === target && Math.abs(m.x - 92) < 34 && m.y > 20);
+              const T = k === 'bolt' ? 60 : 25, gone = t > T + 12;
+              ms.forEach(m => { if (gone && hit.includes(m)) return; dot(m.x, m.y, m.col); });
+              if (k === 'bolt' && t < T) { const y = 112 - (112 - 46) * (t / T); g.beginPath(); g.arc(92, y, 12, 0, 7); g.fillStyle = 'rgba(255,214,64,.35)'; g.fill(); dot(92, y, target); }
+              if (t >= T && t <= T + 12) {
+                if (k === 'zap' && t < T + 4) { g.fillStyle = 'rgba(255,250,220,.4)'; g.fillRect(0, 0, 200, 120); }
+                hit.forEach((m, i) => (k === 'zap' ? zig(m.x + (i % 2 ? 8 : -8), 0, m.x, m.y, i * 31 + t) : zig(92, 46, m.x, m.y, i * 31 + t)));
+              }
+              if (k === 'bolt' && t < T) dot(100, 112, target, 0.1);
+            } else if (k === 'sweep') {
+              const ms = pile(5), bx = t < 20 ? -20 : Math.min(230, (t - 20) * 3.2), lowRows = [44, 61, 78];
+              ms.forEach(m => { if (lowRows.includes(m.y) && m.x < bx) return; dot(m.x, m.y, m.col); });
+              if (t >= 20 && bx < 220) { g.fillStyle = '#ffcb2e'; g.fillRect(bx - 4, 32, 8, 58); g.strokeStyle = ink; g.lineWidth = 1.5; g.strokeRect(bx - 4, 32, 8, 58); }
+            } else if (k === 'lift') {
+              const off = t < 30 ? 40 : t < 80 ? 40 * (1 - (t - 30) / 50) : 0;
+              g.fillStyle = '#5b5f8a'; g.fillRect(0, 0, 200, off); g.fillStyle = '#7a7fb0'; g.fillRect(0, Math.max(0, off - 4), 200, 4);
+              pile(3, off).forEach(m => dot(m.x, m.y, m.col));
+              g.setLineDash([4, 4]); g.strokeStyle = '#ff5a6e'; g.beginPath(); g.moveTo(0, 104); g.lineTo(200, 104); g.stroke(); g.setLineDash([]);
+            }
+            if (c.isConnected && !overlay.hidden) demoRaf = requestAnimationFrame(loop);
+          };
+          if (REDUCED_MOTION) { t = 70; loop(); cancelAnimationFrame(demoRaf); } else demoRaf = requestAnimationFrame(loop);
+        };
+        const usePower = k => {
+          if (phase !== 'play' || shot || anim || !(data.powers[k] > 0) || (k === 'sight' && sightOn) || (k === 'lift' && !(ceilY > 0)) || (k === 'bolt' && armed)) return;
+          data.powers[k]--; save(); idle = 0; cheer = 40;
+          const quick = REDUCED_MOTION;
+          if (k === 'sight') { sightOn = true; api.say('Long Sight: the full aiming line is on for this round.'); }
+          else if (k === 'bolt') { armed = true; api.say('Lightning Shot ready: aim and fire.'); }
+          else if (k === 'zap') {
+            const hit = cells().filter(([a, b]) => grid[a][b] === cur);
+            anim = { k, t: 0, end: quick ? 1 : 42, hit, col: cur, seed: Math.random() * 1000 };
+            api.say(`Lightning Storm! ${hit.length} marbles struck.`);
+          } else if (k === 'sweep') {
+            const rowsUsed = [...new Set(cells().map(([a]) => a))].sort((x, y) => y - x).slice(0, 3);
+            anim = { k, t: 0, end: quick ? 1 : 36, rows: rowsUsed, hit: cells().filter(([a]) => rowsUsed.includes(a)) };
+            api.say('Sweep! The bottom three rows are cleared.');
+          } else if (k === 'lift') {
+            anim = { k, t: 0, end: quick ? 1 : 40, from: ceilY };
+            api.say('Lift! The pile is back up at the top.');
+          }
+          renderTray();
+        };
+        // power-up animations, one step per frame
+        const stepAnim = () => {
+          const a = anim; a.t++;
+          if ((a.k === 'zap' && a.t === Math.min(a.end, 22)) || (a.k === 'bolt' && a.t === Math.min(a.end, 14))) {
+            a.hit.forEach(([r, c]) => { if (grid[r][c] == null) return; const [x, y] = XY(r, c); fx.push({ kind: 'pop', x, y, c: grid[r][c], t: 16 }); grid[r][c] = null; });
+            score += a.hit.length * 20; dropLoose();
+          }
+          if (a.k === 'sweep') {
+            // the broom passes left to right, clearing as it goes
+            const sx = (a.t / a.end) * (W + 40) - 20;
+            a.hit.forEach(([r, c]) => { if (grid[r][c] == null) return; const [x, y] = XY(r, c); if (x <= sx) { fx.push({ kind: 'pop', x, y, c: grid[r][c], t: 16 }); grid[r][c] = null; score += 20; } });
+            if (a.t >= a.end) dropLoose();
+          }
+          if (a.k === 'lift') { const e = 1 - (1 - Math.min(1, a.t / a.end)) ** 3; ceilY = a.from * (1 - e); if (a.t >= a.end) { ceilY = 0; shots = 0; } }
+          if (a.t >= a.end) { anim = null; afterPower(); renderTray(); }
+        };
+        const bolt = (x0, y0, x1, y1, sd) => {
+          let r = sd; const rr = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
+          const pts = [[x0, y0]], n = 7;
+          for (let i = 1; i < n; i++) { const f = i / n; pts.push([x0 + (x1 - x0) * f + (rr() - 0.5) * 26, y0 + (y1 - y0) * f]); }
+          pts.push([x1, y1]);
+          [[6, 'rgba(255,214,64,.55)'], [2.5, '#fffbe0']].forEach(([w, c]) => { cx.beginPath(); pts.forEach(([x, y], i) => (i ? cx.lineTo(x, y) : cx.moveTo(x, y))); cx.lineWidth = w; cx.strokeStyle = c; cx.lineJoin = 'round'; cx.stroke(); });
+        };
+        const drawAnim = () => {
+          const a = anim; if (!a) return;
+          if (a.k === 'zap' && a.t < 26) {
+            if (a.t < 6) { cx.fillStyle = `rgba(255,250,220,${0.5 - a.t * 0.08})`; cx.fillRect(0, 0, W, H); }
+            a.hit.forEach(([r, c], i) => { const [x, y] = XY(r, c); bolt(x + (i % 2 ? 18 : -18), -10, x, y, Math.floor(a.seed + i * 17 + Math.floor(a.t / 3) * 101)); });
+          }
+          if (a.k === 'sweep') {
+            const sx = (a.t / a.end) * (W + 40) - 20, ys = a.rows.map(r => XY(r, 0)[1]), y0 = Math.min(...ys) - R - 4, y1 = Math.max(...ys) + R + 4;
+            const g = cx.createLinearGradient(sx - 60, 0, sx, 0); g.addColorStop(0, 'rgba(127,212,255,0)'); g.addColorStop(1, 'rgba(200,240,255,.75)');
+            cx.fillStyle = g; cx.fillRect(sx - 60, y0, 60, y1 - y0);
+            rrect(cx, sx - 6, y0 - 6, 12, y1 - y0 + 12, 6, '#ffcb2e', ink, 2);
+          }
+          if (a.k === 'bolt' && a.t < 20) {
+            // the charge jumps from the shot to the marble it hit, then along the touching marbles of that color
+            let [px, py] = a.from;
+            a.hit.forEach(([r, c], i) => { const [x, y] = XY(r, c); bolt(px, py, x, y, Math.floor(a.seed + i * 13 + Math.floor(a.t / 3) * 97)); [px, py] = [x, y]; });
+          }
+          if (a.k === 'lift') { cx.fillStyle = 'rgba(255,203,46,.9)'; cx.font = '700 22px Fredoka, system-ui'; cx.textAlign = 'center'; cx.fillText('⏫ Lift!', W / 2, LINE_Y - 30); }
         };
         const setAng = a => { ang = Math.max(10, Math.min(170, a)); syncWheel(); };
         const frame = () => {
@@ -8354,7 +8187,8 @@
           if (phase !== 'play') return;
           const dir = (held.left ? 1 : 0) - (held.right ? 1 : 0);
           if (dir) setAng(ang + dir * 1.4);
-          if (shot) step();
+          if (anim) stepAnim();
+          else if (shot) step();
           else if (!banner && ++idle >= 600) fire(); // the cannon fires by itself after 10 seconds
           fx.forEach(f => { f.t--; if (f.kind === 'fall') { f.vy += 0.35; f.x += f.vx; f.y += f.vy; } });
           fx = fx.filter(f => f.t > 0 && f.y < H + 40);
@@ -8409,13 +8243,13 @@
           cx.lineCap = 'butt';
           // head
           cx.beginPath(); cx.ellipse(x + 2, Y - 10, 13, 10.5, 0, 0, 7); cx.fillStyle = L.body; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = ink; cx.stroke();
-          if (L.gear === 'spots' || ['cap', 'shades', 'crown', 'bandana'].includes(L.gear)) { cx.fillStyle = 'rgba(39,32,82,.18)';[[-6, -14], [8, -15], [-2, 6], [6, 8]].forEach(([dx, dy]) => { cx.beginPath(); cx.arc(x + dx, Y + dy, 1.6, 0, 7); cx.fill(); }); }
+          if (L.gear === 'spots' || ['cap', 'shades', 'crown', 'bandana'].includes(L.gear)) { cx.fillStyle = 'rgba(39,32,82,.18)'; [[-6, -14], [8, -15], [-2, 6], [6, 8]].forEach(([dx, dy]) => { cx.beginPath(); cx.arc(x + dx, Y + dy, 1.6, 0, 7); cx.fill(); }); }
           // face: wide-set dot eyes (blinking now and then), a big smile and rosy cheeks
           const blink = !REDUCED_MOTION && t % 190 < 7;
           if (L.gear === 'shades') { cx.fillStyle = ink; rrect(cx, x - 8, Y - 14, 8, 5, 2, ink, null, 0); rrect(cx, x + 4, Y - 14, 8, 5, 2, ink, null, 0); cx.fillRect(x, Y - 13, 4, 1.5); }
-          else[-5, 9].forEach(dx => { cx.fillStyle = ink; cx.beginPath(); if (blink) cx.fillRect(x + dx - 2, Y - 12, 4, 1.4); else { cx.arc(x + dx - 1, Y - 11.5, 2, 0, 7); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(x + dx - 0.4, Y - 12.3, 0.7, 0, 7); cx.fill(); } });
+          else [-5, 9].forEach(dx => { cx.fillStyle = ink; cx.beginPath(); if (blink) cx.fillRect(x + dx - 2, Y - 12, 4, 1.4); else { cx.arc(x + dx - 1, Y - 11.5, 2, 0, 7); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(x + dx - 0.4, Y - 12.3, 0.7, 0, 7); cx.fill(); } });
           cx.beginPath(); cx.arc(x + 2, Y - 8, 6, 0.15 * Math.PI, 0.85 * Math.PI); cx.lineWidth = 1.8; cx.strokeStyle = ink; cx.stroke();
-          cx.fillStyle = 'rgba(255,110,150,.45)';[[-9, -6], [13, -6]].forEach(([dx, dy]) => { cx.beginPath(); cx.ellipse(x + dx, Y + dy, 2.6, 1.6, 0, 0, 7); cx.fill(); });
+          cx.fillStyle = 'rgba(255,110,150,.45)'; [[-9, -6], [13, -6]].forEach(([dx, dy]) => { cx.beginPath(); cx.ellipse(x + dx, Y + dy, 2.6, 1.6, 0, 0, 7); cx.fill(); });
           // outfit pieces
           if (L.gear === 'bandana') { cx.fillStyle = '#ff5d6c'; cx.beginPath(); cx.moveTo(x - 9, Y - 2); cx.lineTo(x + 13, Y - 2); cx.lineTo(x + 2, Y + 5); cx.closePath(); cx.fill(); cx.lineWidth = 1.5; cx.stroke(); }
           if (L.gear === 'cap' || L.gear === 'shades') { cx.fillStyle = '#3f7bff'; cx.beginPath(); cx.arc(x + 2, Y - 18, 8, Math.PI, 0); cx.closePath(); cx.fill(); cx.lineWidth = 1.5; cx.stroke(); cx.fillRect(x + 8, Y - 19, 8, 2.5); }
@@ -8444,14 +8278,16 @@
         };
         const guide = () => {
           // a dotted line showing where the shot heads; it gets shorter in later rounds
-          const steps = round < 4 ? 60 : round < 8 ? 32 : 18;
+          const steps = sightOn ? 400 : round < 4 ? 60 : round < 8 ? 32 : 18;
           let [x, y] = muzzle(), a = ang * Math.PI / 180, vx = Math.cos(a) * 4, vy = -Math.sin(a) * 4;
-          cx.fillStyle = 'rgba(255,255,255,.55)';
+          const occ = sightOn ? cells().map(([r, c]) => XY(r, c)) : [];
+          cx.fillStyle = sightOn ? 'rgba(255,214,64,.9)' : 'rgba(255,255,255,.55)';
           for (let i = 0; i < steps; i++) {
             x += vx; y += vy;
             if (x < R) { x = 2 * R - x; vx = -vx; } if (x > W - R) { x = 2 * (W - R) - x; vx = -vx; }
             if (y < ceilY + R) break;
-            if (i % 4 === 3) { cx.beginPath(); cx.arc(x, y, 2, 0, 7); cx.fill(); }
+            if (sightOn && occ.some(([px, py]) => Math.hypot(px - x, py - y) < D - 6)) { cx.beginPath(); cx.arc(x, y, R - 2, 0, 7); cx.strokeStyle = 'rgba(255,214,64,.9)'; cx.lineWidth = 2; cx.setLineDash([4, 4]); cx.stroke(); cx.setLineDash([]); break; }
+            if (i % 4 === 3) { cx.beginPath(); cx.arc(x, y, sightOn ? 2.4 : 2, 0, 7); cx.fill(); }
           }
         };
         const draw = () => {
@@ -8469,18 +8305,19 @@
           cx.setLineDash([6, 6]); cx.strokeStyle = '#ff5a6e'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, LINE_Y); cx.lineTo(W, LINE_Y); cx.stroke(); cx.setLineDash([]);
           const shake = phase === 'play' && shots >= every - 2 && !REDUCED_MOTION ? Math.sin(t / 2) * (shots === every - 1 ? 2 : 1) : 0;
           if (grid) grid.forEach((row, r) => row.forEach((v, c) => { if (v == null) return; const [x, y] = XY(r, c); marble(x + shake, y, v); }));
-          if (phase === 'play' && !shot) guide();
+          if (phase === 'play' && !shot && !anim) guide();
           cannon();
-          if (cur != null && phase !== 'title' && !shot) { const [mx, my] = muzzle(); marble(mx, my, cur, 0.9); }
+          if (cur != null && phase !== 'title' && !shot) { const [mx, my] = muzzle(); if (armed) { cx.beginPath(); cx.arc(mx, my, R + 5 + Math.sin(t / 4) * 2, 0, 7); cx.fillStyle = 'rgba(255,214,64,.35)'; cx.fill(); } marble(mx, my, cur, 0.9); if (armed && !REDUCED_MOTION && t % 10 < 5) bolt(mx - 12, my - 14, mx + 10, my - 22, t); }
           lottie(46, H - 30);
           if (nxt != null && phase !== 'title') marble(W - 34, H - 26, nxt, 0.7);
           cx.fillStyle = 'rgba(255,255,255,.7)'; cx.font = '700 10px Nunito, system-ui'; cx.textAlign = 'center'; cx.fillText('NEXT', W - 34, H - 6);
-          if (shot) marble(shot.x, shot.y, shot.c);
+          if (shot) { if (shot.bolt) { cx.beginPath(); cx.arc(shot.x, shot.y, R + 6, 0, 7); cx.fillStyle = 'rgba(255,214,64,.4)'; cx.fill(); } marble(shot.x, shot.y, shot.c); if (shot.bolt && t % 6 < 3) bolt(shot.x - 10, shot.y + 14, shot.x + 8, shot.y + 24, t); }
           fx.forEach(f => {
             if (f.kind === 'pop') { cx.globalAlpha = f.t / 16; marble(f.x, f.y, f.c, 1 + (16 - f.t) / 20); cx.globalAlpha = 1; }
             else if (f.kind === 'fall') marble(f.x, f.y, f.c);
             else { cx.globalAlpha = Math.min(1, f.t / 20); cx.fillStyle = '#fff'; cx.strokeStyle = ink; cx.lineWidth = 4; cx.font = '700 17px Fredoka, system-ui'; cx.textAlign = 'center'; cx.strokeText(f.txt, f.x, f.y - (60 - f.t) * 0.5); cx.fillText(f.txt, f.x, f.y - (60 - f.t) * 0.5); cx.globalAlpha = 1; }
           });
+          drawAnim();
           if (phase === 'play' && !shot && idle > 420) { cx.fillStyle = '#ffcb2e'; cx.font = '700 15px Fredoka, system-ui'; cx.textAlign = 'center'; cx.fillText(`Hurry! ${Math.ceil((600 - idle) / 60)}`, W / 2, LINE_Y - 8); }
           if (banner && phase === 'play') { cx.fillStyle = 'rgba(20,18,50,.65)'; cx.fillRect(0, H / 2 - 26, W, 52); cx.fillStyle = '#ffcb2e'; cx.strokeStyle = ink; cx.lineWidth = 4; cx.font = '700 26px Fredoka, system-ui'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.strokeText(banner.text, W / 2, H / 2); cx.fillText(banner.text, W / 2, H / 2); cx.textBaseline = 'alphabetic'; }
           if (phase === 'paused') { cx.fillStyle = 'rgba(20,18,50,.82)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#fff'; cx.font = '700 26px Fredoka, system-ui'; cx.textAlign = 'center'; cx.fillText('Paused', W / 2, H / 2); }
@@ -8517,7 +8354,7 @@
           draw();
           if (phase === 'play') raf = requestAnimationFrame(loop);
         };
-        const play = () => { phase = 'play'; overlay.hidden = true; held = {}; api.setPauseLabel('⏸ Pause'); loopStart(); };
+        const play = () => { phase = 'play'; overlay.hidden = true; held = {}; api.setPauseLabel('⏸ Pause'); loopStart(); renderTray(); };
         const newGame = () => { score = 0; round = 0; loadRound(); api.say('Round 1. Aim, bounce and match three!'); play(); };
         const title = () => {
           phase = 'title'; cancelAnimationFrame(raf); overlay.hidden = false;
@@ -8527,6 +8364,7 @@
           if (!grid) { round = 0; loadRound(); banner = null; }
           hud(); draw();
         };
+        const pick4 = () => { const tot = Object.values(POW).reduce((s2, p2) => s2 + p2.w, 0); let r = Math.random() * tot; for (const [k, p2] of Object.entries(POW)) { r -= p2.w; if (r < 0) return k; } return 'sight'; };
         const roundClear = () => {
           phase = 'clear'; cancelAnimationFrame(raf); shot = null;
           const before = tierOf(data.cleared ?? 0);
@@ -8534,14 +8372,22 @@
           const up = tierOf(data.cleared) > before, L = look(data.cleared);
           const bonus = 1000 * (round + 1) + Math.max(0, 6 - Math.floor(ceilY / RH)) * 500;
           score += bonus; hud(); cheer = 90; celebrate(`Round ${round + 1} clear!`);
+          let gift = '';
+          if ((round + 1) % 5 === 0) { const k = pick4(); data.powers[k] = (data.powers[k] ?? 0) + 1; save(); gift = k; }
           overlay.hidden = false;
           overlay.innerHTML = `<div class="arccard"><h3>Round ${round + 1} clear!</h3><p>Bonus <b>+${bonus.toLocaleString()}</b></p><p class="big">${score.toLocaleString()}</p>${up ? `<p><b>Lottie got a new look: ${L.n}${L.gear ? ` with ${{ spots: 'spots', bandana: 'a bandana', cap: 'a cap', shades: 'shades', crown: 'a crown' }[L.gear]}` : ''}!</b></p>` : ''}<button type="button" class="btn primary arcgo">▶ Next round</button></div>`;
-          $('.arcgo', overlay).addEventListener('click', () => { round++; loadRound(); api.say(`Round ${round + 1}.`); play(); });
-          api.say(`Round ${round + 1} clear! Bonus ${bonus}.${up ? ` Lottie got a new look: ${L.n}.` : ''}`);
+          if (gift && !data.seenPow[gift]) {
+            data.seenPow[gift] = 1; save();
+            $('.arcgo', overlay).insertAdjacentHTML('beforebegin', `<div class="pwgift">${introHTML(gift)}<p class="note">It's saved in your tray, so use it now or keep it for later.</p></div>`);
+            startDemo(gift);
+          } else if (gift) $('.arcgo', overlay).insertAdjacentHTML('beforebegin', `<p class="pwgift"><span aria-hidden="true">🎁</span> Power-up: <b>${POW[gift].icon} ${POW[gift].name}</b>. It ${POW[gift].does}. It's saved in your tray.</p>`);
+          $('.arcgo', overlay).addEventListener('click', () => { stopDemo(); round++; loadRound(); api.say(`Round ${round + 1}.`); play(); });
+          api.say(`Round ${round + 1} clear! Bonus ${bonus}.${up ? ` Lottie got a new look: ${L.n}.` : ''}${gift ? ` New power-up: ${POW[gift].name}.` : ''}`);
+          renderTray();
           draw(); $('.arcgo', overlay).focus();
         };
         const gameOver = () => {
-          phase = 'over'; cancelAnimationFrame(raf); shot = null;
+          phase = 'over'; cancelAnimationFrame(raf); shot = null; anim = null; renderTray();
           const nb = api.over(score);
           overlay.hidden = false;
           overlay.innerHTML = `<div class="arccard"><h3>Game over</h3><p class="big">${score.toLocaleString()}</p><p>Reached round ${round + 1}${nb ? ' · <b>New best!</b>' : ''}</p><button type="button" class="btn primary arcgo">↺ Play again</button></div>`;
@@ -8549,9 +8395,12 @@
           api.say(nb ? `Game over. New best score: ${score}!` : `Game over with ${score} points.`);
           draw(); $('.arcgo', overlay).focus();
         };
-        const pause = () => { if (phase !== 'play') return; phase = 'paused'; cancelAnimationFrame(raf); aiming = false; api.setPauseLabel('▶ Resume'); api.say('Paused.'); draw(); };
+        const pause = () => { if (phase !== 'play') return; phase = 'paused'; cancelAnimationFrame(raf); aiming = false; api.setPauseLabel('▶ Resume'); api.say('Paused.'); draw(); renderTray(); };
         const resume = () => { if (phase !== 'paused') return; api.say(''); play(); };
-        title();
+        title(); renderTray();
+        // number keys 1-4 use a power-up
+        api.sec.addEventListener('keydown', e => { const k = Object.keys(POW)[Number(e.key) - 1]; if (k && phase === 'play' && !e.target.closest('input, textarea')) { e.preventDefault(); tryPower(k); } });
+        document.addEventListener('keydown', e => { if (!api.sec.hidden && /^[1-5]$/.test(e.key) && !e.target.closest('input, textarea, .arcview') && phase === 'play') tryPower(Object.keys(POW)[Number(e.key) - 1]); });
         return {
           key(k, down) {
             if (phase === 'paused') { if (down) resume(); return; }
@@ -8564,7 +8413,7 @@
           releaseKeys() { held = {}; aiming = false; },
           newGame() { grid = null; title(); },
           shown() { draw(); },
-          _debug: () => ({ grid, shot, get cur() { return cur; }, set cur(v) { cur = v; }, nxt, phase, score, get round() { return round; }, set round(v) { round = v; loadRound(); }, get ceilY() { return ceilY; }, get shots() { return shots; }, get every() { return every; }, data, set ang(v) { setAng(v); }, get ang() { return ang; }, fire }),
+          _debug: () => ({ get powers() { return data.powers; }, use: usePower, tryPower, get armed() { return armed; }, get seen() { return data.seenPow; }, pick4, get anim() { return anim; }, get sightOn() { return sightOn; }, grid, shot, get cur() { return cur; }, set cur(v) { cur = v; }, nxt, phase, score, get round() { return round; }, set round(v) { round = v; loadRound(); }, get ceilY() { return ceilY; }, get shots() { return shots; }, get every() { return every; }, data, set ang(v) { setAng(v); }, get ang() { return ang; }, fire }),
         };
       },
     });
