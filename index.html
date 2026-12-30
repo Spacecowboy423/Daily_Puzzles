@@ -606,9 +606,16 @@
       transition: opacity .4s
     }
 
-    .celebrate.out { opacity: 0 }
+    .celebrate.out {
+      opacity: 0
+    }
 
-    .celebrate canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+    .celebrate canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%
+    }
 
     .cbadge {
       position: relative;
@@ -625,17 +632,58 @@
       animation: cpop .7s cubic-bezier(.2, 1.6, .4, 1) both, cwiggle 1.2s .7s ease-in-out
     }
 
-    .cbadge .cstar { color: #ff4f63; font-size: .8em; animation: cspin 1.6s linear infinite }
+    .cbadge .cstar {
+      color: #ff4f63;
+      font-size: .8em;
+      animation: cspin 1.6s linear infinite
+    }
 
-    .cbadge .cstar:last-child { color: #3f9bff; animation-direction: reverse }
+    .cbadge .cstar:last-child {
+      color: #3f9bff;
+      animation-direction: reverse
+    }
 
-    .cbadge.calm, .cbadge.calm .cstar { animation: none }
+    .cbadge.calm,
+    .cbadge.calm .cstar {
+      animation: none
+    }
 
-    @keyframes cpop { 0% { transform: scale(.2) rotate(-12deg); opacity: 0 } 60% { opacity: 1 } 100% { transform: scale(1) rotate(0) } }
+    @keyframes cpop {
+      0% {
+        transform: scale(.2) rotate(-12deg);
+        opacity: 0
+      }
 
-    @keyframes cwiggle { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-4deg) } 75% { transform: rotate(4deg) } }
+      60% {
+        opacity: 1
+      }
 
-    @keyframes cspin { to { transform: rotate(360deg) } }
+      100% {
+        transform: scale(1) rotate(0)
+      }
+    }
+
+    @keyframes cwiggle {
+
+      0%,
+      100% {
+        transform: rotate(0)
+      }
+
+      25% {
+        transform: rotate(-4deg)
+      }
+
+      75% {
+        transform: rotate(4deg)
+      }
+    }
+
+    @keyframes cspin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
 
     .big.outcome {
       font-size: 1.55rem;
@@ -643,8 +691,13 @@
       text-align: center
     }
 
-    .big.outcome.clean { color: var(--good) }
-    .big.outcome.lost { color: var(--bad, #d6455d) }
+    .big.outcome.clean {
+      color: var(--good)
+    }
+
+    .big.outcome.lost {
+      color: var(--bad, #d6455d)
+    }
 
     /* fault lines */
     #flSvg {
@@ -1469,7 +1522,10 @@
       width: 100%
     }
 
-    .cube-wrap .cube-scene { grid-area: scene; width: 100% }
+    .cube-wrap .cube-scene {
+      grid-area: scene;
+      width: 100%
+    }
 
     .cwheel {
       position: relative;
@@ -1484,16 +1540,36 @@
       -webkit-user-select: none
     }
 
-    .cwheel.grab { cursor: grabbing }
+    .cwheel.grab {
+      cursor: grabbing
+    }
 
-    .cwheel:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+    .cwheel:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px
+    }
 
-    .cwheel.vert { grid-area: v; width: 48px; height: min(280px, 72vw); justify-self: start }
+    .cwheel.vert {
+      grid-area: v;
+      width: 48px;
+      height: min(280px, 72vw);
+      justify-self: start
+    }
 
-    .cwheel.horz { grid-area: h; height: 48px; width: min(300px, 78%); justify-self: center }
+    .cwheel.horz {
+      grid-area: h;
+      height: 48px;
+      width: min(300px, 78%);
+      justify-self: center
+    }
 
     .cwheel .ridges,
-    .cwheel .gloss { position: absolute; inset: 0; border-radius: inherit; pointer-events: none }
+    .cwheel .gloss {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none
+    }
 
     .cwheel.vert .ridges {
       background: repeating-linear-gradient(to bottom, #2f4a86 0 4px, #8fb0ee 4px 7px, #b9cff6 7px 14px);
@@ -1506,9 +1582,13 @@
     }
 
     /* shading that makes the roller look round: dark where it curves away, a soft shine down the middle */
-    .cwheel.vert .gloss { background: linear-gradient(to bottom, rgba(10, 20, 50, .7), rgba(10, 20, 50, .05) 28%, rgba(255, 255, 255, .18) 50%, rgba(10, 20, 50, .05) 72%, rgba(10, 20, 50, .7)), linear-gradient(to right, rgba(255, 255, 255, .25), transparent 40%, rgba(0, 0, 0, .2)) }
+    .cwheel.vert .gloss {
+      background: linear-gradient(to bottom, rgba(10, 20, 50, .7), rgba(10, 20, 50, .05) 28%, rgba(255, 255, 255, .18) 50%, rgba(10, 20, 50, .05) 72%, rgba(10, 20, 50, .7)), linear-gradient(to right, rgba(255, 255, 255, .25), transparent 40%, rgba(0, 0, 0, .2))
+    }
 
-    .cwheel.horz .gloss { background: linear-gradient(to right, rgba(10, 20, 50, .7), rgba(10, 20, 50, .05) 28%, rgba(255, 255, 255, .18) 50%, rgba(10, 20, 50, .05) 72%, rgba(10, 20, 50, .7)), linear-gradient(to bottom, rgba(255, 255, 255, .25), transparent 40%, rgba(0, 0, 0, .2)) }
+    .cwheel.horz .gloss {
+      background: linear-gradient(to right, rgba(10, 20, 50, .7), rgba(10, 20, 50, .05) 28%, rgba(255, 255, 255, .18) 50%, rgba(10, 20, 50, .05) 72%, rgba(10, 20, 50, .7)), linear-gradient(to bottom, rgba(255, 255, 255, .25), transparent 40%, rgba(0, 0, 0, .2))
+    }
 
     /* road block */
     .rbboard {
@@ -2665,6 +2745,32 @@
       filter: brightness(1.08)
     }
 
+    .bgboard .bin.full .binin {
+      filter: saturate(.7) brightness(.9)
+    }
+
+    .bgboard .binlid {
+      animation: bgLid .35s cubic-bezier(.3, 1.6, .5, 1) both
+    }
+
+    @keyframes bgLid {
+      from {
+        transform: translateY(-14px);
+        opacity: 0
+      }
+
+      to {
+        transform: none;
+        opacity: 1
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bgboard .binlid {
+        animation: none
+      }
+    }
+
     .bgboard .bin.pulse .binin {
       animation: bgGulp .45s ease-out;
       transform-origin: 0 0
@@ -2782,7 +2888,9 @@
     }
 
     /* Focus mode: the game fills the whole screen; everything but the board steps aside */
-    body.arcfocusing { overflow: hidden }
+    body.arcfocusing {
+      overflow: hidden
+    }
 
     .arcview.focus {
       position: fixed;
@@ -2795,7 +2903,9 @@
       overflow-y: auto
     }
 
-    .arcview.focus> :not(.arcboard) { display: none }
+    .arcview.focus> :not(.arcboard) {
+      display: none
+    }
 
     .arcview.focus .arcboard {
       min-height: 100%;
@@ -2806,9 +2916,13 @@
       gap: 8px
     }
 
-    .arcview.focus .actions { display: none }
+    .arcview.focus .actions {
+      display: none
+    }
 
-    .fxbtn { display: none }
+    .fxbtn {
+      display: none
+    }
 
     .arcview.focus .fxbtn {
       display: grid;
@@ -2826,30 +2940,68 @@
       cursor: pointer
     }
 
-    .arcview.focus .fxpause { background: var(--sun); color: var(--sun-ink) }
+    .arcview.focus .fxpause {
+      background: var(--sun);
+      color: var(--sun-ink)
+    }
 
-    .fxbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+    .fxbtn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px
+    }
 
-    .arcview.focus .bdside { justify-content: space-between }
+    .arcview.focus .bdside {
+      justify-content: space-between
+    }
 
-    .fxbar { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100% }
+    .fxbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%
+    }
 
-    .arcview.focus .fxbar { justify-content: space-between }
+    .arcview.focus .fxbar {
+      justify-content: space-between
+    }
 
-    .arcview.focus .arcboard, .arcview.focus .arcstage, .arcview.focus .bbwrap { width: 100% }
+    .arcview.focus .arcboard,
+    .arcview.focus .arcstage,
+    .arcview.focus .bbwrap {
+      width: 100%
+    }
 
-    .arcview.focus .bbwrap { gap: 8px }
+    .arcview.focus .bbwrap {
+      gap: 8px
+    }
 
-    .arcview.focus .bbwrap>.arccv { width: min(calc(100% - 62px), 600px, calc((100svh - 175px) * 256 / 432)) }
+    .arcview.focus .bbwrap>.arccv {
+      width: min(calc(100% - 62px), 600px, calc((100svh - 175px) * 256 / 432))
+    }
 
     /* Bubble Bounce power-up tray: its own row under the board */
-    #v-arc-bubbles .arcpad { flex-wrap: wrap; max-width: none }
+    #v-arc-bubbles .arcpad {
+      flex-wrap: wrap;
+      max-width: none
+    }
 
-    #v-arc-bubbles .padhint { width: 100% }
+    #v-arc-bubbles .padhint {
+      width: 100%
+    }
 
-    .arcview.focus .archud span:nth-child(3) { display: none }
+    .arcview.focus .archud span:nth-child(3) {
+      display: none
+    }
 
-    .bbtray { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; width: 100%; padding-top: 8px }
+    .bbtray {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+      padding-top: 8px
+    }
 
     .pwbtn {
       position: relative;
@@ -2867,7 +3019,10 @@
       cursor: pointer
     }
 
-    .pwbtn .pwic { font-size: 1.3rem; line-height: 1 }
+    .pwbtn .pwic {
+      font-size: 1.3rem;
+      line-height: 1
+    }
 
     .pwbtn .pwn {
       position: absolute;
@@ -2885,27 +3040,122 @@
       text-align: center
     }
 
-    .pwbtn:disabled { opacity: .45; cursor: default; box-shadow: none }
+    .pwbtn.off {
+      opacity: .45;
+      cursor: default;
+      box-shadow: none
+    }
 
-    .pwbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+    .pwbtn {
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation
+    }
 
-    .pwgift { margin: 0; padding: 8px 10px; border: 2px dashed var(--outline); border-radius: 12px; background: #fff7d6; color: #272052 }
+    #v-arc-bubbles .arcpad {
+      position: relative
+    }
 
-    .pwgift h3 { margin: 2px 0 6px }
+    .pwinfo {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 10px);
+      transform: translateX(-50%);
+      width: min(320px, 92vw);
+      z-index: 5;
+      padding: 10px 12px;
+      border: 3px solid var(--outline);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--ink);
+      font: 600 .9rem/1.35 var(--body);
+      box-shadow: var(--pop);
+      text-align: left
+    }
 
-    .pwnew { margin: 0; font: 700 .85rem var(--body); color: #b0461c }
+    .pwinfo[hidden] {
+      display: none
+    }
 
-    .pwdemo { display: block; width: 200px; height: 120px; margin: 4px auto 8px; border: 2.5px solid var(--outline); border-radius: 12px }
+    .pwinfo p {
+      margin: 6px 0 0
+    }
 
-    @media (max-width: 420px) { .pwbtn .pwlb { display: none } .pwbtn { padding: 4px 12px } }
+    .pwinfo .pwcount {
+      float: right;
+      font: 700 .8rem var(--display);
+      background: var(--sun);
+      color: var(--sun-ink);
+      border: 2px solid var(--outline);
+      border-radius: 999px;
+      padding: 0 8px
+    }
 
-    .arcview.focus .bbside .cwheel.vert { width: 48px }
+    .pwinfo .pwwhy {
+      color: var(--muted);
+      font-size: .85rem
+    }
 
-    .arcview.focus .firebtn { width: 54px; height: 54px }
+    .pwbtn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px
+    }
 
-    .arcview.focus .padhint { display: none }
+    .pwgift {
+      margin: 0;
+      padding: 8px 10px;
+      border: 2px dashed var(--outline);
+      border-radius: 12px;
+      background: #fff7d6;
+      color: #272052
+    }
 
-    .arcview.focus .bdwrap>.arccv { height: min(1000px, calc(100svh - 150px), calc((100vw - 40px) * 2)) }
+    .pwgift h3 {
+      margin: 2px 0 6px
+    }
+
+    .pwnew {
+      margin: 0;
+      font: 700 .85rem var(--body);
+      color: #b0461c
+    }
+
+    .pwdemo {
+      display: block;
+      width: 200px;
+      height: 120px;
+      margin: 4px auto 8px;
+      border: 2.5px solid var(--outline);
+      border-radius: 12px
+    }
+
+    @media (max-width: 420px) {
+      .pwbtn .pwlb {
+        display: none
+      }
+
+      .pwbtn {
+        padding: 4px 12px
+      }
+    }
+
+    .arcview.focus .bbside .cwheel.vert {
+      width: 48px
+    }
+
+    .arcview.focus .firebtn {
+      width: 54px;
+      height: 54px
+    }
+
+    .arcview.focus .padhint {
+      display: none
+    }
+
+    .arcview.focus .bdwrap>.arccv {
+      height: min(1000px, calc(100svh - 150px), calc((100vw - 40px) * 2))
+    }
 
     .bbwrap>.arccv {
       width: min(calc(100% - 78px), 340px, calc((100svh - 170px) * 256 / 432));
@@ -2942,11 +3192,20 @@
       touch-action: manipulation
     }
 
-    .firebtn svg { width: 38px; height: 38px }
+    .firebtn svg {
+      width: 38px;
+      height: 38px
+    }
 
-    .firebtn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--outline) }
+    .firebtn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--outline)
+    }
 
-    .firebtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+    .firebtn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px
+    }
 
     .bdside {
       order: -1;
@@ -3093,7 +3352,10 @@
       text-align: center
     }
 
-    .arccard .drb { margin: -4px auto 0; display: block }
+    .arccard .drb {
+      margin: -4px auto 0;
+      display: block
+    }
 
     .arcstatus:empty {
       display: none
@@ -3125,7 +3387,8 @@
       <section class="view" id="v-today" aria-labelledby="todayH">
         <h2 id="todayH" class="sr-only" tabindex="-1">Today's puzzles</h2>
         <p class="rules">New puzzles every day, easiest on Monday and hardest on Sunday. Hints are unlimited, so
-            you never get stuck; your result just shows whether you solved it with or without them. Finish them all to keep your streak going.</p>
+          you never get stuck; your result just shows whether you solved it with or without them. Finish them all to
+          keep your streak going.</p>
         <div class="games" id="games"></div>
         <div class="card" style="display:flex;flex-direction:column;gap:10px">
           <h3>Today's results</h3>
@@ -3149,7 +3412,8 @@
       <section class="view" id="v-free" hidden aria-labelledby="freeH">
         <h2 id="freeH" tabindex="-1">Free Games</h2>
         <p class="rules">Classic arcade games, just for fun. They don't count toward your daily score or streak, and
-          your best score on each is saved on this device. Play with a keyboard, or right on the screen on a phone or tablet.
+          your best score on each is saved on this device. Play with a keyboard, or right on the screen on a phone or
+          tablet.
         </p>
         <div class="games" id="freeGames"></div>
       </section>
@@ -3314,7 +3578,7 @@
     UNL.forEach(b => { const u = { ...GBY[b], id: `u${b}`, base: b, unl: true, trial: false }; GAMES.push(u); GBY[u.id] = u; });
     const blankRec = () => ({ hints: 0, misses: 0, done: false, prog: null, start: null });
     // Saved progress is tied to a game version and a puzzle; anything older starts that game fresh instead of crashing.
-    const GAME_VER = { ls: 1, cs: 1, rb: 2, mm: 3, oo: 2, bg: 20 };
+    const GAME_VER = { ls: 1, cs: 1, rb: 2, mm: 3, oo: 2, bg: 21 };
     const recFor = (id, L, pick) => {
       const base = GBY[id].base ?? id, sig = `${GAME_VER[base]}:${L}:${pick}`, R = rec(id);
       if (R.sig === undefined && GAME_VER[base] === 1 && !R.broken) R.sig = sig;
@@ -3494,7 +3758,7 @@
     };
     const GAME_TUT = {
       bg: [
-        { title: 'Welcome to Baggage Maze', html: 'Suitcases ride the conveyor belts. Get every one into the <b>bin of its color</b>. A bag in the wrong bin, or one that falls off the belts, means starting over.' },
+        { title: 'Welcome to Baggage Maze', html: 'Suitcases ride the conveyor belts. Get every one into a <b>bin of its color</b>. Each bin holds <b>one</b> suitcase, so two red bags need two red bins. A bag in the wrong bin, or one that falls off the belts, means starting over.' },
         { title: 'Blue changes, red doesn’t', html: '<b>Blue</b> pieces are yours to change: tap them. <b>Red</b> belts and <b>gray</b> slides are fixed. Each new kind of piece gets its own quick introduction the first time you meet it.' },
         { title: 'Starting the bags', html: 'Press <b>Play</b>, or just make your first move on the board, and the bags start rolling. Keep changing pieces while they move. You can pause any time.' },
       ],
@@ -5003,7 +5267,7 @@
             if (v < 0 || !enter(d, v)) continue;
             const cv = cell[v], mv = [...moves, { u, d: o.d, cs: [o.ctl, o.ctl2].filter(Boolean), wall }];
             let nvi = vi; while (nvi < r.via.length && r.via[nvi] === u) nvi++;
-            if (cv.t === 'bin') { if (goals.has(v) && nvi === r.via.length) out.push(mv); continue; }
+            if (cv.t === 'bin') { if (goals.has(v) && nvi === r.via.length) { mv.bin = v; out.push(mv); } continue; }
             if (cv.t === 'tp') { const w = pair.get(v); if (has(seen, w) || has(seen, v)) continue; dfs(w, d, true, add(seen, v, w), mv, len + 1, nvi, nb); continue; }
             if (has(seen, v) || len > (lv.maxLen ?? 40)) continue;
             dfs(v, d, false, add(seen, v), mv, len + 1, nvi, nb + (wall === undefined ? 0 : 1));
@@ -5014,9 +5278,13 @@
         const time = mv => mv.reduce((s, m, i) => s + (mv[i + 1] ? cost(m.u, mv[i + 1].u) : 0), 0);
         out.forEach(mv => { mv.time = time(mv); mv.nctl = new Set(mv.flatMap(m => m.cs.map(c => String(c[0])))).size; });
         out.sort((a, b) => a.time - b.time || a.nctl - b.nctl);
-        const best = out[0].time;
-        return out.filter(mv => mv.time <= best + (lv.slack ?? 9)).slice(0, lv.keep ?? 40);
+        // keep the quickest routes to EACH bin of the bag's color: each bin holds one bag, so a later bag may need a farther bin
+        const byBin = new Map(); out.forEach(mv => { if (!byBin.has(mv.bin)) byBin.set(mv.bin, []); byBin.get(mv.bin).push(mv); });
+        const kept = [...byBin.values()].flatMap(a => a.filter(mv => mv.time <= a[0].time + (lv.slack ?? 9)).slice(0, lv.keep ?? 40));
+        return kept.sort((a, b) => a.time - b.time || a.nctl - b.nctl);
       };
+      // one suitcase per bin: there must be a bin of each color for every bag of that color
+      [...BG_BAGS].forEach((_, col) => { const nb = routes.filter(r => r.color === col).length, nbin = cell.filter(c => c.t === 'bin' && c.color === col).length; if (nb > nbin) fail(`${nb} ${['red', 'brown', 'yellow', 'green', 'purple', 'orange'][col]} bags but only ${nbin} ${['red', 'brown', 'yellow', 'green', 'purple', 'orange'][col]} ${nbin === 1 ? 'bin' : 'bins'} (each bin holds one bag)`); });
       routes.forEach(r => { r.opts = enumerate(r); });
       // ---- timing: a bag decides at each square D steps after the start; t = D - 1 is when its need is due
       const visitsOf = (mv, T0, i) => { let D = T0 + 3; return mv.map((m, ix) => { const v = { u: m.u, d: m.d, t: D - 1, i, cs: m.cs, cost: mv[ix + 1] ? cost(m.u, mv[ix + 1].u) : 3, nx: mv[ix + 1]?.u ?? step(m.u, m.d) }; if (mv[ix + 1]) D += cost(m.u, mv[ix + 1].u); return v; }); };
@@ -5031,7 +5299,7 @@
       };
       const gap = lv.gap ?? 3;
       const order = [...routes.keys()].sort((a, b) => (routes[a].train - routes[b].train) || routes[a].opts.length - routes[b].opts.length);
-      const pickR = new Array(routes.length);
+      const pickR = new Array(routes.length), usedBin = new Set();
       let T = null, leaves = 0;
       const T0 = () => routes.map(r => (r.train ? (lv.t0 ?? 3) + r.trainIx * gap : 0));
       const settle = () => { // hold train bags back (in whole squares) until nothing clashes
@@ -5056,12 +5324,13 @@
         if (ix === order.length) { leaves++; T = settle(); return; }
         const i = order[ix], r = routes[i];
         for (const mv of r.opts) {
+          if (usedBin.has(mv.bin)) continue; // that bin is already some other bag's
           if (selfClash(visitsOf(mv, 0, i))) continue;
           if (!r.train) {
             const v = visitsOf(mv, 0, i);
             if (order.slice(0, ix).some(j => !routes[j].train && clash(v, visitsOf(pickR[j], 0, j)))) continue;
           }
-          pickR[i] = mv; bt(ix + 1); if (T) return;
+          pickR[i] = mv; usedBin.add(mv.bin); bt(ix + 1); if (T) return; usedBin.delete(mv.bin);
         }
       };
       bt(0);
@@ -5151,89 +5420,130 @@
       // a hint-driven bot wins, and doing nothing fails. Daily play uses each tier's first 10.
       // ---- Monday: set-it-once puzzles (every piece keeps one setting for the whole run; the obvious setting fails)
       [
-        { n: 'Grand Split', g: [
-            '.......',
-            '....┌─U',
-            '.p..│..',
-            '>>>>┤..',
-            '.v..│..',
-            '.v..└─R',
-            '.U.....'], b: 'u3,0 u5,1 r3,2' },
-        { n: 'Cargo Fork', g: [
-            '..O..O...',
-            '..^..^...',
-            '..^..^...',
-            '>>o>>o>>O',
-            '..v..v...',
-            '..v..v...',
-            '..Y..Y...'], b: 'o3,0 o3,3 y4,5' },
-        { n: 'Quiet Ring Road', g: [
-            '....R....',
-            '..v<o<<..',
-            '..v...^..',
-            '..v...^..',
-            '..v...^..',
-            '..v...^..',
-            '..>>o>^..',
-            '....v.^..',
-            '....R.^..'], b: 'r8,6 r6,2 r7,6' },
-        { n: 'Big Split', g: [
-            '...v...',
-            'Y<<vp..',
-            '...v...',
-            '...v...',
-            '.┌─┴─┐.',
+        {
+          n: 'Grand Split', g: [
+            '.R...Y.',
             '.│...│.',
-            '.Y...O.'], b: 'y0,3 o2,3 y1,2' },
-        { n: 'Double Ring Road', g: [
-            '..v.O....',
-            '..v.^....',
-            '..v<o<<..',
-            '..v...^..',
-            'R<o...^..',
-            '..v...^..',
-            '..v...^..',
-            '..>>o>^..',
-            '....N....'], b: 'r0,2 o4,6 o5,2' },
-        { n: 'Holiday Shuffle', g: [
-            '........',
-            'Uo<<<<<<',
-            '.>>>>>oR',
-            'No<<<<<.',
-            '........'], b: 'u1,7 u3,6 u1,6' },
-        { n: 'Morning Zig-Zag', g: [
-            '.U.U.',
+            '.└─┬─┘.',
+            '...^...',
+            '...^...',
+            'U<<^p..',
+            '...^...'], b: 'u6,3 r4,3'
+        },
+        {
+          n: 'Big Split', g: [
+            '.....R.',
+            'R─┐..^.',
+            '..│..^.',
+            '..├<<<<',
+            '..│..p.',
+            'R─┘....',
+            '.......'], b: 'r3,6 r3,4'
+        },
+        {
+          n: 'Double Ring Road', g: [
+            '....Y....',
+            '....^....',
+            '.>>>o>v..',
+            '.^....v..',
+            '.^....v..',
+            '.^....v..',
+            '.^<<o<<<<',
+            '....v....',
+            '....Y....'], b: 'y6,8 y5,1'
+        },
+        {
+          n: 'Cargo Fork', g: [
+            '....N....',
+            '....^....',
+            '....^....',
+            'N<<<o>>>N',
+            '....^....',
+            '....^....',
+            'R<<<o>>>G',
+            '....^....',
+            '....^....'], b: 'g8,4 n5,4 n2,4'
+        },
+        {
+          n: 'Quiet Ring Road', g: [
+            '......v..',
+            '......v..',
+            '..>>>>v..',
+            '..^...v..',
+            'U<o...o>N',
+            '..^...v..',
+            '..^...v..',
+            '..^<<<<..',
+            '.........'], b: 'n0,6 u6,6'
+        },
+        {
+          n: 'Holiday Fork', g: [
+            '..G..Y...',
+            '..^..^...',
+            '..^..^...',
+            '..^..^...',
+            '>>o>>o>>G',
+            '..v..v...',
+            '..v..v...',
+            '..v..v...',
+            '..N..R...'], b: 'g4,0 y4,3 g4,6'
+        },
+        {
+          n: 'Baggage Zig-Zag', g: [
+            '.R.U.',
             '.ovo.',
             '.^v^.',
             '.^v^.',
             '.^v^.',
             '.^v^.',
-            'p^v^.',
-            '.^v^.',
             '.^o^.',
-            '.^U..'], b: 'u9,1 u5,1 u8,3' },
-        { n: 'Express Bypass', X: { '3,3': '^' }, g: [
-            '...G..v..',
-            '...^..v..',
-            'G=======O',
-            '...p.....',
-            '.........'], b: 'g0,6 o2,7' },
-        { n: 'Windy Bypass', X: { '1,6': 'v' }, g: [
+            '.^R..'], b: 'r7,1 u2,3 r1,2'
+        },
+        {
+          n: 'Morning Zig-Zag', g: [
+            '.vG..',
+            '.vov.',
+            '.v^v.',
+            '.v^v.',
+            '.v^v.',
+            'pv^v.',
+            '.v^v.',
+            '.o^o.',
+            '.U.O.'], b: 'g0,1 o3,3 u6,1'
+        },
+        {
+          n: 'Windy Bypass', X: { '1,6': 'v' }, g: [
             '..........',
             '......p...',
-            'O========N',
+            'U========G',
             '...^..v...',
-            '...^..O...'], b: 'o4,3 o2,5' },
-        { n: 'Baggage Zig-Zag', g: [
-            '.........',
-            'Ro<<<<<<.',
-            '.>>>>>>oG',
-            'Oo<<<<<<<',
-            '....p....'], b: 'g3,8 o3,2 r1,4' }
+            '...^..U...'], b: 'u4,3 u2,1'
+        },
+        {
+          n: 'Express Bypass', X: { '3,4': '^' }, g: [
+            '..v.N..',
+            '..v.^..',
+            'G=====U',
+            '....p..',
+            '.......'], b: 'g0,2 u2,5 n2,3'
+        }
       ],
       // ---- Tuesday: bigger set-it-once puzzles
       [
-        { n: 'Tricky Loop-de-Loop', g: [
+        {
+          n: 'Checkpoint Ring Road', g: [
+            '....R....',
+            '....^....',
+            '>>>>o>>v.',
+            '..^....v.',
+            'Y<o....v.',
+            '..^....v.',
+            '..^<o<<<.',
+            '....v....',
+            '....O....'], b: 'r2,0 y6,2 o2,5'
+        },
+        {
+          n: 'Gate Roundabout', g: [
             '....Y....',
             '..v<o<<..',
             '..v...^..',
@@ -5242,186 +5552,83 @@
             '..v...^..',
             '..>>o>^..',
             '....v.^..',
-            '....Y.^..'], b: 'y8,6 y6,2 y3,6' },
-        { n: 'Checkpoint Ring Road', g: [
-            '....U....',
-            '....^....',
-            '..v<o<<<.',
-            '..v....^.',
-            '..v....oY',
-            '..v....^.',
-            '>>>>o>>^.',
-            '....v....',
-            '....Y....'], b: 'y6,0 u2,5 y5,2 u6,5' },
-        { n: 'Late Weave', g: [
-            '.........',
-            '.>>>>>>oY',
-            'Yo<<<<<<.',
-            '>>>>>>>oY',
-            '.........'], b: 'y3,0 y1,6 y1,3 y2,6' },
-        { n: 'Tower Zig-Zag', g: [
-            '..R.G.',
-            '.vovo.',
-            '.v^v^.',
-            '.v^v^.',
-            '.v^v^.',
-            '.v^v^.',
-            '.v^v^.',
-            '.o^o^.',
-            '.R.G^.'], b: 'g8,4 r1,1 g5,2' },
-        { n: 'Night Kick Line', X: { '2,1': '>' }, g: [
-            '..N..',
+            '....Y.^..'], b: 'y8,6 y3,6 y6,3'
+        },
+        {
+          n: 'Last Call Shuffle', g: [
+            '.N.R.',
+            '.ovo.',
+            '.^v^.',
+            '.^v^.',
+            '.^v^.',
+            '.^v^p',
+            '.^v^.',
+            '.^o^.',
+            '..Y^.'], b: 'y8,3 n7,1 r4,3'
+        },
+        {
+          n: 'Late Weave', g: [
+            '..........',
+            'Yo<<<<<<<.',
+            '.>>>>>>>oN',
+            'Uo<<<<<<<<',
+            '....p.....'], b: 'n3,9 u3,2 y1,3'
+        },
+        {
+          n: 'Arrival Exits', X: { '3,2': '^' }, g: [
+            '..Y..v...',
+            '..^..v...',
+            'U=======O',
+            '..p......',
+            '.........'], b: 'o0,5 y2,3 u2,1'
+        },
+        {
+          n: 'Night Kick Line', X: { '2,3': '<', '4,3': '<' }, g: [
+            '..G..',
             '..|..',
-            '.p|>N',
+            'G<|p.',
             '..|..',
-            '..|<<',
+            'G<|p.',
+            '..|..',
+            '>>|..',
             '..|..',
             '..|..',
-            '..Y..'], b: 'y4,4 n1,2 n3,2' },
-        { n: 'Arrival Exits', X: { '3,4': '^', '1,2': 'v' }, g: [
-            '....Y.v..',
-            '..p.^.v..',
-            'O=======Y',
-            '..v.p....',
-            '..U......'], b: 'y0,6 u2,3 y2,5' },
-        { n: 'Sideways Merry-Go-Round', X: { '3,2': '>', '4,2': '<' }, g: [
-            'G...O',
-            '|...|',
+            '..N..'], b: 'n6,0 g5,2 g1,2 g3,2'
+        },
+        {
+          n: 'Sideways Merry-Go-Round', X: { '3,2': '<', '4,2': '>' }, g: [
+            'G..vO',
+            '|..v|',
             '|v<<|',
             '|vp^|',
             '|vp^|',
             '|>>^|',
-            '|^..|',
-            'R^..G'], b: 'o7,1 o5,2 g2,3 o4,3' },
-        { n: 'Layover Racetrack', X: { '2,4': '^', '2,5': 'v' }, g: [
-            'N=======Y',
-            '..v<<<<..',
-            '..v.pp^..',
-            '..>>>>^<<',
-            'N=======Y'], b: 'y3,8 y1,2 y1,3 y1,6' },
-        { n: 'Gate Roundabout', g: [
-            '....Y.v..',
-            '....^.v..',
-            '..>>o>v..',
-            '..^...v..',
-            '..^...o>U',
-            '..^...v..',
-            '..^...v..',
-            '..^<o<<..',
-            '....U....'], b: 'u0,6 y2,3 y7,5 y5,6' },
-        { n: 'Last Call Shuffle', g: [
-            '....p...',
-            'Yo<<<<<<',
-            '.>>>>>oY',
-            'Oo<<<<<.',
-            '........'], b: 'o1,7 o3,2 o1,3' }
-      ],
-      // ---- Wednesday: bags arrive in a stream; switch pieces while they roll
-      [
-        { n: 'Sunny Island Hop', g: [
-            '..2<o<1.',
-            '....v...',
-            '....O...',
-            '........',
-            'U.....1.',
-            '^.....^.',
-            'o>G...^.',
-            '^...G<o<',
-            '2.......'], t: '7,7:gugo' },
-        { n: 'Rush Hour Shuffle', g: [
-            '.........',
-            '.>>>>>>oR',
-            'No<<<<<<.',
-            '.>>>>>>oU',
-            'Go<<<<<<<',
-            '.........'], t: '4,8:urnr' },
-        { n: 'Busy Weave', g: [
-            '........',
-            '>>>>>>oY',
-            'Uo<<<<<.',
-            '.>>>>>oG',
-            'Oo<<<<<.',
-            '.>>>>>oR',
-            '........'], t: '1,0:rgo' },
-        { n: 'Little Loop-de-Loop', g: [
-            '....Y....',
+            '|...|',
+            'G...O'], b: 'g0,3 o5,1 o1,4'
+        },
+        {
+          n: 'Layover Racetrack', X: { '2,4': '^', '2,3': 'v' }, g: [
+            'R======R',
+            '..v<<<..',
+            '..vpp^..',
+            '..>>>^<<',
+            'N======R'], b: 'r3,7 n2,2 r4,6'
+        },
+        {
+          n: 'Tricky Loop-de-Loop', g: [
+            '....G....',
             '....^....',
-            '..v<o<<<.',
-            '..v....^.',
-            'U<o....oR',
-            '..v....^.',
-            '>>>>o>>^.',
+            '.>>>o>v..',
+            '.^....v..',
+            'Uo....v..',
+            '.^....v..',
+            '.^<<o<<<<',
             '....v....',
-            '....O....'], t: '6,0:yoru' },
-        { n: 'Transfer Symbols', g: [
-            '....v....',
-            '1=======2',
-            '.........',
-            '.1...2...',
-            '.Y...R...'], t: '0,4:yrry' },
-        { n: 'Shuttle Kick Line', X: { '1,3': 'v', '3,5': '^' }, g: [
-            '.....G....',
-            '...p.^....',
-            'O========O',
-            '...v.p.^..',
-            '...R...^..'], t: '4,7:ggrg' },
-        { n: 'Carousel Mail Slots', g: [
-            '.1...',
-            '.|.1U',
-            '.|...',
-            '.|...',
-            '>|...',
-            '.|.2R',
-            '.|...',
-            '.|...',
-            '.2...'], t: '4,0:rurr' },
-        { n: 'Midday Rungs', g: [
-            '..N...',
-            '..|...',
-            '..|...',
-            '..|...',
-            '>>o>>G',
-            '..|...',
-            '..|...',
-            '..|...',
-            '..Y...'], t: '4,0:gny' },
-        { n: 'Runway Exits', X: { '5,3': '<' }, g: [
-            '..N..',
-            '..|..',
-            '..|..',
-            '>>|..',
-            '..|..',
-            'R<|p.',
-            '..|..',
-            '..Y..'], t: '3,0:nyrn' },
-        { n: 'Weekend Ladder', g: [
-            '....v....',
-            '....v....',
-            'O===o===G',
-            '....v....',
-            '....v....',
-            '....U....'], t: '0,4:ggog' }
-      ],
-      // ---- Thursday: longer streams, chutes, pushers, swing arms and turntable grids
-      [
-        { n: 'Lobby Swing Arms', g: [
-            '.....v.....',
-            '....pv>>>>N',
-            '.....v.....',
-            '.....v.....',
-            '..┌──┴──┐..',
-            '..│.....│..',
-            '.┌┴┐...┌┴┐.',
-            '.│.│...│.│.',
-            '.R.R...G.O.'], t: '0,5:rrngo' },
-        { n: 'Red-Eye Crossroads', traps: 12, g: [
-            '.v...',
-            'Ro─oG',
-            '.│.│.',
-            'Ro─oR',
-            '.U.O.'], t: '0,1:ogrur' },
-        { n: 'Boarding Shuffle', g: [
-            '..O.Nv.',
+            '....U....'], b: 'u6,8 g2,2 u6,3'
+        },
+        {
+          n: 'Tower Zig-Zag', g: [
+            '.vU.U..',
             '.vovov.',
             '.v^v^v.',
             '.v^v^v.',
@@ -5430,135 +5637,317 @@
             '.v^v^v.',
             '.v^v^v.',
             '.o^o^o.',
-            '.Y.R.R.'], t: '0,5:rony' },
-        { n: 'Early Roundabout', g: [
-            '....O....',
+            '.Y.O.G.'], b: 'y0,1 o7,3 g3,4 u3,2'
+        }
+      ],
+      // ---- Wednesday: bags arrive in a stream; switch pieces while they roll
+      [
+        {
+          n: 'Sunny Island Hop', g: [
+            '.v.......',
+            '.o>>1...1',
+            '.v......v',
+            '.U....N<o',
+            '........v',
+            '..Y.....2',
+            '..^......',
+            '2>o>G....'], t: '0,1:guny'
+        },
+        {
+          n: 'Carousel Mail Slots', g: [
+            '...1.',
+            'N1.|.',
+            '...|.',
+            '...|.',
+            'G2.|.',
+            '...|<',
+            '...|.',
+            '...2.'], t: '5,4:ng'
+        },
+        {
+          n: 'Little Loop-de-Loop', g: [
+            '....R....',
             '....^....',
-            '.v<<o<<<<',
-            '.v....^..',
-            'No....o>U',
-            '.v....^..',
-            '.>>>o>^..',
+            '.>>>o>v..',
+            '.^....v..',
+            'Oo....o>R',
+            '.^....v..',
+            '.^<<o<<<<',
             '....v....',
-            '....G....'], t: '2,8:uouog' },
-        { n: 'Upside Ladder', g: [
-            '..O...',
-            '..|...',
-            '..|...',
-            '..|...',
-            '>>o>>R',
-            '..|...',
-            '..|...',
-            '..|...',
-            '..G...'], t: '4,0:ogro' },
-        { n: 'Terminal Steps', g: [
-            '....Y....',
+            '....N....'], t: '6,8:ronr'
+        },
+        {
+          n: 'Rush Hour Shuffle', g: [
+            '.........',
+            '.>>>>>>oU',
+            'Yo<<<<<<.',
+            '.>>>>>>oY',
+            'Ro<<<<<<<',
+            '.....p...'], t: '4,8:yuyr'
+        },
+        {
+          n: 'Busy Weave', g: [
+            '..Y.N.',
+            '.vovo.',
+            '.v^v^.',
+            '.v^v^.',
+            '.v^v^.',
+            '.v^v^.',
+            '.v^v^p',
+            '.v^v^.',
+            '.o^o^.',
+            '.U.U^.'], t: '9,4:uuny'
+        },
+        {
+          n: 'Shuttle Kick Line', X: { '1,2': 'v' }, g: [
+            '........',
+            '..p.....',
+            'G======O',
+            '..v.^...',
+            '..U.^...'], t: '4,4:oug'
+        },
+        {
+          n: 'Runway Exits', X: { '2,1': '>' }, g: [
+            '..Y..',
+            '..|..',
+            '.p|>Y',
+            '..|..',
+            '..|<<',
+            '..|..',
+            '..G..'], t: '4,4:ygy'
+        },
+        {
+          n: 'Transfer Symbols', g: [
+            '...1.',
+            'Y2.|.',
+            '...|<',
+            '...|.',
+            '...|.',
+            'U1.|.',
+            '...|.',
+            '...|.',
+            '...2.'], t: '2,4:yu'
+        },
+        {
+          n: 'Weekend Ladder', g: [
+            '...O..',
+            '...|..',
+            '...|..',
+            '...|..',
+            'R<<o<<',
+            '...|..',
+            '...|..',
+            '...|..',
+            '...G..'], t: '4,5:org'
+        },
+        {
+          n: 'Midday Rungs', g: [
+            '....R....',
             '....^....',
             '....^....',
             'O===o===N',
             '....^....',
-            '....^....'], t: '5,4:ynoy' },
-        { n: 'Departure Side Doors', X: { '1,5': 'v' }, g: [
+            '....^....'], t: '5,4:ron'
+        }
+      ],
+      // ---- Thursday: longer streams, chutes, pushers, swing arms and turntable grids
+      [
+        {
+          n: 'Boarding Loop-de-Loop', g: [
+            '....N....',
+            '....^....',
+            '.>>>o>v..',
+            '.^....v..',
+            'Uo....o>U',
+            '.^....v..',
+            '.^<<o<<<<',
+            '....v....',
+            '....G....'], t: '6,8:uugn'
+        },
+        {
+          n: 'Departure Shuffle', g: [
+            '.G.Rv.',
+            '.ovov.',
+            '.^v^v.',
+            '.^v^vp',
+            '.^v^v.',
+            '.^v^v.',
+            '.^v^v.',
+            '.^o^o.',
+            '..Y.O.'], t: '0,4:goyr'
+        },
+        {
+          n: 'Terminal Swing Arms', g: [
+            '.....v.....',
+            'N<<<<vp....',
+            '.....v.....',
+            '..┌──┴──┐..',
+            '..│.....│..',
+            '.┌┴┐...┌┴┐.',
+            '.│.│...│.│.',
+            '.N.Y...R.O.'], t: '0,5:ynnor'
+        },
+        {
+          n: 'Early Lattice', traps: 12, g: [
+            '.U.O.',
+            '>o─oN',
+            '.│.│.',
+            '.o─oY',
+            '.N.Y.'], t: '1,0:uynny'
+        },
+        {
+          n: 'Overnight Split', g: [
             '........',
-            '.....p..',
-            'N======Y',
-            '...^.v..',
-            '...^.G..'], t: '4,3:yyngy' },
-        { n: 'Overnight Symbols', g: [
-            '.......v..',
-            '1========2',
+            'N─┐.....',
+            '..├─┐...',
+            'N─┘.│...',
+            '....│.p.',
+            '....├<<<',
+            '....│.v.',
+            'O─┐.│.v.',
+            '..├─┘.v.',
+            'G─┘...v.',
+            '......U.'], t: '5,7:gnoun'
+        },
+        {
+          n: 'Upside Ladder', g: [
+            '....G....',
+            '....^....',
+            '....^....',
+            'N===o===Y',
+            '....^....',
+            '....^....'], t: '5,4:gny'
+        },
+        {
+          n: 'Lucky Rungs', g: [
+            '...R..',
+            '...|..',
+            '...|..',
+            '...|..',
+            'R<<o<<',
+            '...|..',
+            '...|..',
+            '...|..',
+            '...G..'], t: '4,5:rrg'
+        },
+        {
+          n: 'Lobby Weave', g: [
             '..........',
-            '.1...2....',
-            '.N...R....'], t: '0,7:nnrnr' },
-        { n: 'Rainy Exits', X: { '3,7': '^', '1,2': 'v' }, g: [
-            '....v..U..',
-            '..p.v..^..',
-            'O========O',
-            '..v....p..',
-            '..N.......'], t: '0,4:nounu' },
-        { n: 'Lucky Circling', X: { '3,2': '<', '4,2': '>' }, g: [
-            'N...N',
-            '|...|',
-            '|>>v|',
-            '|^pv|',
-            '|^pv|',
-            '|^<<|',
-            '|..^|',
-            'Y..^G'], t: '7,3:yygyg' }
+            '.>>>>>>>oN',
+            'Ro<<<<<<<.',
+            '.>>>>>>>oG',
+            'Oo<<<<<<<.',
+            '>>>>>>>>oU',
+            '...p......'], t: '5,0:ogunr'
+        },
+        {
+          n: 'Red-Eye Kick Line', X: { '3,6': '^' }, g: [
+            '...v..N...',
+            '...v..^...',
+            'U========G',
+            '......p...',
+            '..........'], t: '0,3:nug'
+        },
+        {
+          n: 'Rainy Exits', X: { '3,6': '^', '1,4': 'v' }, g: [
+            '..v...O..',
+            '..v.p.^..',
+            'O=======N',
+            '....v.p..',
+            '....N....'], t: '0,2:noon'
+        }
       ],
       // ---- Friday: bigger boards, more bags at once
       [
-        { n: 'Transfer Snake', g: [
-            '.vG.N.',
-            '.vovo.',
-            '.v^v^.',
-            'pv^v^.',
-            '.v^v^.',
-            '.v^v^.',
-            '.v^v^.',
-            '.v^v^.',
-            '.o^o^.',
-            '.U.O..'], t: '0,1:nuggg' },
-        { n: 'Layover Snake', g: [
-            '.G.R.O.',
-            '.ovovo.',
-            '.^v^v^.',
-            '.^v^v^.',
-            '.^v^v^.',
-            '.^v^v^.',
-            '.^v^v^.',
-            '.^v^v^.',
-            '.^o^o^.',
-            '.^G.U..'], t: '9,1:rorgr' },
-        { n: 'Midday Exits', X: { '3,4': '^' }, g: [
-            '..v.N..',
-            '..v.^..',
-            'G=====O',
-            '....p..',
-            '.......'], t: '0,2:ggonon' },
-        { n: 'Sunny Ladder', g: [
-            '...O...',
-            '...^...',
-            '...^...',
-            'U<<o>>G',
-            '...^...',
-            '...^...',
-            'G==o==N',
-            '...^...',
-            '...^...'], t: '8,3:ungog' },
-        { n: 'Tower Kick Line', X: { '6,1': '>' }, g: [
+        {
+          n: 'Midday Switchback', g: [
+            '.R.Rv.',
+            '.ovov.',
+            '.^v^v.',
+            '.^v^v.',
+            '.^v^v.',
+            '.^v^vp',
+            '.^v^v.',
+            '.^v^v.',
+            '.^o^o.',
+            '..Y.G.'], t: '0,4:gryr'
+        },
+        {
+          n: 'Big Shuffle', g: [
+            '........',
+            'No<<<<<.',
+            '.>>>>>oR',
+            'Uo<<<<<.',
+            '>>>>>>oG',
+            '....p...'], t: '4,0:ungr'
+        },
+        {
+          n: 'Sunny Pushers', X: { '1,5': 'v' }, g: [
+            '........',
+            '.....p..',
+            'G======O',
+            '...^.v..',
+            '...^.Y..'], t: '4,3:ygo'
+        },
+        {
+          n: 'Tower Kick Line', X: { '5,3': '<' }, g: [
             '..U..',
             '..|..',
             '..|..',
-            '..|<<',
+            '>>|..',
             '..|..',
+            'Y<|p.',
             '..|..',
-            '.p|>G',
-            '..|..',
-            '..Y..'], t: '3,4:yyuyg' },
-        { n: 'Holiday Rungs', g: [
-            '..R..G...',
-            '..^..|...',
-            '..^..|...',
-            '>>o>>o>>N',
-            '..v..|...',
-            '..v..|...',
-            '..U..Y...'], t: '3,0:gyunyu' },
-        { n: 'Busy Merry-Go-Round', X: { '2,3': '^', '2,4': 'v' }, g: [
-            'O======N',
-            '..>>>v..',
-            '..^ppv..',
-            '>>^<<<..',
-            'R======R'], t: '3,0:rnoor' },
-        { n: 'Little Checkerboard', traps: 12, g: [
+            '..N..'], t: '3,0:yun'
+        },
+        {
+          n: 'Little Fork', g: [
+            '..G..R..G...',
+            '..|..^..^...',
+            '..|..^..^...',
+            '..|..^..^...',
+            '>>o>>o>>o>>G',
+            '..|..v..v...',
+            '..|..v..v...',
+            '..|..v..v...',
+            '..Y..U..N...'], t: '4,0:gyngur'
+        },
+        {
+          n: 'Arrival Rungs', g: [
+            '...O...',
+            '...^...',
+            '...^...',
+            'O==o==N',
+            '...^...',
+            '...^...',
+            'U==o==Y',
+            '...^...',
+            '...^...'], t: '8,3:yooun'
+        },
+        {
+          n: 'Busy Waffle', traps: 12, g: [
             '.O.O.R.',
-            '.o─o─oG',
+            'Oo─o─o.',
             '.│.│.│.',
-            '>o─o─oY',
+            'Ro─o─o<',
             '.│.│.│.',
-            '.o─o─oY',
-            '.N.R.U.'], t: '3,0:gurny' },
-        { n: 'Ladder', g: [
+            'Ro─o─o.',
+            '.Y.Y.N.'], t: '3,6:ryyroo'
+        },
+        {
+          n: 'Gate Lattice', traps: 12, g: [
+            '.R..N..N.',
+            'Yo──o──o.',
+            '.│..│..│.',
+            '.│..│..│.',
+            'Oo──o──o<',
+            '.│..│..│.',
+            '.│..│..│.',
+            'Oo──o──o.',
+            '.Y..Y..N.'], t: '4,8:yoroyn'
+        },
+        {
+          n: 'Ladder', g: [
             '....v....',
             'R===o===Y',
             '....v....',
@@ -5566,294 +5955,231 @@
             '....v....',
             'N===o===O',
             '....v....',
-            '....R....'], t: '0,4:yrugonr' },
-        { n: 'Slide Tree', g: [
+            '....R....'], t: '0,4:yrugonr'
+        },
+        {
+          n: 'Slide Tree', g: [
             '.....v.....',
             'N<<<<vp....',
             '..┌──┴──┐..',
             '..│.....│..',
             '.┌┴┐...┌┴┐.',
             '.│.│...│.│.',
-            '.R.G...Y.U.'], t: '0,5:ryngur' },
-        { n: 'Night Snake', g: [
-            '.vG.R.',
-            '.vovo.',
-            '.v^v^.',
-            '.v^v^.',
-            '.v^v^.',
-            'pv^v^.',
-            '.v^v^.',
-            '.o^o^.',
-            '.U.N..'], t: '0,1:unnrnr' },
-        { n: 'Grand Snake', g: [
-            '..R.O.',
-            '.vovo.',
-            '.v^v^.',
-            '.v^v^.',
-            '.v^v^p',
-            '.v^v^.',
-            '.o^o^.',
-            '.U.R^.'], t: '7,4:orouou' },
-        { n: 'Big Snake', g: [
-            '.Y.Nv.',
-            '.ovov.',
-            '.^v^v.',
-            '.^v^vp',
-            '.^v^v.',
-            '.^v^v.',
-            '.^o^o.',
-            '..O.U.'], t: '0,4:uyynuo' },
-        { n: 'Baggage Kick Line', X: { '1,2': 'v' }, g: [
-            '........',
-            '..p.....',
-            'U======G',
-            '..v.^...',
-            '..Y.^...'], t: '4,4:uygggu' },
-        { n: 'Checkpoint Exits', X: { '2,3': '<', '7,3': '<' }, g: [
-            '..U..',
-            '..|..',
-            'R<|p.',
+            '.R.G...Y.U.'], t: '0,5:ryngu'
+        },
+        {
+          n: 'Transfer Snake', g: [
+            '...p....',
+            'Yo<<<<<<',
+            '.>>>>>oY',
+            'Oo<<<<<.',
+            '.>>>>>oR',
+            '........'], t: '1,7:yryo'
+        },
+        {
+          n: 'Express Zig-Zag', g: [
+            '..U.Uv.',
+            '.vovov.',
+            '.v^v^v.',
+            '.v^v^v.',
+            '.v^v^v.',
+            '.v^v^vp',
+            '.v^v^v.',
+            '.v^v^v.',
+            '.o^o^o.',
+            '.R.R.U.'], t: '0,5:uurur'
+        },
+        {
+          n: 'Departure Switchback', g: [
+            '...p....',
+            '>>>>>>oG',
+            'Uo<<<<<.',
+            '.>>>>>oO',
+            'Yo<<<<<.',
+            '.>>>>>oY',
+            '........'], t: '1,0:oygyu'
+        },
+        {
+          n: 'Quiet Switchback', g: [
+            '..N.Rv.',
+            '.vovov.',
+            '.v^v^v.',
+            '.v^v^v.',
+            '.v^v^v.',
+            '.v^v^v.',
+            '.v^v^v.',
+            '.o^o^o.',
+            '.O.U.N.'], t: '0,5:nnuro'
+        },
+        {
+          n: 'Grand Snake', g: [
+            '....p....',
+            'Oo<<<<<<<',
+            '.>>>>>>oN',
+            'Uo<<<<<<.',
+            '.>>>>>>oN',
+            'Uo<<<<<<.',
+            '.........'], t: '1,8:uuonn'
+        },
+        {
+          n: 'Layover Kick Line', X: { '1,5': 'v' }, g: [
+            '.........',
+            '.....p...',
+            'N=======R',
+            '...^.v...',
+            '...^.G...'], t: '4,3:rng'
+        },
+        {
+          n: 'Sideways Bypass', X: { '1,6': 'v', '3,2': '^' }, g: [
+            '..Y......',
+            '..^...p..',
+            'N=======O',
+            '..p.^.v..',
+            '....^.O..'], t: '4,4:ynoo'
+        },
+        {
+          n: 'Holiday Side Doors', X: { '1,6': 'v' }, g: [
+            '..........',
+            '......p...',
+            'N========O',
+            '...^..v...',
+            '...^..U...'], t: '4,3:uno'
+        },
+        {
+          n: 'Baggage Pushers', X: { '3,2': '^', '1,7': 'v' }, g: [
+            '..U..v....',
+            '..^..v.p..',
+            'R========U',
+            '..p....v..',
+            '.......Y..'], t: '0,5:yuru'
+        },
+        {
+          n: 'Double Exits', X: { '7,3': '<', '4,1': '>' }, g: [
+            '..Y..',
             '..|..',
             '>>|..',
             '..|..',
+            '.p|>N',
             '..|..',
-            'O<|p.',
-            '..|..',
-            '..N..'], t: '4,0:noorrn' },
-        { n: 'Quiet Exits', X: { '5,3': '<' }, g: [
-            '..N..',
-            '..|..',
-            '..|..',
-            '>>|..',
-            '..|..',
-            'O<|p.',
-            '..|..',
-            '..|..',
-            '..U..'], t: '3,0:unnono' },
-        { n: 'Gate Ladder', g: [
-            '..N..U...',
-            '..|..^...',
-            '..|..^...',
-            '..|..^...',
-            '>>o>>o>>Y',
-            '..|..v...',
-            '..|..v...',
-            '..|..v...',
-            '..Y..G...'], t: '4,0:unyyug' },
-        { n: 'Tower Ladder', g: [
-            '...R..G..',
-            '...^..|..',
-            '...^..|..',
-            '...^..|..',
-            'O<<o<<o<<',
-            '...v..|..',
-            '...v..|..',
-            '...v..|..',
-            '...N..R..'], t: '4,8:grrogn' },
-        { n: 'Double Exits', X: { '6,3': '<', '2,3': '<' }, g: [
-            '..O..',
             '..|..',
             'G<|p.',
             '..|..',
-            '>>|..',
-            '..|..',
-            'U<|p.',
-            '..|..',
-            '..|..',
-            '..Y..'], t: '4,0:oygou' },
-        { n: 'Baggage Ladder', g: [
-            '....v....',
-            '....v....',
-            'N===o===G',
-            '....v....',
-            '....v....',
-            'G<<<o>>>R',
-            '....v....',
-            '....v....',
-            '....Y....'], t: '0,4:grgngy' },
-        { n: 'Morning Ladder', g: [
-            '..G..Y...',
-            '..|..|...',
-            '..|..|...',
-            '>>o>>o>>U',
-            '..|..|...',
-            '..|..|...',
-            '..U..N...'], t: '3,0:ynnuug' },
-        { n: 'Last Call Checkerboard', traps: 12, g: [
-            '.G.U.Y.',
-            '.o─o─oO',
-            '.│.│.│.',
-            '>o─o─oY',
-            '.│.│.│.',
-            '.o─o─oN',
-            '.U.R.U.'], t: '3,0:nrurog' },
-        { n: 'Tricky Checkerboard', traps: 12, g: [
+            '..Y..'], t: '2,0:gyyn'
+        },
+        {
+          n: 'Holiday Rungs', g: [
             '...v...',
-            'No─o─oR',
+            '...v...',
+            'U==o==Y',
+            '...v...',
+            '...v...',
+            'R==o==R',
+            '...v...',
+            '...v...',
+            '...U...'], t: '0,3:ryuur'
+        },
+        {
+          n: 'Windy Steps', g: [
+            '...v...',
+            '...v...',
+            'Y==o==R',
+            '...v...',
+            '...v...',
+            'R==o==G',
+            '...v...',
+            '...v...',
+            '...O...'], t: '0,3:rrogy'
+        },
+        {
+          n: 'Night Climb', g: [
+            '...R...',
+            '...^...',
+            '...^...',
+            'N==o==O',
+            '...^...',
+            '...^...',
+            'R==o==U',
+            '...^...',
+            '...^...'], t: '8,3:runro'
+        },
+        {
+          n: 'Lobby Ladder', g: [
+            '...N...',
+            '...^...',
+            '...^...',
+            'Y==o==O',
+            '...^...',
+            '...^...',
+            'G==o==U',
+            '...^...',
+            '...^...'], t: '8,3:nuogy'
+        },
+        {
+          n: 'Tricky Checkerboard', traps: 12, g: [
+            '...v...',
+            'Yo─o─oR',
             '.│.│.│.',
-            'Go─o─oU',
+            'Uo─o─oU',
             '.│.│.│.',
-            'Yo─o─oN',
-            '.N.N.O.'], t: '0,3:rooyng' },
-        { n: 'Holiday Checkerboard', traps: 12, g: [
-            '.U.Y.O.',
-            'Go─o─o.',
-            '.│.│.│.',
-            'Go─o─o<',
-            '.│.│.│.',
-            'Ro─o─o.',
-            '.N.Y.Y.'], t: '3,6:gryrun' },
-        { n: 'Late Merry-Go-Round', X: { '4,2': '>', '3,2': '<' }, g: [
-            'Uv..O',
-            '|v..|',
-            '|>>v|',
-            '|^pv|',
-            '|^pv|',
-            '|^<<|',
-            '|...|',
-            'U...N'], t: '0,1:nunonn' },
-        { n: 'Grand Waiting Room', X: { '2,4': '^', '2,3': 'v' }, g: [
-            'N======G',
-            '..>>>v..',
-            '..^ppv..',
-            '>>^<<<..',
-            'N======Y'], t: '3,0:ngnny' },
-        { n: 'Cargo Checkerboard', traps: 12, g: [
-            '.N.Y.Y.',
-            'Ro─o─o.',
+            'Uo─o─oU',
+            '.N.O.R.'], t: '0,3:uuuouy'
+        },
+        {
+          n: 'Express Waffle', traps: 12, g: [
+            '.Y.N.G.',
+            'Uo─o─o.',
             '.│.│.│.',
             'Uo─o─o<',
             '.│.│.│.',
-            'Go─o─o.',
-            '.O.G.N.'], t: '3,6:nyorou' },
-        { n: 'Windy Merry-Go-Round', X: { '4,2': '>', '3,2': '<' }, g: [
-            'Ov..N',
-            '|v..|',
-            '|>>v|',
-            '|^pv|',
-            '|^pv|',
-            '|^<<|',
-            '|...|',
-            'G...R'], t: '0,1:nrgrg' },
-        { n: 'Express Merry-Go-Round', X: { '4,2': '<', '3,2': '>' }, g: [
-            'O..vN',
-            '|..v|',
-            '|v<<|',
-            '|vp^|',
-            '|vp^|',
-            '|>>^|',
-            '|...|',
-            'N...Y'], t: '0,3:noonoy' },
-        { n: 'Six Exits', X: { '1,4': 'v', '1,7': 'v', '3,8': '^' }, g: [
+            'Yo─o─o.',
+            '.N.O.Y.'], t: '3,6:uugynn'
+        },
+        {
+          n: 'Big Crossroads', traps: 12, g: [
+            '.O.Y.U.',
+            '.o─o─oU',
+            '.│.│.│.',
+            '>o─o─oU',
+            '.│.│.│.',
+            '.o─o─oR',
+            '.Y.G.O.'], t: '3,0:goyuuo'
+        },
+        {
+          n: 'Checkpoint Grid', traps: 12, g: [
+            '.U..G..N.',
+            'Go──o──o.',
+            '.│..│..│.',
+            '.│..│..│.',
+            'Go──o──o<',
+            '.│..│..│.',
+            '.│..│..│.',
+            'Uo──o──o.',
+            '.U..O..G.'], t: '4,8:guuggn'
+        },
+        {
+          n: 'Morning Ladder', g: [
+            '...N..U..Y..',
+            '...|..|..^..',
+            '...|..|..^..',
+            'N<<o<<o<<o<<',
+            '...|..|..v..',
+            '...|..|..v..',
+            '...U..N..Y..'], t: '3,11:unnyun'
+        },
+        {
+          n: 'Six Exits', X: { '1,4': 'v', '1,7': 'v', '3,8': '^' }, g: [
             '..R..v..Y..',
             '..^.pv.p^..',
             'G=========U',
             '..p.v..vp..',
-            '....N..O...'], t: '0,5:rnyogu' }
+            '....N..O...'], t: '0,5:rnyogu'
+        }
       ],
       // ---- Saturday: long streams on big boards
       [
-        { n: 'Double Bypass', X: { '3,1': '>' }, g: [
-            '..N..',
-            '..|..',
-            '..|..',
-            '.p|>O',
-            '..|..',
-            '..|..',
-            '..|<<',
-            '..|..',
-            '..|..',
-            '..Y..'], t: '6,4:yoyon' },
-        { n: 'Rainy Weave', g: [
-            '.O.G.Y.',
-            '.ovovo.',
-            '.^v^v^.',
-            '.^v^v^p',
-            '.^v^v^.',
-            '.^v^v^.',
-            '.^v^v^.',
-            '.^o^o^.',
-            '..Y.N^.'], t: '8,5:gnooyoy' },
-        { n: 'Windy Weave', g: [
-            '.........',
-            'Yo<<<<<<.',
-            '.>>>>>>oR',
-            'No<<<<<<.',
-            '.>>>>>>oG',
-            'Go<<<<<<<',
-            '...p.....'], t: '5,8:rnngyyg' },
-        { n: 'Early Kick Line', X: { '1,5': 'v' }, g: [
-            '.........',
-            '.....p...',
-            'R=======U',
-            '...^.v...',
-            '...^.Y...'], t: '4,3:uyuuuru' },
-        { n: 'Boarding Rungs', g: [
-            '..R..U..Y...',
-            '..|..^..^...',
-            '..|..^..^...',
-            '>>o>>o>>o>>N',
-            '..|..v..v...',
-            '..|..v..v...',
-            '..Y..G..O...'], t: '3,0:urnroyn' },
-        { n: 'Checkpoint Rungs', g: [
-            '...G..Y..N..',
-            '...^..^..|..',
-            '...^..^..|..',
-            '...^..^..|..',
-            'R<<o<<o<<o<<',
-            '...v..v..|..',
-            '...v..v..|..',
-            '...v..v..|..',
-            '...N..O..G..'], t: '4,11:rroggny' },
-        { n: 'Lobby Lattice', traps: 12, g: [
-            '.Y.N.N.',
-            'No─o─o.',
-            '.│.│.│.',
-            'Ro─o─o<',
-            '.│.│.│.',
-            'No─o─o.',
-            '.U.G.G.'], t: '3,6:ryurynr' },
-        { n: 'Tower Lattice', traps: 12, g: [
-            '.N..U..U.',
-            'No──o──o.',
-            '.│..│..│.',
-            '.│..│..│.',
-            'Ro──o──o<',
-            '.│..│..│.',
-            '.│..│..│.',
-            'Ro──o──o.',
-            '.Y..O..G.'], t: '4,8:rgnooyn' },
-        { n: 'Holding Pattern', X: { '2,4': '^', '2,3': 'v' }, g: [
-            'G=======Y',
-            '..>>>>v..',
-            '..^pp.v..',
-            '>>^<<<<..',
-            'R=======U'], t: '3,0:gruyrg' },
-        { n: 'Express Slide', g: [
-            '....v....',
-            '....v....',
-            'R<<<vp...',
-            '....v....',
-            '┌───┴───┐',
-            '│.......│',
-            'Y.......G'], t: '0,4:yrgrgy' },
-        { n: 'Lucky Switchback', g: [
-            '....p...',
-            '>>>>>>oG',
-            'No<<<<<.',
-            '.>>>>>oU',
-            'Uo<<<<<.',
-            '.>>>>>oR',
-            '........'], t: '1,0:rrgngun' },
-        { n: 'Morning Pushers', X: { '3,4': '^', '1,7': 'v' }, g: [
-            '..v.Y.....',
-            '..v.^..p..',
-            'G========O',
-            '....p..v..',
-            '.......U..'], t: '0,2:ouuyoo' },
-        { n: 'Upside Zig-Zag', g: [
-            '.vO.Y..',
+        {
+          n: 'Windy Weave', g: [
+            '.vU.R..',
             '.vovov.',
             '.v^v^v.',
             '.v^v^v.',
@@ -5862,159 +6188,295 @@
             'pv^v^v.',
             '.v^v^v.',
             '.o^o^o.',
-            '.Y.N.G.'], t: '0,1:noygoyg' },
-        { n: 'Boarding Side Doors', X: { '4,1': '>', '6,1': '>' }, g: [
-            '..N..',
+            '.O.N.R.'], t: '0,1:rorun'
+        },
+        {
+          n: 'Rainy Weave', g: [
+            '....p...',
+            '>>>>>>oU',
+            'Yo<<<<<.',
+            '.>>>>>oO',
+            'Ro<<<<<.',
+            '.>>>>>oN',
+            '........'], t: '1,0:ruoyn'
+        },
+        {
+          n: 'Double Bypass', X: { '1,4': 'v', '1,7': 'v' }, g: [
+            '..........',
+            '....p..p..',
+            'U========G',
+            '..^.v..v..',
+            '..^.N..N..'], t: '4,2:nugn'
+        },
+        {
+          n: 'Quiet Exits', X: { '1,7': 'v', '3,5': '^' }, g: [
+            '.....R....',
+            '.....^.p..',
+            'U========U',
+            '...^.p.v..',
+            '...^...U..'], t: '4,3:ruuu'
+        },
+        {
+          n: 'Baggage Ladder', g: [
+            '...G..G..G..',
+            '...^..|..^..',
+            '...^..|..^..',
+            'N<<o<<o<<o<<',
+            '...v..|..v..',
+            '...v..|..v..',
+            '...N..G..G..'], t: '3,11:gngggng'
+        },
+        {
+          n: 'Checkpoint Rungs', g: [
+            '...v...',
+            '...v...',
+            'G<<o>>R',
+            '...v...',
+            '...v...',
+            'O<<o>>R',
+            '...v...',
+            '...v...',
+            'O==o==Y',
+            '...v...',
+            '...v...',
+            '...U...'], t: '0,3:yorgour'
+        },
+        {
+          n: 'Double Drop Zone', X: { '6,3': '^' }, g: [
+            '.Y.U.R.Y',
+            '.1.3.4.2',
+            '........',
+            '3======4',
+            '...^....',
+            '1======2',
+            '..^p....'], t: '6,2:ryuy'
+        },
+        {
+          n: 'Big Symbols', X: { '6,2': '^' }, g: [
+            '.O.G.Y.R',
+            '.1.2.4.3',
+            '........',
+            '3======4',
+            '..^.....',
+            '1======2',
+            '..p^....'], t: '6,3:gyor'
+        },
+        {
+          n: 'Holding Pattern', X: { '2,4': '^', '2,3': 'v' }, g: [
+            'G=======Y',
+            '..>>>>v..',
+            '..^pp.v..',
+            '>>^<<<<..',
+            'R=======U'], t: '3,0:gruy'
+        },
+        {
+          n: 'Express Slide', g: [
+            '....v....',
+            '....v....',
+            'R<<<vp...',
+            '....v....',
+            '┌───┴───┐',
+            '│.......│',
+            'Y.......G'], t: '0,4:yrg'
+        },
+        {
+          n: 'Upside Zig-Zag', g: [
+            '..R.Yv.',
+            '.vovov.',
+            '.v^v^v.',
+            '.v^v^v.',
+            '.v^v^vp',
+            '.v^v^v.',
+            '.v^v^v.',
+            '.o^o^o.',
+            '.G.Y.O.'], t: '0,5:gyory'
+        },
+        {
+          n: 'Lucky Switchback', g: [
+            '.Y.N.N.',
+            '.ovovo.',
+            '.^v^v^.',
+            'p^v^v^.',
+            '.^v^v^.',
+            '.^v^v^.',
+            '.^o^o^.',
+            '.^Y.O..'], t: '7,1:nyoyn'
+        },
+        {
+          n: 'Morning Pushers', X: { '6,1': '>', '4,3': '<' }, g: [
+            '..O..',
             '..|..',
             '..|<<',
             '..|..',
+            'G<|p.',
+            '..|..',
             '.p|>U',
             '..|..',
-            '.p|>R',
             '..|..',
-            '..Y..'], t: '2,4:yruruyy' },
-        { n: 'Departure Fork', g: [
-            '....v....',
-            '....v....',
-            'O===o===Y',
-            '....v....',
-            '....v....',
-            'O<<<o>>>N',
-            '....v....',
-            '....v....',
-            'U<<<o>>>O',
-            '....v....',
-            '....v....',
-            '....R....'], t: '0,4:nuyonr' },
-        { n: 'Lobby Steps', g: [
-            '....O....',
-            '....^....',
-            '....^....',
-            'N<<<o>>>U',
-            '....^....',
-            '....^....',
-            'N===o===G',
-            '....^....',
-            '....^....',
-            'O<<<o>>>Y',
-            '....^....',
-            '....^....'], t: '11,4:ngyyuoy' },
-        { n: 'Carousel Bypass', X: { '5,3': '<', '7,3': '<' }, g: [
-            '..R..',
-            '..|..',
-            '>>|..',
-            '..|..',
+            '..U..'], t: '2,4:uogu'
+        },
+        {
+          n: 'Boarding Side Doors', X: { '2,3': '<', '4,1': '>' }, g: [
+            '..G..',
             '..|..',
             'N<|p.',
             '..|..',
-            'U<|p.',
+            '.p|>G',
             '..|..',
-            '..G..'], t: '2,0:ururng' },
-        { n: 'Overnight Crossroads', traps: 12, g: [
-            '...v...',
-            'Uo─o─oR',
-            '.│.│.│.',
-            'Go─o─oR',
-            '.│.│.│.',
-            'Ro─o─oG',
-            '.O.R.Y.'], t: '0,3:gurygor' },
-        { n: 'Terminal Waffle', traps: 12, g: [
-            '.O.U.G.',
-            'Go─o─o.',
-            '.│.│.│.',
-            'Ro─o─o<',
-            '.│.│.│.',
-            'Ro─o─o.',
-            '.N.G.G.'], t: '3,6:rgrorno' },
-        { n: 'Holiday Waiting Room', X: { '2,4': 'v', '2,3': '^' }, g: [
-            'G========Y',
-            '..>>>>>v<<',
-            '..^pp..v..',
-            '..^<<<<<..',
-            'N========Y'], t: '1,9:nnygygg' },
-        { n: 'Shuttle Climb', g: [
-            '...R...',
-            '...^...',
-            '...^...',
-            'G==o==U',
-            '...^...',
-            '...^...',
-            'Y<<o>>Y',
-            '...^...',
-            '...^...',
-            'R==o==N',
-            '...^...',
-            '...^...'], t: '11,3:yuyrng' },
-        { n: 'Overnight Waiting Room', X: { '2,3': 'v', '2,5': '^' }, g: [
-            'Y=======N',
-            '>>v<<<<..',
-            '..vp.p^..',
-            '..>>>>^..',
-            'R=======Y'], t: '1,0:nyrnrrn' },
-        { n: 'Red-Eye Racetrack', X: { '5,2': '<', '4,2': '>' }, g: [
-            'N...R',
-            '|...|',
-            '|>>v|',
-            '|^.v|',
-            '|^pv|',
-            '|^pv|',
-            '|^<<|',
-            '|..^|',
-            'U..^N'], t: '8,3:rrnnurn' },
-        { n: 'Big Symbols', X: { '6,4': '^' }, g: [
-            'U.R.N.O.',
-            '2.4.3.1.',
+            '..|..',
+            '>>|..',
+            '..|..',
+            '..U..'], t: '7,0:gnug'
+        },
+        {
+          n: 'Carousel Bypass', X: { '3,7': '^', '3,5': '^' }, g: [
+            '...v.R.Y..',
+            '...v.^.^..',
+            'O========N',
+            '.....p.p..',
+            '..........'], t: '0,3:yorn'
+        },
+        {
+          n: 'Early Chute Row', X: { '6,4': '^' }, g: [
+            '.O.R.O.N',
+            '.1.4.3.2',
             '........',
-            '4======3',
+            '3======4',
             '....^...',
-            '2======1',
-            '..^.p...'], t: '6,2:rourun' },
-        { n: 'Double Drop Zone', X: { '6,3': '^' }, g: [
-            '.R.N.Y.G',
+            '1======2',
+            '....p^..'], t: '6,5:onro'
+        },
+        {
+          n: 'Rush Hour Signal Row', X: { '6,3': '^' }, g: [
+            '.N.G.G.O',
             '.1.2.3.4',
             '........',
             '3======4',
             '...^....',
             '1======2',
-            '...p^...'], t: '6,4:ygnyrgy' },
-        { n: 'Early Chute Row', X: { '4,0': '>' }, g: [
-            '.1.3...',
-            '.|.|.4U',
-            '>|.|...',
-            '.|.|.3N',
-            'p|>|...',
-            '.|.|.2G',
-            '.|.|...',
-            '.2.4.1R'], t: '2,0:urugrng' },
-        { n: 'Rush Hour Signal Row', X: { '4,6': '<' }, g: [
-            'Y2.4.2.',
-            '...|.|.',
-            'N1.|.|.',
-            '...|.|.',
-            'R4.|<|p',
-            '...|.|<',
-            'O3.|.|.',
-            '...3.1.'], t: '5,6:yrrnyno' },
-        { n: 'Rainy Circling', X: { '4,2': '>', '5,2': '<' }, g: [
-            'Ov..U',
-            '|v..|',
-            '|>>v|',
-            '|^.v|',
-            '|^pv|',
-            '|^pv|',
-            '|^.v|',
-            '|^<<|',
-            '|...|',
-            'O...N'], t: '0,1:nunonon' },
-        { n: 'Symbol Row', g: [
+            '...p^...'], t: '6,4:nggo'
+        },
+        {
+          n: 'Lobby Steps', g: [
+            '..O..O..R...',
+            '..|..|..^...',
+            '..|..|..^...',
+            '>>o>>o>>o>>U',
+            '..|..|..v...',
+            '..|..|..v...',
+            '..U..R..R...'], t: '3,0:rrouor'
+        },
+        {
+          n: 'Departure Fork', g: [
+            '..O..R..R...',
+            '..|..^..|...',
+            '..|..^..|...',
+            '>>o>>o>>o>>N',
+            '..|..v..|...',
+            '..|..v..|...',
+            '..R..G..U...'], t: '3,0:urrgro'
+        },
+        {
+          n: 'Terminal Waffle', traps: 12, g: [
+            '....v....',
+            'Ro──o──oY',
+            '.│..│..│.',
+            '.│..│..│.',
+            'Ro──o──oY',
+            '.│..│..│.',
+            '.│..│..│.',
+            'Oo──o──oR',
+            '.U..G..O.'], t: '0,4:rorgyuy'
+        },
+        {
+          n: 'Cargo Checkerboard', traps: 12, g: [
+            '...v...',
+            'Ro─o─oR',
+            '.│.│.│.',
+            'Go─o─oN',
+            '.│.│.│.',
+            'Uo─o─oO',
+            '.R.O.G.'], t: '0,3:orgrnor'
+        },
+        {
+          n: 'Holiday Waiting Room', X: { '2,4': '^', '2,3': 'v' }, g: [
+            'U======R',
+            '..>>>v..',
+            '..^ppv..',
+            '>>^<<<..',
+            'U======N'], t: '3,0:nuru'
+        },
+        {
+          n: 'Tower Lattice', traps: 12, g: [
+            '.R.R.Y.',
+            '.o─o─oO',
+            '.│.│.│.',
+            '>o─o─oU',
+            '.│.│.│.',
+            '.o─o─oN',
+            '.N.U.R.'], t: '3,0:nrurryu'
+        },
+        {
+          n: 'Overnight Crossroads', traps: 12, g: [
+            '.Y.U.U.',
+            'No─o─o.',
+            '.│.│.│.',
+            'Yo─o─o<',
+            '.│.│.│.',
+            'Uo─o─o.',
+            '.Y.R.U.'], t: '3,6:nyuuuyy'
+        },
+        {
+          n: 'Express Merry-Go-Round', X: { '2,4': '^', '2,3': 'v' }, g: [
+            'N======N',
+            '..>>>v..',
+            '..^ppv..',
+            '>>^<<<..',
+            'R======R'], t: '3,0:rnrn'
+        },
+        {
+          n: 'Rainy Circling', X: { '2,3': '^', '2,4': 'v' }, g: [
+            'G======R',
+            '..v<<<..',
+            '..vpp^..',
+            '..>>>^<<',
+            'N======G'], t: '3,7:nggr'
+        },
+        {
+          n: 'Red-Eye Racetrack', X: { '2,4': 'v', '2,3': '^' }, g: [
+            'U======R',
+            '>>v<<<..',
+            '..vpp^..',
+            '..>>>^..',
+            'N======Y'], t: '1,0:ryun'
+        },
+        {
+          n: 'Shuttle Climb', g: [
+            '...v...',
+            '...v...',
+            'Y==o==U',
+            '...v...',
+            '...v...',
+            'U<<o>>U',
+            '...v...',
+            '...v...',
+            'O==o==G',
+            '...v...',
+            '...v...',
+            '...Y...'], t: '0,3:youuyug'
+        },
+        {
+          n: 'Symbol Row', g: [
             '.v..p.....',
             '2========1',
             '....v.....',
             '3========4',
             '..........',
             '.1.2.3.4..',
-            '.R.Y.G.U..'], t: '0,1:ryguyr' },
-        { n: 'Island Hop', g: [
+            '.R.Y.G.U..'], t: '0,1:rygu'
+        },
+        {
+          n: 'Island Hop', g: [
             '.v.......',
             '.o>>1...1',
             '.v......v',
@@ -6022,77 +6484,98 @@
             '........v',
             '..G.....2',
             '..^......',
-            '2>o>U....'], t: '0,1:ygrugy' }
+            '2>o>U....'], t: '0,1:ygru'
+        }
       ],
       // ---- Sunday: the biggest boards and longest streams
       [
-        { n: 'Red-Eye Kick Line', X: { '6,3': '<' }, g: [
-            '..G..',
+        {
+          n: 'Busy Pushers', X: { '7,1': '>', '2,3': '<' }, g: [
+            '..U..',
+            '..|..',
+            'Y<|p.',
+            '..|..',
+            '..|<<',
             '..|..',
             '..|..',
-            '>>|..',
+            '.p|>G',
             '..|..',
-            '..|..',
-            'O<|p.',
-            '..|..',
-            '..N..'], t: '3,0:ongogo' },
-        { n: 'Lobby Bypass', X: { '3,4': '^', '3,2': '^' }, g: [
-            '..U.G.v...',
-            '..^.^.v...',
-            'G========O',
-            '..p.p.....',
-            '..........'], t: '0,6:ggouugu' },
-        { n: 'Lucky Grid', traps: 12, g: [
-            '.Y.R.G.',
-            '.o─o─oG',
-            '.│.│.│.',
-            '>o─o─oY',
-            '.│.│.│.',
-            '.o─o─oO',
-            '.R.N.Y.'], t: '3,0:ynrooogr' },
-        { n: 'Runway Waffle', traps: 12, g: [
-            '.G.Y.N.',
-            'Oo─o─o.',
-            '.│.│.│.',
-            'Go─o─o<',
-            '.│.│.│.',
-            'Ro─o─o.',
-            '.G.U.N.'], t: '3,6:oyogorgy' },
-        { n: 'Early Holding Pattern', X: { '4,2': '>', '3,2': '<' }, g: [
-            'Yv..N',
-            '|v..|',
+            '..O..'], t: '4,4:gyou'
+        },
+        {
+          n: 'Rush Hour Side Doors', X: { '3,7': '^', '3,5': '^' }, g: [
+            '...v.O.Y..',
+            '...v.^.^..',
+            'G========G',
+            '.....p.p..',
+            '..........'], t: '0,3:yogg'
+        },
+        {
+          n: 'Red-Eye Crossroads', traps: 12, g: [
+            '.G..N..R.',
+            '.o──o──oY',
+            '.│..│..│.',
+            '.│..│..│.',
+            '>o──o──oO',
+            '.│..│..│.',
+            '.│..│..│.',
+            '.o──o──oU',
+            '.Y..U..Y.'], t: '4,0:oynuuyg'
+        },
+        {
+          n: 'Runway Waffle', traps: 12, g: [
+            '.G..R..G.',
+            'No──o──oU',
+            '.│..│..│.',
+            '.│..│..│.',
+            'Oo──o──oU',
+            '.│..│..│.',
+            '.│..│..│.',
+            'No──o──oG',
+            '....^....'], t: '8,4:gurgugno'
+        },
+        {
+          n: 'Weekend Racetrack', X: { '3,2': '<', '4,2': '>' }, g: [
+            'O...O',
+            '|...|',
             '|>>v|',
             '|^pv|',
             '|^pv|',
             '|^<<|',
-            '|...|',
-            'N...R'], t: '0,1:nnryrryn' },
-        { n: 'Weekend Racetrack', X: { '3,2': '>', '4,2': '<' }, g: [
-            'Y...G',
-            '|...|',
-            '|v<<|',
-            '|vp^|',
-            '|vp^|',
-            '|>>^|',
-            '|^..|',
-            'G^..R'], t: '7,1:rgrgyyyg' },
-        { n: 'Boarding Signal Row', X: { '0,2': 'v' }, g: [
-            '..p.v...',
-            '2======1',
-            '..v.....',
-            '4======3',
-            '........',
+            '|..^|',
+            'R..^G'], t: '7,3:oorg'
+        },
+        {
+          n: 'Little Drop Zone', X: { '6,3': '^' }, g: [
+            'R.R.U.N.',
             '4.3.1.2.',
-            'O.Y.U.G.'], t: '0,4:yyguoug' },
-        { n: 'Sunny Chute Row', X: { '6,6': '^' }, g: [
-            '.U.N.O.G.',
-            '.3.4.2.1.',
-            '.........',
-            '4=======3',
-            '......^..',
-            '2=======1',
-            '....^.p..'], t: '6,4:uonougn' },
-        { n: 'Zig-Zag', g: [
+            '........',
+            '4======3',
+            '...^....',
+            '2======1',
+            '...p.^..'], t: '6,5:runr'
+        },
+        {
+          n: 'Lucky Circling', X: { '2,4': 'v', '2,3': '^' }, g: [
+            'Y======R',
+            '>>v<<<..',
+            '..vpp^..',
+            '..>>>^..',
+            'Y======G'], t: '1,0:gryy'
+        },
+        {
+          n: 'Upside Chute Row', X: { '5,6': '<' }, g: [
+            '...3.1.',
+            'Y2.|.|.',
+            '...|.|.',
+            'R3.|.|<',
+            '...|.|.',
+            'Y4.|<|p',
+            '...|.|.',
+            'U1.4.2.'], t: '3,6:ruyy'
+        },
+        {
+          n: 'Zig-Zag', g: [
             '.vU.N..',
             '.vovov.',
             '.v^v^v.',
@@ -6101,163 +6584,236 @@
             '.v^v^v.',
             '.v^v^v.',
             '.o^o^o.',
-            '.R.G.Y.'], t: '0,1:rugnyr' },
-        { n: 'Chute Loop', g: [
+            '.R.G.Y.'], t: '0,1:rugny'
+        },
+        {
+          n: 'Chute Loop', g: [
             '1>>>o>>>R',
             '....v....',
             '....o>>>Y',
             '....v....',
             '>>>>o>>>G',
             '....v....',
-            '....>>>>1'], t: '4,0:rgyrgy' },
-        { n: 'Rush Hour Side Doors', X: { '3,3': '^' }, g: [
-            '...G.v..',
-            '...^.v..',
-            'N======Y',
-            '...p....',
-            '........'], t: '0,5:gngngnyn' },
-        { n: 'Little Side Doors', X: { '3,3': '<' }, g: [
-            '..G..',
-            '..|..',
-            '..|..',
-            'O<|p.',
-            '..|..',
-            '..|..',
-            '>>|..',
-            '..|..',
-            '..|..',
-            '..Y..'], t: '6,0:oygogoo' },
-        { n: 'Tricky Side Doors', X: { '3,3': '<', '7,1': '>' }, g: [
+            '....>>>>1'], t: '4,0:rgy'
+        },
+        {
+          n: 'Little Side Doors', X: { '7,1': '>', '2,3': '<' }, g: [
             '..U..',
-            '..|..',
             '..|..',
             'G<|p.',
             '..|..',
+            '..|..',
+            '..|<<',
+            '..|..',
+            '.p|>O',
+            '..|..',
+            '..Y..'], t: '5,4:ogyu'
+        },
+        {
+          n: 'Tricky Side Doors', X: { '2,1': '>', '7,1': '>' }, g: [
+            '..N..',
+            '..|..',
+            '.p|>N',
+            '..|..',
+            '..|<<',
+            '..|..',
+            '..|..',
+            '.p|>R',
+            '..|..',
+            '..G..'], t: '4,4:rngn'
+        },
+        {
+          n: 'Last Call Side Doors', X: { '2,3': '<', '5,3': '<' }, g: [
+            '..G..',
+            '..|..',
+            'G<|p.',
+            '..|..',
+            '..|..',
+            'R<|p.',
+            '..|..',
             '>>|..',
             '..|..',
-            '.p|>Y',
-            '..|..',
-            '..N..'], t: '5,0:ynugnyn' },
-        { n: 'Last Call Side Doors', X: { '2,3': '<', '4,1': '>' }, g: [
-            '..Y..',
-            '..|..',
-            'O<|p.',
-            '..|..',
-            '.p|>G',
-            '..|..',
-            '>>|..',
-            '..|..',
-            '..|..',
-            '..U..'], t: '6,0:yyougyu' },
-        { n: 'Shuttle Crossroads', traps: 12, g: [
+            '..R..'], t: '7,0:grrg'
+        },
+        {
+          n: 'Shuttle Crossroads', traps: 12, g: [
+            '.O.G.N.',
+            '.o─o─oY',
+            '.│.│.│.',
+            '>o─o─oO',
+            '.│.│.│.',
+            '.o─o─oG',
+            '.N.G.G.'], t: '3,0:ogoggnny'
+        },
+        {
+          n: 'Layover Crossroads', traps: 12, g: [
+            '.G.O.O.',
+            'Uo─o─oG',
+            '.│.│.│.',
+            'No─o─oY',
+            '.│.│.│.',
+            'Yo─o─oR',
+            '...^...'], t: '6,3:oyunggyr'
+        },
+        {
+          n: 'Transfer Crossroads', traps: 12, g: [
             '...v...',
-            'Go─o─oU',
+            'Oo─o─oG',
             '.│.│.│.',
-            'Oo─o─oR',
+            'Yo─o─oO',
             '.│.│.│.',
-            'No─o─oO',
-            '.Y.R.Y.'], t: '0,3:grnuyoyg' },
-        { n: 'Midday Circling', X: { '2,5': 'v', '2,3': '^' }, g: [
-            'Y=======R',
-            '..>>>>v<<',
-            '..^p.pv..',
-            '..^<<<<..',
-            'R=======O'], t: '1,8:ryroryo' },
-        { n: 'Transfer Crossroads', traps: 12, g: [
-            '.N..O..O.',
-            'No──o──o.',
-            '.│..│..│.',
-            '.│..│..│.',
-            'Uo──o──o<',
-            '.│..│..│.',
-            '.│..│..│.',
-            'Ro──o──o.',
-            '.Y..O..G.'], t: '4,8:roygnoru' },
-        { n: 'Runway Circling', X: { '2,3': 'v', '2,5': '^' }, g: [
-            'Y=======R',
-            '>>v<<<<..',
-            '..vp.p^..',
-            '..>>>>^..',
-            'G=======U'], t: '1,0:urrgurrg' },
-        { n: 'Layover Crossroads', traps: 12, g: [
-            '.N.Y.G.',
-            '.o─o─oU',
-            '.│.│.│.',
-            '>o─o─oY',
-            '.│.│.│.',
-            '.o─o─oR',
-            '.G.O.Y.'], t: '3,0:guonrnoy' },
-        { n: 'Arrival Circling', X: { '3,2': '<', '5,2': '>' }, g: [
-            'R...Y',
+            'Ro─o─oR',
+            '.G.U.U.'], t: '0,3:yogguuor'
+        },
+        {
+          n: 'Midday Circling', X: { '4,2': '<', '3,2': '>' }, g: [
+            'G..vO',
+            '|..v|',
+            '|v<<|',
+            '|vp^|',
+            '|vp^|',
+            '|v.^|',
+            '|>>^|',
             '|...|',
+            'Y...Y'], t: '0,3:yogy'
+        },
+        {
+          n: 'Sunny Chute Row', X: { '6,0': '>' }, g: [
+            '.2.4...',
+            '.|.|.2N',
+            '.|.|...',
+            '>|.|.4N',
+            '.|.|...',
+            '.|.|.3U',
+            'p|>|...',
+            '.|.|.1N',
+            '.1.3...'], t: '3,0:unnn'
+        },
+        {
+          n: 'Gate Chute Row', X: { '6,4': '^' }, g: [
+            '.R.G.G.O.',
+            '.4.2.1.3.',
+            '.........',
+            '3=======4',
+            '....^....',
+            '1=======2',
+            '..^.p....'], t: '6,2:oggr'
+        },
+        {
+          n: 'Weekend Chute Row', X: { '2,6': '<' }, g: [
+            '...3.1.',
+            'O2.|.|.',
+            '...|<|p',
+            'U4.|.|.',
+            '...|.|<',
+            'G1.|.|.',
+            '...|.|.',
+            'R3.|.|.',
+            '...4.2.'], t: '4,6:uogr'
+        },
+        {
+          n: 'Runway Circling', X: { '2,4': '^', '2,5': 'v' }, g: [
+            'G=======N',
+            '..v<<<<..',
+            '..v.pp^..',
+            '..>>>>^<<',
+            'O=======N'], t: '3,8:nngo'
+        },
+        {
+          n: 'Arrival Circling', X: { '5,2': '>', '3,2': '<' }, g: [
+            'Uv..N',
+            '|v..|',
             '|>>v|',
             '|^pv|',
             '|^.v|',
             '|^pv|',
             '|^<<|',
-            '|..^|',
-            'N..^R'], t: '8,3:rnryynyy' },
-        { n: 'Upside Chute Row', X: { '0,4': 'v' }, g: [
-            '...vp....',
-            '2=======1',
-            '....v....',
-            '4=======3',
-            '.........',
-            '.4.1.2.3.',
-            '.N.Y.U.O.'], t: '0,3:oyunnoy' },
-        { n: 'Weekend Chute Row', X: { '0,3': 'v' }, g: [
-            '...p.v...',
-            '2=======1',
-            '...v.....',
-            '4=======3',
-            '.........',
-            '.3.2.1.4.',
-            '.R.N.O.U.'], t: '0,5:ornununo' },
-        { n: 'Carousel Exits', X: { '1,5': 'v' }, g: [
-            '........',
-            '.....p..',
-            'U======N',
-            '...^.v..',
-            '...^.G..'], t: '4,3:ngunnu' },
-        { n: 'Gate Chute Row', X: { '4,6': '<' }, g: [
-            '...3.1.',
-            'O3.|.|.',
-            '...|.|<',
-            'R2.|.|.',
-            '...|<|p',
-            'Y4.|.|.',
-            '...|.|.',
-            'G1.|.|.',
-            '...4.2.'], t: '2,6:royygory' },
-        { n: 'Busy Bypass', X: { '1,5': 'v' }, g: [
-            '........',
-            '.....p..',
-            'O======R',
-            '..^..v..',
-            '..^..U..'], t: '4,2:ououruo' },
-        { n: 'Sideways Steps', g: [
+            '|...|',
+            'O...U'], t: '0,1:ouun'
+        },
+        {
+          n: 'Transfer Fork', g: [
+            '.......G.......',
+            '.......^.......',
+            '.......^.......',
+            'U<<<<<<o>>>>>>Y',
+            '.......^.......',
+            '.......^.......',
+            'U<<<<<<o>>>>>>R',
+            '.......^.......',
+            '.......^.......',
+            'U======o======G',
+            '.......^.......',
+            '.......^.......'], t: '11,7:uuygrug'
+        },
+        {
+          n: 'Busy Steps', g: [
             '.......v.......',
             '.......v.......',
-            'N<<<<<<o>>>>>>O',
+            'R<<<<<<o>>>>>>G',
             '.......v.......',
             '.......v.......',
-            'U<<<<<<o>>>>>>O',
+            'Y<<<<<<o>>>>>>O',
             '.......v.......',
             '.......v.......',
-            'Y======o======G',
+            'U======o======O',
             '.......v.......',
             '.......v.......',
-            '.......R.......'], t: '0,7:nnoygroy' },
-        { n: 'Late Drop Zone', X: { '3,6': '<' }, g: [
-            'U2.4.2.',
-            '...|.|.',
-            'R3.|.|.',
-            '...|<|p',
-            'O4.|.|.',
-            '...|.|<',
-            'Y1.|.|.',
-            '...3.1.'], t: '5,6:yoyorruy' },
-        { n: 'Roundabout', g: [
+            '.......N.......'], t: '0,7:gronyou'
+        },
+        {
+          n: 'Carousel Steps', g: [
+            '...R..N..G..',
+            '...|..^..^..',
+            '...|..^..^..',
+            '...|..^..^..',
+            '...|..^..^..',
+            '...|..^..^..',
+            '...|..^..^..',
+            'N<<o<<o<<o<<',
+            '...|..v..v..',
+            '...|..v..v..',
+            '...|..v..v..',
+            '...|..v..v..',
+            '...|..v..v..',
+            '...|..v..v..',
+            '...O..O..U..'], t: '7,11:uorngno'
+        },
+        {
+          n: 'Sideways Steps', g: [
+            '.......v.......',
+            '.......v.......',
+            'R<<<<<<o>>>>>>G',
+            '.......v.......',
+            '.......v.......',
+            'R<<<<<<o>>>>>>Y',
+            '.......v.......',
+            '.......v.......',
+            'R======o======R',
+            '.......v.......',
+            '.......v.......',
+            '.......O.......'], t: '0,7:rorrgyr'
+        },
+        {
+          n: 'Late Steps', g: [
+            '...O..G..U..',
+            '...|..^..^..',
+            '...|..^..^..',
+            '...|..^..^..',
+            '...|..^..^..',
+            '...|..^..^..',
+            '...|..^..^..',
+            'Y<<o<<o<<o<<',
+            '...|..v..v..',
+            '...|..v..v..',
+            '...|..v..v..',
+            '...|..v..v..',
+            '...|..v..v..',
+            '...|..v..v..',
+            '...N..R..N..'], t: '7,11:yrunngo'
+        },
+        {
+          n: 'Roundabout', g: [
             '....R....',
             '....^....',
             '>>>>o>>v.',
@@ -6266,8 +6822,10 @@
             '..^....v.',
             '..^<o<<<.',
             '....v....',
-            '....U....'], t: '2,0:ugyrgu' },
-        { n: 'Lattice', traps: 8, g: [
+            '....U....'], t: '2,0:ugyr'
+        },
+        {
+          n: 'Lattice', traps: 8, g: [
             '....v....',
             'Ro──o──oO',
             '.│..│..│.',
@@ -6276,8 +6834,10 @@
             '.│..│..│.',
             '.│..│..│.',
             'Yo──o──oU',
-            '.........'], t: '0,4:rgoyunr' },
-        { n: 'Mirror Chutes', g: [
+            '.........'], t: '0,4:rgoyun'
+        },
+        {
+          n: 'Mirror Chutes', g: [
             'R...v...U',
             '^...v...^',
             '1...v...2',
@@ -6286,9 +6846,11 @@
             '..1<o>2..',
             '3...v...4',
             'v...v...v',
-            'O...N...G'], t: '0,4:ourgnu' }
+            'O...N...G'], t: '0,4:ourgn'
+        }
       ],
     ];
+
 
     const mountBG = (id, L, pick) => {
       // which pieces each day uses: single tiles, long lanes, gray slides with junction arms, pushers, teleports
@@ -6539,7 +7101,7 @@
 
       GBY[id].blurb = `${LV ? `${LV.name} · ` : ''}${ROWS}×${COLS} · ${plural(NB, 'bag')}${NTP ? ` · ${plural(NTP, 'chute pair', 'chute pairs')}` : ''}`;
       makeSection(id, 'Logic · real-time', 'Baggage Maze', `<button type="button" class="btn" id="${id}Restart">↺ Restart</button><button type="button" class="btn primary" id="${id}Go">▶ Play</button>`);
-      $(`#${id}Rules`).innerHTML = `Sort every suitcase into the <b>bin of its color</b>. A bag in the wrong bin, or one that falls off the belts, means starting the level over. <b>Blue pieces change; red and gray ones don’t.</b> <b>Rotator belts</b> (small blue squares) turn to any of the four directions when tapped. <b>Blue belts</b> run the other way when tapped; <b>red belts</b> only go the way their arrows point. <b>Slides</b> carry bags at three times the speed, either way along the slide, and bags bounce back off a closed end. <b>Directors</b> (striped swing arms) open one path and close the other; tap to swing them. <b>Manual pushers</b> have a red and a green light: tap to turn one green and it punches every bag that passes in front of it until you tap it off. <b>Automatic pushers</b> have a single green light and are always on. <b>Barriers</b> are dead ends that bags bounce off.${NTP ? ' A bag that drops into a <b>chute</b> pops out of the chute with the same symbol, leaving the way its little arrow points.' : ''} Suitcases start out on the belts and all move at once; on harder days more of them drop out of an <b>entry chute</b> one after another. Press <b>Play</b>, or just make your first move, and the bags start rolling; keep changing pieces while they roll. You can pause or restart any time. 🐢 and 🐇 switch speed.`;
+      $(`#${id}Rules`).innerHTML = `Sort every suitcase into a <b>bin of its color</b>. Each bin holds <b>one</b> suitcase, so two bags of a color need two bins of that color. A bag in the wrong bin, or one that falls off the belts, means starting the level over. <b>Blue pieces change; red and gray ones don’t.</b> <b>Rotator belts</b> (small blue squares) turn to any of the four directions when tapped. <b>Blue belts</b> run the other way when tapped; <b>red belts</b> only go the way their arrows point. <b>Slides</b> carry bags at three times the speed, either way along the slide, and bags bounce back off a closed end. <b>Directors</b> (striped swing arms) open one path and close the other; tap to swing them. <b>Manual pushers</b> have a red and a green light: tap to turn one green and it punches every bag that passes in front of it until you tap it off. <b>Automatic pushers</b> have a single green light and are always on. <b>Barriers</b> are dead ends that bags bounce off.${NTP ? ' A bag that drops into a <b>chute</b> pops out of the chute with the same symbol, leaving the way its little arrow points.' : ''} Suitcases start out on the belts and all move at once; on harder days more of them drop out of an <b>entry chute</b> one after another. Press <b>Play</b>, or just make your first move, and the bags start rolling; keep changing pieces while they roll. You can pause or restart any time. 🐢 and 🐇 switch speed.`;
 
       // ---- state
       const R = recFor(id, L, pick); R.prog ??= { delivered: 0, restarts: 0, started: false, best: 0 };
@@ -6849,6 +7411,8 @@
           if (cv.t === 'bin') {
             b.at = v; b.state = 'in';
             if (cv.color !== b.color) { cv.g.classList.add('bad'); return fail(`A ${b.name} bag went into the ${PAL[cv.color][2]} bin.`); }
+            if (filledBins.has(v)) { cv.g.classList.add('bad'); return fail(`That ${PAL[cv.color][2]} bin already has a bag. Each bin holds just one suitcase.`); }
+            filledBins.add(v); cv.g.classList.add('full'); closeBin(cv);
             cv.g.classList.remove('pulse'); void cv.g.getBBox(); cv.g.classList.add('pulse');
             P.delivered++; save(); say(`${b.name[0].toUpperCase()}${b.name.slice(1)} bag delivered.`, 'win');
             continue;
@@ -6911,9 +7475,22 @@
         if (phase === 'plan' || phase === 'paused') run();
         else if (phase === 'run') { phase = 'paused'; R.pauses = (R.pauses ?? 0) + 1; save(); setGo(); renderHud(); say(`Paused (${R.pauses === 1 ? 'once' : `${R.pauses} times`} so far). You can still change pieces.`); }
       });
+      const filledBins = new Set(); // each bin holds one suitcase
+      // a filled bin closes its lid and shows a green check, so it's clear it can't take another bag
+      const closeBin = cv => {
+        const lid = el('g', { class: 'binlid' }, cv.g);
+        el('rect', { x: -21, y: -23, width: 42, height: 12, rx: 4, fill: PAL[cv.color][0], class: 'ol' }, lid);
+        el('rect', { x: -7, y: -27, width: 14, height: 6, rx: 3, fill: PAL[cv.color][0], class: 'ol' }, lid);
+        el('path', { d: 'M-17-17H17', stroke: 'rgba(0,0,0,.25)', 'stroke-width': 2, 'stroke-linecap': 'round' }, lid);
+        const ok = el('g', { class: 'bincheck', transform: 'translate(13 8)' }, lid);
+        el('circle', { r: 8.5, fill: '#2fbf5a', class: 'ol' }, ok);
+        el('path', { d: 'M-4 0l2.8 3L4.2-3.2', fill: 'none', stroke: '#fff', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, ok);
+        cv.g.setAttribute('aria-label', `${PAL[cv.color][2]} bin, full`);
+      };
       const reset = () => {
-        cancelAnimationFrame(raf); bags.forEach(b => b.g.remove()); bags = []; tick = 0; stepFrac = 0; placeField();
-        controls.forEach((ct, i) => ct.set(START[i])); cell.forEach(c => { if (c.g) c.g.classList.remove('bad', 'pulse'); });
+        cancelAnimationFrame(raf); bags.forEach(b => b.g.remove()); bags = []; tick = 0; stepFrac = 0; placeField(); filledBins.clear();
+        cell.forEach(c => { if (c.t === 'bin' && c.g) { c.g.querySelectorAll('.binlid').forEach(x => x.remove()); c.g.setAttribute('aria-label', `${PAL[c.color][2]} bin`); } });
+        controls.forEach((ct, i) => ct.set(START[i])); cell.forEach(c => { if (c.g) c.g.classList.remove('bad', 'pulse', 'full'); });
         applyHinted();
         P.delivered = 0; phase = 'plan'; setGo(); place(); renderHud(); renderPreview();
       };
@@ -7616,7 +8193,7 @@
         // germs of only some colors are left, at most 2 capsules in a row can miss all of those colors
         let capBag = [], dry = 0;
         const randCap = () => {
-          if (!capBag.length) { capBag = [0, 1, 2].flatMap(a => [0, 1, 2].map(b => [a, b])); for (let i = capBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [capBag[i], capBag[j]] = [capBag[j], capBag[i]]; } }
+          if (!capBag.length) { capBag = [0, 1, 2].flatMap(a => [0, 1, 2].map(b => [a, b])); for (let i = capBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[capBag[i], capBag[j]] = [capBag[j], capBag[i]]; } }
           const need = jar ? new Set(jar.flat().filter(c => c?.germ).map(c => c.c)) : new Set([0, 1, 2]);
           const hits = p => p.some(c => need.has(c));
           let i = capBag.length - 1;
@@ -7850,29 +8427,88 @@
         const R = 16, D = 32, RH = 27.7, W = 8 * D, H = 432, PIV_Y = H - 20, BARREL = 42, LINE_Y = H - 84, MAXR = 15, SPD = 10;
         const COLORS = ['#ff4f63', '#ffcb2e', '#3f9bff', '#3fcf6a', '#b57bff', '#ff9a3c'];
         // rounds: letters a–f are colors, '.' is empty. Even rows hold 8 marbles, odd rows 7 (shifted half a marble right)
-        // 20 hand-made rounds, ordered so a careful player's win rate slides from about 100% (round 1)
-        // to about 20% (round 20); measured with a simulator of the game and a test player. Made-up rounds start at 21.
+        // 20 hand-made rounds, ordered so a careful player's win rate slides from about 100% (round 1) to about 20%
+        // (round 20), measured with a simulator of the game and a test player. Each round has 2-3 layouts measured at the
+        // same difficulty; each game picks one at random (and shuffles colors and may flip it). Made-up rounds start at 21.
         const ROUNDS = [
-          ['aabbccdd', 'abbccdd', 'ccddaabb', 'cddaabb', 'aabbccdd', 'abbccdd'],
-          ['abbbabaa', 'ada.aba', 'aab..cdc', 'ad...ca', 'ba....dd', 'c.....d', 'cd....dd'],
-          ['...bd...', '.baaab.', '.baaccc.', 'abaacca', 'bdcadaca', 'bdcbbcc', 'ddadacbd', 'ddabbba', '..dccc..'],
-          ['cebadbbd', 'cdb.dee', 'cbb..deb', 'ea...dd', 'ea....ca', 'd.....c'],
-          ['beeeeddb', 'b.....d', 'b......c', 'a.....a', 'a......e', 'c.....c', 'c......c', 'beeccdc'],
-          ['ddddccbb', 'dccbcdd', '.b....b.', '.a...d.', '.c....b.', '.b...b.', '.d....d.', 'ddbaabd', 'dddaacbd'],
-          ['bbcccccd', 'bbbbccc', '.b....c.', '.b...c.', '.b....b.', '.b...c.', '.a....a.', 'aaccbbb', 'bbbddbbd'],
-          ['aa....cc', 'ac....c', 'cc....ca', 'ca....c', 'da....cc', 'da....d', 'abbabaad', 'ccaacbb', 'cbadcdbb'],
-          ['...be...', '...c...', '...af...', '...e...', '...ee...', 'ccbdddb', 'dcfddaaa', 'dcbdcab'],
-          ['bbbaaedc', 'bae.aea', 'bee..ccd', 'cc...cc', 'cc....ba'],
-          ['febeffff', 'fecceee', 'feee....', 'faaee..', 'eeefcf..', 'ceeaabb', 'ddffabbf'],
-          ['...cc...', '.bccab.', '.bdddcc.', 'dbadbbb', 'daaabacb', 'ddbaabb', '.aacdba.', '.bdabd.'],
-          ['aeebcdad', 'abbbbbb', '.b....d.', '.d...c.', '.a....b.', '.e...b.', '.d....d.', 'bcabacb', 'dccaeeeb'],
-          ['cbaaaccc', 'bbbbccc', '.b....c.', '.b...c.', '.d....d.', '.c...b.', '.c....c.', 'aaddcca', 'abddbdaa'],
-          ['ad....dd', 'aa....d', 'aa....dd', 'aa....b', 'ac....bb', 'ee....a', 'edddddde', 'eeedcce', 'eeecccea'],
-          ['eaedaeee', 'ecaacce', '.d....e.', '.a...a.', 'dbbbaadd', 'eebdcbb'],
-          ['...cc...', '.bcddd.', '.cdddab.', 'aadcbcb', 'aaaccbbc', 'aabaacc', 'cbcdabdb', 'acbaadb', '..babd..'],
-          ['dcdcccca', 'aaabcda', 'aacbbbdd', 'dbcaaaa', 'dbbcbdcc', 'caaaadc', 'ccccaacc', 'dbdbcab', 'dbaabbbd'],
-          ['efffbdde', 'effcaad', 'eeed....', 'bffaf..', 'cfeaad..', 'ffdaeaf', 'fdeeeddd', 'fdcbebb'],
-          ['bbbeeafc', 'ffaccbb', 'ceecaabb', 'eeddaae', 'eedaadce', 'dddfffc', 'eedfceed', 'dddffbb'],
+          [
+            ['aabbccdd', 'abbccdd', 'ccddaabb', 'cddaabb', 'aabbccdd', 'abbccdd'],
+            ['ccaaaaaa', 'ccadaad', 'aaaaaadd', 'aaaabbd', 'dccccddd'],
+            ['dccbdbbb', 'dcddccb', 'dcdbbccb', 'dcdcccc', 'dccccccc', 'dcbccad']],
+          [
+            ['abbbabaa', 'ada.aba', 'aab..cdc', 'ad...ca', 'ba....dd', 'c.....d', 'cd....dd'],
+            ['eecebdcc', 'eaaaabb', 'badb....', 'cbdae..', 'cddcee..', 'cdbeddc'],
+            ['baaaceee', 'baa.cdd', 'bba..ddd', 'dd...dd', 'dd....dd', 'd.....b', 'dd....aa', 'c.....a', 'c......a']],
+          [
+            ['...bd...', '.baaab.', '.baaccc.', 'abaacca', 'bdcadaca', 'bdcbbcc', 'ddadacbd', 'ddabbba', '..dccc..'],
+            ['cdccccaa', 'caaaaaa', 'dddaaaaa', 'dddddcc', 'ddddaaab', 'ddddddd', 'dddaaaaa', 'aaaaaaa', 'aaaaaccb'],
+            ['cdaaadca', 'd.....c', 'c......e', 'c.....b', 'c......b', 'cccbbee']],
+          [
+            ['cebadbbd', 'cdb.dee', 'cbb..deb', 'ea...dd', 'ea....ca', 'd.....c'],
+            ['cdddaaaa', 'deeecaa', '.a....a.', 'aaedebb', 'adddeeab'],
+            ['ee....dd', 'ee....d', 'ee....cc', 'be....c', 'bb....ec', 'ab....e', 'aaadddaa', 'aaaaddd', 'aaaaaddd']],
+          [
+            ['beeeeddb', 'b.....d', 'b......c', 'a.....a', 'a......e', 'c.....c', 'c......c', 'beeccdc'],
+            ['dbeaaadd', 'eebceee', '.b....e.', 'ddccaee', 'eeecccea'],
+            ['acccdbeb', 'bcc.ebe', 'aae..eec', 'ad...ea', 'aa....da', 'e.....d', 'ee....dd', 'e.....c']],
+          [
+            ['ddddccbb', 'dccbcdd', '.b....b.', '.a...d.', '.c....b.', '.b...b.', '.d....d.', 'ddbaabd', 'dddaacbd'],
+            ['ad....ca', 'ad....b', 'aa....cc', 'ae....a', 'aaecaeba', 'adbdbed', 'adaabccc'],
+            ['cc....ca', 'cc....b', 'cc....bb', 'cd....b', 'bc....bb', 'bcdcbdb', 'bcaccaab', 'ddaaaac']],
+          [
+            ['bbcccccd', 'bbbbccc', '.b....c.', '.b...c.', '.b....b.', '.b...c.', '.a....a.', 'aaccbbb', 'bbbddbbd'],
+            ['aadcccca', 'aadcaaa', 'adddddaa', 'adbdddd', 'adbbbccc', 'abbbdaa'],
+            ['bbbaceba', 'bbadbab', '.c....d.', '.b...d.', '.b....d.', '.b...b.', 'dbaeeccb', 'ceeeccc']],
+          [
+            ['aa....cc', 'ac....c', 'cc....ca', 'ca....c', 'da....cc', 'da....d', 'abbabaad', 'ccaacbb', 'cbadcdbb'],
+            ['abadecae', 'c.....a', 'c......a', 'b.....d', 'bbbdaabb'],
+            ['cccaaacf', 'cccccec', 'cccc....', 'ceccc..', 'cccccc..', 'cccbbcf', 'ccdddccc', 'cefffff']],
+          [
+            ['...be...', '...c...', '...af...', '...e...', '...ee...', 'ccbdddb', 'dcfddaaa', 'dcbdcab'],
+            ['...cd...', '...b...', '...ee...', '...a...', '...de...', 'beeefff', 'beeefbfc', 'bcccffb'],
+            ['eeeeedda', 'e.....d', 'e......d', 'e.....e', 'e......e', 'e.....c', 'e......c', 'e.....d', 'dccabbed']],
+          [
+            ['bbbaaedc', 'bae.aea', 'bee..ccd', 'cc...cc', 'cc....ba'],
+            ['aceadaaa', 'aafdcaa', 'ecfddacc', 'adfdddb', 'abfddacb'],
+            ['caafffcb', 'cfffecc', 'cdfcecbc', 'ccfceff', 'acccffff', 'afccffd', 'aaecaaab']],
+          [
+            ['febeffff', 'fecceee', 'feee....', 'faaee..', 'eeefcf..', 'ceeaabb', 'ddffabbf'],
+            ['dfaabdef', 'ddddddd', 'aaefdddd', 'abbdddd', 'abaddcca', 'aaadddc', 'aaeeeffc', 'aaeeeff', 'ccceeafe'],
+            ['adccaaaa', 'aaadfba', 'fffc....', 'ffcbe..', 'fabbdc..', 'fbffbaa']],
+          [
+            ['...cc...', '.bccab.', '.bdddcc.', 'dbadbbb', 'daaabacb', 'ddbaabb', '.aacdba.', '.bdabd.'],
+            ['cceceaae', 'cdbaeed', '.c....a.', '.d...b.', '.b....b.', 'ebbbbcb', 'eeddcabc'],
+            ['aaaeadfb', 'a.....c', 'a......e', 'a.....b', 'a......a', 'a.....d', 'afeeeccd']],
+          [
+            ['aeebcdad', 'abbbbbb', '.b....d.', '.d...c.', '.a....b.', '.e...b.', '.d....d.', 'bcabacb', 'dccaeeeb'],
+            ['...bb...', '...c...', '...ca...', '...c...', '...ec...', '...e...', 'fbbbbaad', 'faacdda', 'ddaaddcc'],
+            ['decdedad', 'ddd.ebe', 'ccc..caa', 'ca...db', 'cc....eb', 'a.....b', 'ab....bb', 'd.....b', 'c......b']],
+          [
+            ['cbaaaccc', 'bbbbccc', '.b....c.', '.b...c.', '.d....d.', '.c...b.', '.c....c.', 'aaddcca', 'abddbdaa'],
+            ['ceffeebb', 'e.....b', 'e......c', 'b.....a', 'c......a', 'f.....b', 'a......d', 'e.....d', 'dcbfffdd'],
+            ['bcccccde', 'fffdcdd', 'cbbb....', 'ccddd..', 'acddee..', 'aaadaee', 'aceeeeec', 'eaaaaaa', 'eacdabbb']],
+          [
+            ['ad....dd', 'aa....d', 'aa....dd', 'aa....b', 'ac....bb', 'ee....a', 'edddddde', 'eeedcce', 'eeecccea'],
+            ['...aa...', '...c...', '...cb...', '...d...', '...df...', '...a...', 'bbadaaab', 'bbdaccc', 'abaabbeb'],
+            ['ddcbdfff', 'bbccaef', 'dccdafff', 'dcccccd', 'dddccddd', 'defcccc']],
+          [
+            ['eaedaeee', 'ecaacce', '.d....e.', '.a...a.', 'dbbbaadd', 'eebdcbb'],
+            ['babcbcee', 'caa.cce', 'dec..aba', 'aa...ed', 'ce....ab', 'c.....a', 'db....cc']],
+          [
+            ['...cc...', '.bcddd.', '.cdddab.', 'aadcbcb', 'aaaccbbc', 'aabaacc', 'cbcdabdb', 'acbaadb', '..babd..'],
+            ['eddebabb', 'eeeeebb', 'cbbc....', 'cbbbb..', 'ddbacb..', 'daacecc', 'ddccebbb', 'ebeabbb', 'eeebeeee']],
+          [
+            ['dcdcccca', 'aaabcda', 'aacbbbdd', 'dbcaaaa', 'dbbcbdcc', 'caaaadc', 'ccccaacc', 'dbdbcab', 'dbaabbbd'],
+            ['bddaecfd', 'dacdddb', '.a....b.', '.a...d.', '.a....e.', 'aaaaade', 'aaeeddde'],
+            ['fffaaaaa', 'fdddaab', 'addddabb', 'aaaaaaf', 'aaaaaacc', 'aaaaaaa', 'aaaaeeea']],
+          [
+            ['efffbdde', 'effcaad', 'eeed....', 'bffaf..', 'cfeaad..', 'ffdaeaf', 'fdeeeddd', 'fdcbebb'],
+            ['daaddddf', 'dcb.dcb', 'dfa..abb', 'ce...df', 'cc....ff'],
+            ['...bf...', '.ddddd.', '.dddddd.', 'aaaaaaa', 'afbaccdd', 'aabfcce', '.aaddbb.', '.aaddb.']],
+          [
+            ['bbbeeafc', 'ffaccbb', 'ceecaabb', 'eeddaae', 'eedaadce', 'dddfffc', 'eedfceed', 'dddffbb'],
+            ['aaeeebbb', 'afffffe', 'aafb....', 'aaeee..', 'fcceed..', 'feccede', 'acacccce', 'accaabc', 'bbbfcbfb'],
+            ['addddddd', 'acbafdd', 'ffffdaac', 'febfddd', 'bfcaddcc', 'beeabda', 'abbffcca', 'bbcddda']],
         ];
         // Lottie's looks: a new color every two rounds cleared, and a new accessory as she goes
         const LOOKS = [
@@ -7904,11 +8540,11 @@
         // power-ups: earned every 5 rounds cleared, saved between games
         // w = how likely it is when one is handed out (the stronger ones are rarer)
         const POW = {
-          sight: { icon: '🔭', name: 'Long Sight', w: 30, does: 'shows the full aiming line for the rest of the round', how: 'Tap 🔭 in the tray. A yellow line shows exactly where your shot will go, bounces and all, with a ring where it lands. It lasts for the rest of the round.' },
-          bolt: { icon: '⚡', name: 'Lightning Shot', w: 26, does: 'charges your next marble: whatever it hits is zapped, along with every touching marble of that same color', how: 'Tap ⚡, then aim and fire as usual. Your marble crackles with lightning. The marble it hits, and every marble of that color touching it, gets zapped. Other colors are safe.' },
-          sweep: { icon: '🧹', name: 'Sweep', w: 20, does: 'clears the bottom three rows', how: 'Tap 🧹 and a bar sweeps across, clearing the lowest three rows of the pile. Great when the pile is close to the line.' },
-          lift: { icon: '⏫', name: 'Lift', w: 16, does: 'pushes the pile back up to where it started', how: 'Tap ⏫ when the ceiling has come down. The whole pile slides back up to the top, and you get a full set of shots before it drops again.' },
-          zap: { icon: '🌩️', name: 'Lightning Storm', w: 8, does: 'strikes every marble on the board the color of the one in your cannon', how: 'Tap 🌩️ and lightning strikes every marble on the whole board that matches the marble loaded in your cannon. The rarest power-up, so save it for a tough spot.' },
+          sight: { icon: '🔭', name: 'Long Sight', w: 27, does: 'shows the full aiming line for the rest of the round', how: 'Tap 🔭 in the tray. A yellow line shows exactly where your shot will go, bounces and all, with a ring where it lands. It lasts for the rest of the round.' },
+          bolt: { icon: '⚡', name: 'Lightning Shot', w: 24, does: 'turns your next shot into a lightning ball: the marble it hits starts a chain that zaps every touching marble of that color', how: 'Tap ⚡ and your marble becomes a ball of lightning, so its own color no longer matters. Aim and fire as usual. The marble it hits starts the chain: the lightning jumps from it to every marble of the same color it touches, then the ones those touch, all the way to the end of the group. Marbles of that color that aren\'t connected are safe.' },
+          sweep: { icon: '🧹', name: 'Sweep', w: 18, does: 'clears the bottom three rows', how: 'Tap 🧹 and a bar sweeps across, clearing the lowest three rows of the pile. Great when the pile is close to the line.' },
+          lift: { icon: '⏫', name: 'Lift', w: 19, does: 'pushes the pile back up to where it started', how: 'Tap ⏫ when the ceiling has come down. The whole pile slides back up to the top, and you get a full set of shots before it drops again.' },
+          zap: { icon: '🌩️', name: 'Lightning Storm', w: 12, does: 'strikes every marble on the board the color of the one in your cannon', how: 'Tap 🌩️ and lightning strikes every marble on the whole board that matches the marble loaded in your cannon. The rarest power-up, so save it for a tough spot.' },
         };
         data.powers = { sight: 0, bolt: 0, sweep: 0, lift: 0, zap: 0, ...(data.powers ?? {}) };
         data.seenPow ??= {};
@@ -7918,10 +8554,47 @@
         const renderTray = () => {
           tray.innerHTML = Object.entries(POW).map(([k, p], i) => {
             const n = data.powers[k] ?? 0, off = !n || phase !== 'play' || !!shot || !!anim || (k === 'sight' && sightOn) || (k === 'lift' && !(ceilY > 0)) || (k === 'bolt' && armed);
-            return `<button type="button" class="pwbtn" data-p="${k}" ${off ? 'disabled' : ''} aria-label="${p.name}: ${p.does}. ${n} saved. Key ${i + 1}."><span class="pwic" aria-hidden="true">${p.icon}</span><span class="pwlb">${p.name}</span><span class="pwn" aria-hidden="true">${n}</span></button>`;
+            return `<button type="button" class="pwbtn${off ? ' off' : ''}" data-p="${k}" ${off ? 'aria-disabled="true"' : ''} aria-label="${p.name}: ${p.does}. ${n} saved. Key ${i + 1}. Press and hold for details."><span class="pwic" aria-hidden="true">${p.icon}</span><span class="pwlb">${p.name}</span><span class="pwn" aria-hidden="true">${n}</span></button>`;
           }).join('');
         };
-        tray.addEventListener('click', e => { const b = e.target.closest('.pwbtn'); if (b && !b.disabled) tryPower(b.dataset.p); });
+        // a quick tap uses a power-up; pressing and holding (or hovering with a mouse) shows what it does, without using it
+        const info = document.createElement('div'); info.className = 'pwinfo'; info.hidden = true; info.setAttribute('role', 'status');
+        api.pad.append(info);
+        const whyNot = k => {
+          const n = data.powers[k] ?? 0;
+          if (!n) return 'None saved yet. You earn a random power-up every 5 rounds you clear.';
+          if (phase !== 'play') return 'Start or resume a game to use it.';
+          if (shot || anim) return 'Wait for the current shot to land.';
+          if (k === 'sight' && sightOn) return 'Already on for this round.';
+          if (k === 'lift' && !(ceilY > 0)) return 'The ceiling is already at the top.';
+          if (k === 'bolt' && armed) return 'Already charged: fire your marble.';
+          return 'Tap to use it.';
+        };
+        const showInfo = (k, btn) => {
+          const p2 = POW[k], n = data.powers[k] ?? 0;
+          info.innerHTML = `<b>${p2.icon} ${p2.name}</b> <span class="pwcount">${n} saved</span><p>${p2.how}</p><p class="pwwhy">${whyNot(k)}</p>`;
+          info.hidden = false;
+          const pr = api.pad.getBoundingClientRect(), br = btn.getBoundingClientRect();
+          info.style.setProperty('--arrow', `${Math.round(br.left + br.width / 2 - pr.left)}px`);
+        };
+        const hideInfo = () => { info.hidden = true; };
+        let holdT = 0, held2 = false, hoverT = 0;
+        tray.addEventListener('pointerdown', e => {
+          const b = e.target.closest('.pwbtn'); if (!b) return;
+          held2 = false; clearTimeout(holdT);
+          holdT = setTimeout(() => { held2 = true; showInfo(b.dataset.p, b); }, 450);
+        });
+        const endHold = () => { clearTimeout(holdT); if (held2) setTimeout(hideInfo, 1600); };
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => tray.addEventListener(t, endHold));
+        tray.addEventListener('contextmenu', e => e.preventDefault()); // a long press on a phone shouldn't open a menu
+        tray.addEventListener('pointerover', e => { const b = e.target.closest('.pwbtn'); if (!b || e.pointerType !== 'mouse') return; clearTimeout(hoverT); hoverT = setTimeout(() => showInfo(b.dataset.p, b), 500); });
+        tray.addEventListener('pointerout', e => { if (e.pointerType !== 'mouse') return; clearTimeout(hoverT); if (!tray.contains(e.relatedTarget)) hideInfo(); });
+        tray.addEventListener('click', e => {
+          const b = e.target.closest('.pwbtn'); if (!b) return;
+          if (held2) { held2 = false; return; } // that was a press-and-hold: just show the info
+          if (b.classList.contains('off')) { showInfo(b.dataset.p, b); clearTimeout(holdT); setTimeout(hideInfo, 2200); return; }
+          hideInfo(); tryPower(b.dataset.p);
+        });
         const rowLen = r => (r % 2 ? 7 : 8);
         const inGrid = (r, c) => r >= 0 && r < MAXR && c >= 0 && c < rowLen(r);
         const XY = (r, c) => [R + c * D + (r % 2 ? R : 0), ceilY + R + r * RH];
@@ -7933,7 +8606,7 @@
         // colors come from a shuffled bag (two of each color still on the board), so they stay mixed,
         // and the same color is never dealt more than twice in a row while other colors remain
         let bag = [], dealt = [];
-        const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+        const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
         const pick = () => {
           const p = present(); if (!p.length) return 0;
           bag = bag.filter(c => p.includes(c));
@@ -7953,8 +8626,8 @@
             // the hand-made rounds look different each game: colors are swapped around, and half the time the
             // whole round is flipped left to right (reversing each row mirrors the offset rows exactly)
             const perm = shuffle([...'abcdef']), map = Object.fromEntries([...'abcdef'].map((ch, i) => [ch, perm[i]]));
-            const flip = Math.random() < 0.5;
-            return ROUNDS[n].map(row => { const r = [...row].map(ch => map[ch] ?? ch); return (flip ? r.reverse() : r).join(''); });
+            const flip = Math.random() < 0.5, layouts = ROUNDS[n], base = layouts[Math.floor(Math.random() * layouts.length)];
+            return base.map(row => { const r = [...row].map(ch => map[ch] ?? ch); return (flip ? r.reverse() : r).join(''); });
           }
           // later rounds are made up: all six colors, more rows, clumpy groups
           const rows = Math.min(10, 7 + Math.floor((n - ROUNDS.length) / 2)), out = [];
@@ -8014,7 +8687,7 @@
             if (n) { const pts = 10 * 2 ** Math.min(n, 10); score += pts; fx.push({ kind: 'txt', x: W / 2, y: H / 2, txt: `${n} dropped! +${pts.toLocaleString()}`, t: 60 }); msg = `${n} dropped for ${pts} points.`; cheer = 50; }
             hud();
           }
-          if (!cells().length) { roundClear(); return; }
+          if (!cells().length) { endRound(); return; }
           if (++shots >= every) { shots = 0; ceilY += RH; api.say('The ceiling moved down.'); renderTray(); }
           else if (msg) api.say(msg);
           if (!present().includes(cur)) cur = pick();
@@ -8044,19 +8717,21 @@
         };
         const afterPower = () => {
           hud();
-          if (!cells().length) { roundClear(); return; }
+          if (!cells().length) { endRound(); return; }
           if (!present().includes(cur)) cur = pick();
           if (!present().includes(nxt)) nxt = pick();
         };
-        // a Lightning Shot hits: the marble it touched and every touching marble of that color are zapped
+        // a Lightning Shot hits: the marble it touches starts a chain through every connected marble of ITS color
+        // (the shot's own color doesn't matter); each marble remembers which one passed it the charge
         const boltHit = () => {
           const sx = shot.x, sy = shot.y; shot = null;
           let best = null, bd = D * 1.2;
           cells().forEach(([r, c]) => { const [x, y] = XY(r, c), d = Math.hypot(x - sx, y - sy); if (d < bd) { bd = d; best = [r, c]; } });
           if (!best) { fx.push({ kind: 'pop', x: sx, y: sy, c: 1, t: 16 }); api.say('The Lightning Shot hit the ceiling.'); renderTray(); return; }
-          const col = grid[best[0]][best[1]], seen = new Set([best.join()]), grp = [best];
-          for (let i = 0; i < grp.length; i++) nbrs(...grp[i]).forEach(([a, b]) => { const k = `${a},${b}`; if (!seen.has(k) && grid[a][b] === col) { seen.add(k); grp.push([a, b]); } });
-          anim = { k: 'bolt', t: 0, end: REDUCED_MOTION ? 1 : 34, hit: grp, from: [sx, sy], seed: Math.random() * 1000 };
+          const col = grid[best[0]][best[1]], seen = new Set([best.join()]), grp = [best], from = [[sx, sy]], depth = [0];
+          for (let i = 0; i < grp.length; i++) nbrs(...grp[i]).forEach(([a, b]) => { const k = `${a},${b}`; if (!seen.has(k) && grid[a][b] === col) { seen.add(k); grp.push([a, b]); from.push(XY(...grp[i])); depth.push(depth[i] + 1); } });
+          const STEP = 4, last = Math.max(...depth);
+          anim = { k: 'bolt', t: 0, end: REDUCED_MOTION ? 1 : 8 + last * STEP + 14, hit: grp, from, depth, step: REDUCED_MOTION ? 0 : STEP, seed: Math.random() * 1000 };
           api.say(`Lightning Shot! ${grp.length} ${grp.length === 1 ? 'marble' : 'marbles'} zapped.`);
           renderTray();
         };
@@ -8084,6 +8759,13 @@
           const zig = (x0, y0, x1, y1, s0) => { let sd = s0; const rr = () => { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }; g.beginPath(); g.moveTo(x0, y0); for (let i = 1; i < 5; i++) g.lineTo(x0 + (x1 - x0) * i / 5 + (rr() - 0.5) * 12, y0 + (y1 - y0) * i / 5); g.lineTo(x1, y1); g.lineWidth = 4; g.strokeStyle = 'rgba(255,214,64,.6)'; g.stroke(); g.lineWidth = 1.6; g.strokeStyle = '#fffbe0'; g.stroke(); };
           // a small pile: rows of 9 marbles, colors from a fixed pattern
           const pile = (rows, off = 0) => { const out = []; for (let r = 0; r < rows; r++) for (let i = 0; i < 9 - (r % 2); i++) out.push({ x: 12 + i * 20 + (r % 2) * 10, y: 10 + off + r * 17, col: [0, 1, 2, 3, 2, 1, 0, 3, 1][(i + r * 2) % 9] % 4 }); return out; };
+          // Lightning Shot demo: a fixed little board; the gold ball hits one blue marble and the charge runs
+          // through every blue touching it, marble to marble; the blue off on its own (top right) is left alone
+          const BP = [[1, 0, 2, 2, 3, 0, 1, 2, 3], [0, 3, 2, 1, 2, 3, 0, 1], [3, 1, 0, 2, 2, 1, 3, 0, 1]], TG = 2;
+          const bms = BP.flatMap((row, r) => row.map((col, i) => ({ x: 12 + i * 20 + (r % 2) * 10, y: 10 + r * 17, col })));
+          const bStart = bms.reduce((b, m, i) => (m.col === TG && (b < 0 || m.y > bms[b].y || (m.y === bms[b].y && Math.abs(m.x - 92) < Math.abs(bms[b].x - 92))) ? i : b), -1);
+          const bDepth = bms.map(() => -1), bFrom = bms.map(() => null), bq = [bStart]; bDepth[bStart] = 0;
+          for (let i = 0; i < bq.length; i++) bms.forEach((m, j) => { const a = bms[bq[i]]; if (bDepth[j] < 0 && m.col === TG && Math.hypot(m.x - a.x, m.y - a.y) < 22) { bDepth[j] = bDepth[bq[i]] + 1; bFrom[j] = bq[i]; bq.push(j); } });
           let t = 0;
           const loop = () => {
             t = (t + 1) % 150;
@@ -8094,7 +8776,12 @@
               for (let s = 0; s < 2; s++) { const [a, b] = [pts[s], pts[s + 1]]; const len = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let d = (t * 0.8) % 10; d < len; d += 10) { g.beginPath(); g.arc(a[0] + (b[0] - a[0]) * d / len, a[1] + (b[1] - a[1]) * d / len, 1.8, 0, 7); g.fill(); } }
               g.setLineDash([3, 3]); g.strokeStyle = '#ffd640'; g.lineWidth = 1.5; g.beginPath(); g.arc(150, 52, 9, 0, 7); g.stroke(); g.setLineDash([]);
               dot(100, 112, 2);
-            } else if (k === 'bolt' || k === 'zap') {
+            } else if (k === 'bolt') {
+              const T = 50, hx = bms[bStart].x, hy = bms[bStart].y + 17;
+              bms.forEach((m, i) => { if (bDepth[i] >= 0 && t > T + bDepth[i] * 8 + 4) return; dot(m.x, m.y, m.col); });
+              if (t < T) { const y = 115 - (115 - hy) * (t / T), x = 100 + (hx - 100) * (t / T); g.beginPath(); g.arc(x, y, 13, 0, 7); g.fillStyle = 'rgba(255,214,64,.35)'; g.fill(); g.beginPath(); g.arc(x, y, 8.5, 0, 7); g.fillStyle = '#ffe680'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = ink; g.stroke(); g.font = '10px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.fillText('⚡', x, y + 1); }
+              bms.forEach((m, i) => { const on = T + bDepth[i] * 8; if (bDepth[i] < 0 || t < on || t > on + 10) return; const f = bFrom[i] == null ? { x: hx, y: hy } : bms[bFrom[i]]; zig(f.x, f.y, m.x, m.y, i * 31 + t); });
+            } else if (k === 'zap') {
               const ms = pile(3), target = 2, hit = k === 'zap' ? ms.filter(m => m.col === target) : ms.filter(m => m.col === target && Math.abs(m.x - 92) < 34 && m.y > 20);
               const T = k === 'bolt' ? 60 : 25, gone = t > T + 12;
               ms.forEach(m => { if (gone && hit.includes(m)) return; dot(m.x, m.y, m.col); });
@@ -8141,7 +8828,11 @@
         // power-up animations, one step per frame
         const stepAnim = () => {
           const a = anim; a.t++;
-          if ((a.k === 'zap' && a.t === Math.min(a.end, 22)) || (a.k === 'bolt' && a.t === Math.min(a.end, 14))) {
+          if (a.k === 'bolt') {
+            a.hit.forEach(([r, c], i) => { if (grid[r][c] == null || a.t < Math.min(a.end, 8 + a.depth[i] * a.step)) return; const [x, y] = XY(r, c); fx.push({ kind: 'pop', x, y, c: grid[r][c], t: 16 }); grid[r][c] = null; score += 20; });
+            if (a.t >= a.end) dropLoose();
+          }
+          if (a.k === 'zap' && a.t === Math.min(a.end, 22)) {
             a.hit.forEach(([r, c]) => { if (grid[r][c] == null) return; const [x, y] = XY(r, c); fx.push({ kind: 'pop', x, y, c: grid[r][c], t: 16 }); grid[r][c] = null; });
             score += a.hit.length * 20; dropLoose();
           }
@@ -8173,17 +8864,30 @@
             cx.fillStyle = g; cx.fillRect(sx - 60, y0, 60, y1 - y0);
             rrect(cx, sx - 6, y0 - 6, 12, y1 - y0 + 12, 6, '#ffcb2e', ink, 2);
           }
-          if (a.k === 'bolt' && a.t < 20) {
-            // the charge jumps from the shot to the marble it hit, then along the touching marbles of that color
-            let [px, py] = a.from;
-            a.hit.forEach(([r, c], i) => { const [x, y] = XY(r, c); bolt(px, py, x, y, Math.floor(a.seed + i * 13 + Math.floor(a.t / 3) * 97)); [px, py] = [x, y]; });
+          if (a.k === 'bolt') {
+            // the charge jumps from the shot into the marble it hit, then marble to marble through the touching ones of that color
+            a.hit.forEach(([r, c], i) => {
+              const on = a.depth[i] * a.step, age = a.t - on; if (age < 0 || age > 14) return;
+              const [x, y] = XY(r, c), [fx0, fy0] = a.from[i];
+              bolt(fx0, fy0, x, y, Math.floor(a.seed + i * 13 + Math.floor(a.t / 3) * 97));
+              if (age < 8) { cx.beginPath(); cx.arc(x, y, R + 4, 0, 7); cx.fillStyle = 'rgba(255,240,150,.45)'; cx.fill(); }
+            });
           }
           if (a.k === 'lift') { cx.fillStyle = 'rgba(255,203,46,.9)'; cx.font = '700 22px Fredoka, system-ui'; cx.textAlign = 'center'; cx.fillText('⏫ Lift!', W / 2, LINE_Y - 30); }
         };
+        // the board is empty: let the last marbles finish popping and falling, then show the round-clear card
+        let endT = 0;
+        const endRound = () => { phase = 'ending'; endT = 0; shot = null; armed = false; renderTray(); };
         const setAng = a => { ang = Math.max(10, Math.min(170, a)); syncWheel(); };
         const frame = () => {
           t++; if (cheer > 0) cheer--;
           if (banner && --banner.t <= 0) banner = null;
+          if (phase === 'ending') {
+            fx.forEach(f => { f.t--; if (f.kind === 'fall') { f.vy += 0.35; f.x += f.vx; f.y += f.vy; } });
+            fx = fx.filter(f => f.t > 0 && f.y < H + 40);
+            if (!fx.some(f => f.kind !== 'txt') || ++endT > 150) roundClear(); // wait for pops and falls (text can fade under the card)
+            return;
+          }
           if (phase !== 'play') return;
           const dir = (held.left ? 1 : 0) - (held.right ? 1 : 0);
           if (dir) setAng(ang + dir * 1.4);
@@ -8222,6 +8926,14 @@
           cx.beginPath(); cx.ellipse(x - r * 0.38, y - r * 0.45, r * 0.28, r * 0.16, -0.6, 0, 7); cx.fillStyle = 'rgba(255,255,255,.9)'; cx.fill();
           cx.beginPath(); cx.arc(x + r * 0.42, y + r * 0.45, r * 0.12, 0, 7); cx.fillStyle = 'rgba(255,255,255,.35)'; cx.fill();
         };
+        // a Lightning Shot: a crackling gold-and-white ball with no color of its own
+        const orb = (x, y, s = 1) => {
+          const r = (R - 1) * s, g = cx.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.05, x, y, r);
+          g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, '#fff3a6'); g.addColorStop(0.8, '#ffc928'); g.addColorStop(1, '#e08a00');
+          cx.beginPath(); cx.arc(x, y, r + 6 + Math.sin(t / 4) * 2, 0, 7); cx.fillStyle = 'rgba(255,214,64,.3)'; cx.fill();
+          cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fillStyle = g; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = ink; cx.stroke();
+          cx.font = `${Math.round(16 * s)}px system-ui`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = ink; cx.fillText('⚡', x, y + 1); cx.textBaseline = 'alphabetic';
+        };
         // Lottie: a chubby cartoon axolotl with feathery gills, a wide smile and tiny arms
         const lottie = (x, y) => {
           const L = look(data.cleared ?? 0), hop = cheer > 0 && !REDUCED_MOTION ? -Math.abs(Math.sin(cheer / 4)) * 5 : 0, wig = REDUCED_MOTION ? 0 : Math.sin(t / 12) * 0.12;
@@ -8243,13 +8955,13 @@
           cx.lineCap = 'butt';
           // head
           cx.beginPath(); cx.ellipse(x + 2, Y - 10, 13, 10.5, 0, 0, 7); cx.fillStyle = L.body; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = ink; cx.stroke();
-          if (L.gear === 'spots' || ['cap', 'shades', 'crown', 'bandana'].includes(L.gear)) { cx.fillStyle = 'rgba(39,32,82,.18)'; [[-6, -14], [8, -15], [-2, 6], [6, 8]].forEach(([dx, dy]) => { cx.beginPath(); cx.arc(x + dx, Y + dy, 1.6, 0, 7); cx.fill(); }); }
+          if (L.gear === 'spots' || ['cap', 'shades', 'crown', 'bandana'].includes(L.gear)) { cx.fillStyle = 'rgba(39,32,82,.18)';[[-6, -14], [8, -15], [-2, 6], [6, 8]].forEach(([dx, dy]) => { cx.beginPath(); cx.arc(x + dx, Y + dy, 1.6, 0, 7); cx.fill(); }); }
           // face: wide-set dot eyes (blinking now and then), a big smile and rosy cheeks
           const blink = !REDUCED_MOTION && t % 190 < 7;
           if (L.gear === 'shades') { cx.fillStyle = ink; rrect(cx, x - 8, Y - 14, 8, 5, 2, ink, null, 0); rrect(cx, x + 4, Y - 14, 8, 5, 2, ink, null, 0); cx.fillRect(x, Y - 13, 4, 1.5); }
-          else [-5, 9].forEach(dx => { cx.fillStyle = ink; cx.beginPath(); if (blink) cx.fillRect(x + dx - 2, Y - 12, 4, 1.4); else { cx.arc(x + dx - 1, Y - 11.5, 2, 0, 7); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(x + dx - 0.4, Y - 12.3, 0.7, 0, 7); cx.fill(); } });
+          else[-5, 9].forEach(dx => { cx.fillStyle = ink; cx.beginPath(); if (blink) cx.fillRect(x + dx - 2, Y - 12, 4, 1.4); else { cx.arc(x + dx - 1, Y - 11.5, 2, 0, 7); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(x + dx - 0.4, Y - 12.3, 0.7, 0, 7); cx.fill(); } });
           cx.beginPath(); cx.arc(x + 2, Y - 8, 6, 0.15 * Math.PI, 0.85 * Math.PI); cx.lineWidth = 1.8; cx.strokeStyle = ink; cx.stroke();
-          cx.fillStyle = 'rgba(255,110,150,.45)'; [[-9, -6], [13, -6]].forEach(([dx, dy]) => { cx.beginPath(); cx.ellipse(x + dx, Y + dy, 2.6, 1.6, 0, 0, 7); cx.fill(); });
+          cx.fillStyle = 'rgba(255,110,150,.45)';[[-9, -6], [13, -6]].forEach(([dx, dy]) => { cx.beginPath(); cx.ellipse(x + dx, Y + dy, 2.6, 1.6, 0, 0, 7); cx.fill(); });
           // outfit pieces
           if (L.gear === 'bandana') { cx.fillStyle = '#ff5d6c'; cx.beginPath(); cx.moveTo(x - 9, Y - 2); cx.lineTo(x + 13, Y - 2); cx.lineTo(x + 2, Y + 5); cx.closePath(); cx.fill(); cx.lineWidth = 1.5; cx.stroke(); }
           if (L.gear === 'cap' || L.gear === 'shades') { cx.fillStyle = '#3f7bff'; cx.beginPath(); cx.arc(x + 2, Y - 18, 8, Math.PI, 0); cx.closePath(); cx.fill(); cx.lineWidth = 1.5; cx.stroke(); cx.fillRect(x + 8, Y - 19, 8, 2.5); }
@@ -8307,11 +9019,11 @@
           if (grid) grid.forEach((row, r) => row.forEach((v, c) => { if (v == null) return; const [x, y] = XY(r, c); marble(x + shake, y, v); }));
           if (phase === 'play' && !shot && !anim) guide();
           cannon();
-          if (cur != null && phase !== 'title' && !shot) { const [mx, my] = muzzle(); if (armed) { cx.beginPath(); cx.arc(mx, my, R + 5 + Math.sin(t / 4) * 2, 0, 7); cx.fillStyle = 'rgba(255,214,64,.35)'; cx.fill(); } marble(mx, my, cur, 0.9); if (armed && !REDUCED_MOTION && t % 10 < 5) bolt(mx - 12, my - 14, mx + 10, my - 22, t); }
+          if (cur != null && phase !== 'title' && !shot) { const [mx, my] = muzzle(); if (armed) orb(mx, my, 0.9); else marble(mx, my, cur, 0.9); if (armed && !REDUCED_MOTION && t % 10 < 5) bolt(mx - 12, my - 14, mx + 10, my - 22, t); }
           lottie(46, H - 30);
           if (nxt != null && phase !== 'title') marble(W - 34, H - 26, nxt, 0.7);
           cx.fillStyle = 'rgba(255,255,255,.7)'; cx.font = '700 10px Nunito, system-ui'; cx.textAlign = 'center'; cx.fillText('NEXT', W - 34, H - 6);
-          if (shot) { if (shot.bolt) { cx.beginPath(); cx.arc(shot.x, shot.y, R + 6, 0, 7); cx.fillStyle = 'rgba(255,214,64,.4)'; cx.fill(); } marble(shot.x, shot.y, shot.c); if (shot.bolt && t % 6 < 3) bolt(shot.x - 10, shot.y + 14, shot.x + 8, shot.y + 24, t); }
+          if (shot) { if (shot.bolt) orb(shot.x, shot.y); else marble(shot.x, shot.y, shot.c); if (shot.bolt && t % 6 < 3) bolt(shot.x - 10, shot.y + 14, shot.x + 8, shot.y + 24, t); }
           fx.forEach(f => {
             if (f.kind === 'pop') { cx.globalAlpha = f.t / 16; marble(f.x, f.y, f.c, 1 + (16 - f.t) / 20); cx.globalAlpha = 1; }
             else if (f.kind === 'fall') marble(f.x, f.y, f.c);
@@ -8350,9 +9062,9 @@
         const loopStart = () => { cancelAnimationFrame(raf); last = performance.now(); acc = 0; raf = requestAnimationFrame(loop); };
         const loop = ts => {
           acc += Math.min(250, ts - last); last = ts;
-          while (acc >= 1000 / 60) { frame(); acc -= 1000 / 60; if (phase !== 'play') break; }
+          while (acc >= 1000 / 60) { frame(); acc -= 1000 / 60; if (phase !== 'play' && phase !== 'ending') break; }
           draw();
-          if (phase === 'play') raf = requestAnimationFrame(loop);
+          if (phase === 'play' || phase === 'ending') raf = requestAnimationFrame(loop);
         };
         const play = () => { phase = 'play'; overlay.hidden = true; held = {}; api.setPauseLabel('⏸ Pause'); loopStart(); renderTray(); };
         const newGame = () => { score = 0; round = 0; loadRound(); api.say('Round 1. Aim, bounce and match three!'); play(); };
