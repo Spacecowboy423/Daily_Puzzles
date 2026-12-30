@@ -2772,6 +2772,34 @@
     .b2stage .rvend .rvk { color: #fff }
     .b2stage .rvsheet { background: rgba(18, 14, 50, .5) }
     @media (prefers-reduced-motion: reduce) { .lbob, .fflick, .sky *, .cabdrop, .rm *, .rvcard, .rvsheet, .rbexit svg, .rbboard.won .rbcar.hero, .link .ch, .lq, .stream, .mini *, .rvwho * { animation: none !important } .stream { display: none } .sky .fw { opacity: 1 } .tube, .rmw, .slot, .cab, .dk, .rbcar { transition: none !important } }
+    /* ---- test mode (?admin) */
+    #testTab { position: fixed; right: 0; z-index: 60; transform: translateY(-50%); width: 32px; height: 62px; padding: 0; border: 3px solid #1f1845; border-right: 0; border-radius: 13px 0 0 13px; background: #ff7a59; color: #1f1845; font: 700 .98rem/1 var(--display); writing-mode: vertical-rl; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
+    #testTab:focus-visible { outline: 4px solid #fff; outline-offset: 2px }
+    dialog.testpop { width: min(94vw, 480px); padding: 18px 16px 0 }
+    .testpop h2 { margin-bottom: 4px }
+    .testpop .popbtns { position: sticky; bottom: 0; margin: 12px -16px 0; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); background: #ffedc2; border-top: 2.5px solid var(--ik) }
+    .tw { font: 700 1.05rem/1.3 var(--body) }
+    .tg { padding: 12px 0 2px; border-top: 2.5px dashed #d9b98a }
+    .tg h3 { margin: 0 0 4px; font: 700 1.15rem/1.15 var(--display) }
+    .tg p { margin: 0 0 8px; font: 700 .92rem/1.35 var(--body); color: #5a4a6a }
+    .tr2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px }
+    .tr2:empty { display: none }
+    .tb { min-height: 44px; padding: 4px 12px; border: 2.5px solid var(--ik); border-radius: 13px; background: #fff; color: var(--ik); font: 700 1rem/1.1 var(--display); cursor: pointer; touch-action: manipulation }
+    .tb:hover { background: #fff3cf }
+    .tb.main { background: #ffcb2e }
+    .tb:disabled { background: #d8f0d4; cursor: default }
+    .tb[aria-pressed="true"] { background: var(--ik); color: #ffe27a }
+    .tb.sm { flex: 1 1 0; min-width: 38px; padding: 4px 2px; font-size: .95rem }
+    .tb.pw { flex: 1 1 0; min-width: 54px; min-height: 66px; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 5px 2px; font-size: 1.5rem }
+    .tb.pw svg { width: 34px; height: 34px }
+    .tb.pw b { font: 700 1rem/1 var(--display) }
+    .tl { flex: 1 0 100%; font: 800 .92rem/1.2 var(--body) }
+    .tb.mb { width: 44px; min-width: 0; padding: 0; border-radius: 50%; background: var(--m) }
+    .m0 { --m: #ff4f63 } .m1 { --m: #ffcb2e } .m2 { --m: #3f9bff } .m3 { --m: #3fcf6a } .m4 { --m: #b57bff } .m5 { --m: #ff9a3c }
+    .tn { display: inline-flex; align-items: center; gap: 8px; font: 800 .98rem/1.2 var(--body) }
+    .tn :is(input, select) { box-sizing: border-box; min-height: 44px; padding: 4px 8px; border: 2.5px solid var(--ik); border-radius: 13px; background: #fff; color: var(--ik); font: 700 1.1rem/1 var(--display) }
+    .tn input { width: 74px }
+    @media (max-width: 360px) { .tb { padding-inline: 9px } .tb.mb { width: 40px } }
   </style>
 </head>
 
@@ -2836,7 +2864,9 @@
     const $$ = (s, root = document) => [...root.querySelectorAll(s)];
     const pad = n => String(n).padStart(2, '0');
     const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-    const NOW = new Date();
+    // ?admin turns on test mode; &day=1 shows tomorrow's lab (test mode only)
+    const ADMIN = (() => { const q = new URLSearchParams(location.search); return q.has('admin') ? { day: Math.max(-400, Math.min(400, Math.trunc(Number(q.get('day'))) || 0)) } : null; })();
+    const NOW = new Date(), REAL_KEY = keyOf(NOW); if (ADMIN) NOW.setDate(NOW.getDate() + ADMIN.day);
     const KEY = keyOf(NOW);
     const dayKey = off => { const d = new Date(NOW); d.setDate(d.getDate() - off); return keyOf(d); };
     const DAY = Math.round((Date.UTC(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()) - Date.UTC(2026, 10, 1)) / 864e5);
@@ -2858,11 +2888,15 @@
     const seedFor = salt => (DAY + 10000) * 7919 + salt * 104729;
     const seedAt = (p, salt) => (p + 10000) * 7919 + salt * 104729;
 
-    const STORE_KEY = PREVIEW === null ? 'puzzlelab-v3' : `puzzlelab-preview-${PREVIEW}`;
+    const STORE_KEY = ADMIN ? 'puzzlelab-admin' : PREVIEW === null ? 'puzzlelab-v3' : `puzzlelab-preview-${PREVIEW}`;
     const loadStore = () => {
       try {
         const s = JSON.parse(localStorage.getItem(STORE_KEY));
-        if (s?.days) return s;
+        if (s?.days) { if (ADMIN && s.testLvl !== LVL) { delete s.days[KEY]; s.testLvl = LVL; } return s; }
+        if (ADMIN) { // a new test save starts with plenty of everything
+          const lots = ks => Object.fromEntries(ks.map(k => [k, 99]));
+          return { days: {}, testLvl: LVL, arc: { bubbles: { best: 0, played: 0, powers: lots(['sight', 'bolt', 'sweep', 'lift', 'zap']) }, bubbles2: { best: 0, played: 0, ver: 3, top: 100, bonus: 300, powers: lots(['sight', 'bolt', 'sweep', 'more', 'zap']) } } };
+        }
         const old = JSON.parse(localStorage.getItem('puzzlelab-v2'));
         if (old?.days) { delete old.days[KEY]; return old; }
       } catch { /* storage unavailable */ }
@@ -3335,7 +3369,9 @@ module.exports=X;
       const best = Math.min(...same), me = val(r);
       return me < best ? `${show2(best - me)} ${def.noClock ? 'fewer' : 'faster'} than your best ${WEEKDAY}` : me === best ? `That ties your best ${WEEKDAY}` : `Your best ${WEEKDAY} is still ${show2(best)}`;
     };
-    const sendText = async (text, btn) => {
+    const tagged = t => (ADMIN && !t.startsWith('[Test]') ? `[Test] ${t}` : t); // results from test mode are marked
+    const sendText = async (words, btn) => {
+      const text = tagged(words);
       const old = btn.textContent, say = t => { btn.textContent = t; setTimeout(() => { btn.textContent = old; }, 1800); };
       if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
       try { await navigator.clipboard.writeText(text); say('Copied'); }
@@ -3537,7 +3573,7 @@ module.exports=X;
       try { await Promise.all(['700 40px Fredoka', '800 30px Nunito'].map(x => document.fonts.load(x))); } catch { /* system fonts will do */ }
       const text = (t, x, y, font, fill, lw = 0, al = 'center') => { cx.font = font; cx.textAlign = al; cx.lineJoin = 'round'; if (lw) { cx.lineWidth = lw; cx.strokeStyle = '#1f1845'; cx.strokeText(t, x, y); } cx.fillStyle = fill; cx.fillText(t, x, y); };
       cx.save(); cx.shadowColor = '#ffcb2e'; cx.shadowBlur = 44; text('Daily Puzzle Lab', S / 2, 128, '700 104px Fredoka, sans-serif', '#ffcb2e', 24); cx.restore(); text('Daily Puzzle Lab', S / 2, 128, '700 104px Fredoka, sans-serif', '#ffcb2e', 20);
-      text(`${DATE_LABEL}, ${LEVEL_NAMES[LVL]}`, S / 2, 186, '800 36px Nunito, sans-serif', '#fff', 9);
+      text(ADMIN ? 'Test mode' : `${DATE_LABEL}, ${LEVEL_NAMES[LVL]}`, S / 2, 186, '800 36px Nunito, sans-serif', '#fff', 9);
       list.forEach((g, i) => { const r = rec(g.id); if (!r.done) return; const x = bx + gap + (i % cols) * (rw + gap) + rw - 6, y = by + gap + Math.floor(i / cols) * (rh + gap) + 6, t = `${isClean(r) ? '✓' : '●'} ${g.noClock ? plural(r.misses + 1, 'run') : fmtTime(r.time)}`; cx.font = '700 28px Fredoka, sans-serif'; const w = cx.measureText(t).width + 26; rrect(cx, x - w + 10, y - 14, w, 42, 14, isClean(r) ? '#1e8a43' : '#6b46d6', '#1f1845', 5); text(t, x - w + 23, y + 17, '700 28px Fredoka, sans-serif', '#fff', 0, 'left'); });
       const st = streak().cur, secs = list.reduce((a, g) => a + (rec(g.id).done && !g.noClock ? rec(g.id).time : 0), 0), pills = [`${litCount()} of ${list.length} lit`, fmtTime(secs), st ? `${st}-day streak` : `${list.filter(g => rec(g.id).done && isClean(rec(g.id))).length} with no hints`];
       cx.font = '800 36px Nunito, sans-serif'; const ws = pills.map(p => cx.measureText(p).width + 52), tot = ws.reduce((a, b) => a + b, 0) + 28; let px = (S - tot) / 2; pills.forEach((p, i) => { rrect(cx, px, 1092, ws[i], 64, 22, '#1f1845', '#1f1845', 2); text(p, px + ws[i] / 2, 1136, '800 36px Nunito, sans-serif', i ? '#fff' : '#ffe27a'); px += ws[i] + 14; });
@@ -3556,7 +3592,7 @@ module.exports=X;
       catch (err) { console.error(err); $('.shotbox', d).innerHTML = '<span>The picture couldn’t be drawn here, but you can still copy your results as text.</span>'; send.hidden = true; }
       d.addEventListener('close', () => { if (url) setTimeout(() => URL.revokeObjectURL(url), 4000); });
     };
-    const sendCopy = async (text, btn) => { const old = btn.textContent; try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = old; }, 1800); } catch { sendText(text, btn); } };
+    const sendCopy = async (text, btn) => { const old = btn.textContent; try { await navigator.clipboard.writeText(tagged(text)); btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = old; }, 1800); } catch { sendText(text, btn); } };
     $('#litCount').addEventListener('click', () => shareLab());
     const aboutLab = () => popup({ title: 'How the lab works', html: `<p>There are <b>${daily().length} new puzzles every day</b>, one in each room. Solve one and its lights come on. Light every room to keep your streak going.</p><p>The bulbs under the sign show how hard today is: <b>easiest on Monday, hardest on Sunday</b>. Today is <b>${LEVEL_NAMES[LVL]}</b>.</p><p>Hints are <b>unlimited</b>. A green time means you solved it with no hints; a purple one means you had some help.</p><p>Everything is saved in this browser, so it stays on this device.</p>`, buttons: [['Got it', null, true]] });
     $('#levelLine').addEventListener('click', aboutLab);
@@ -7896,11 +7932,11 @@ module.exports=X;
     };
 
     // ================= Boot =================
-    const checkNewDay = () => { if (keyOf(new Date()) !== KEY) location.reload(); };
+    const checkNewDay = () => { if (keyOf(new Date()) !== REAL_KEY) location.reload(); };
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNewDay(); });
     setInterval(checkNewDay, 60000);
-    $('#dateTag').innerHTML = PREVIEW === null ? DATE_LABEL.replace(/^(\w+, )/, '<span class="wd">$1</span>') : `Preview: ${DAYNAMES[PREVIEW].slice(0, 3)}`;
-    if (PREVIEW !== null) {
+    $('#dateTag').innerHTML = ADMIN ? 'Test mode' : PREVIEW === null ? DATE_LABEL.replace(/^(\w+, )/, '<span class="wd">$1</span>') : `Preview: ${DAYNAMES[PREVIEW].slice(0, 3)}`;
+    if (PREVIEW !== null && !ADMIN) {
       const bar = document.createElement('div'); bar.className = 'preview';
       bar.innerHTML = `<p><b>Preview mode:</b> ${DAYNAMES[PREVIEW]} difficulty. Scores here don't touch your real stats or streak.</p><div class="row" style="justify-content:flex-start">${DAYNAMES.map((d, i) => `<a class="btn small${i === PREVIEW ? ' primary' : ''}" href="?level=${i + 1}">${d.slice(0, 3)}</a>`).join('')}<a class="btn small" href="./">Exit preview</a></div>`;
       $('#v-today').append(bar);
@@ -8032,7 +8068,7 @@ module.exports=X;
     // keys go to the arcade game on screen; arrows and space don't scroll the page while it is
     const ARC_KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'down', ArrowUp: 'up', KeyZ: 'a', KeyX: 'b', Space: 'up', KeyP: 'pause', Escape: 'pause', ShiftLeft: 'b', ShiftRight: 'b', KeyA: 'left', KeyD: 'right', KeyS: 'down', KeyW: 'up' };
     const arcKey = (e, down) => {
-      if (!arcCur || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (!arcCur || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
       const k = ARC_KEYS[e.code]; if (!k) return;
       const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
       if ((t?.tagName === 'BUTTON' || t?.tagName === 'A') && (e.code === 'Space' || e.code === 'Enter') && !t.classList.contains('padbtn')) return; // let buttons work
@@ -8232,6 +8268,7 @@ module.exports=X;
             if (!down || !piece || clearing) return;
             if (k === 'up' || k === 'b' || k === 'a') tryMove(0, 0, 1); // one turn direction only
           },
+          test: ADMIN && { get phase() { return phase; }, get at() { return level ?? startLevel; }, level(n) { startLevel = n; newGame(); }, lose() { gameOver(); } },
           togglePause() { if (phase === 'play') pause(); else if (phase === 'paused') resume(); },
           autoPause: pause,
           releaseKeys() { held = {}; },
@@ -8489,6 +8526,7 @@ module.exports=X;
           releaseKeys() { held = {}; },
           newGame() { title(); },
           shown() { draw(); },
+          test: ADMIN && { get phase() { return phase; }, get at() { return level; }, level(n) { startLevel = n; newGame(); }, win() { levelClear(); }, lose() { gameOver(); } },
           _debug: () => ({ jar, cap, phase, score, level }),
         };
       },
@@ -10126,7 +10164,7 @@ module.exports={map,px,nodeY,ASH,BAR,clouds:uri(clouds),scene,lintel:i=>uri(lint
           C.got = Math.max(C.got, reach); if (sc >= HALO && !data.own.hhalo) { data.own.hhalo = 1; rows.push(row(IC.star(), '<b>You won the Star halo!</b> It\'s in Lottie\'s wardrobe.')); }
           const nextP = PRIZE[C.got], text = `Bubble Bounce 2.0 · Endless Challenge\nLevel ${s} · ${sc.toLocaleString()} points`; data.run = null; save(); renderFree(); hud(); if (nb || rows.length) celebrate(nb ? 'New high score!' : 'Prize!');
           card(`<p class="pwnew">Endless Challenge</p><h3>${nb ? 'New high score!' : 'Run over!'}</h3><p class="jbig">${sc.toLocaleString()}</p><p>You reached <b>level ${s}</b>. ${nb ? '' : first1 ? 'That\'s the score to beat!' : `Your best is ${C.best.toLocaleString()}.`}</p>${rows.join('')}${nextP ? `<p class="note">Next prize this week: ${nextP.n} at ${nextP.at.toLocaleString()}.</p>` : '<p class="note">You won every prize this week. New ones on Monday!</p>'}<div class="row">${btn('jshare', 'Copy score')}${btn('jmapb', 'Map')}${btn('arcgo', 'Play again', 1)}</div><pre class="sr-only">${text}</pre>`, nb || rows.length ? 'joy' : 'oops');
-          trek = null; renderTray(); on('.jshare', () => copy(text, $('.jshare', overlay), $('pre', overlay))); on('.jmapb', () => jMap()); on('.arcgo', () => trekBegin(1));
+          trek = null; renderTray(); on('.jshare', () => sendCopy(text, $('.jshare', overlay))); on('.jmapb', () => jMap()); on('.arcgo', () => trekBegin(1));
           api.say(`Run over at level ${s} with ${sc} points.${nb ? ' New high score!' : ''}`); draw(); $('.arcgo', overlay).focus({ preventScroll: true });
         };
         const jTrek = () => {
@@ -10399,6 +10437,21 @@ module.exports={map,px,nodeY,ASH,BAR,clouds:uri(clouds),scene,lintel:i=>uri(lint
         // number keys 1-4 use a power-up
         api.sec.addEventListener('keydown', e => { const k = Object.keys(POW)[Number(e.key) - 1]; if (k && phase === 'play' && !e.target.closest('input, textarea')) { e.preventDefault(); tryPower(k); } });
         document.addEventListener('keydown', e => { if (!api.sec.hidden && /^[1-5]$/.test(e.key) && !e.target.closest('input, textarea, .arcview') && phase === 'play') tryPower(Object.keys(POW)[Number(e.key) - 1]); });
+        const testHooks = () => ({
+          J, POW, stock, data, get phase() { return phase; }, get run() { return trek; }, get at() { return J ? (trek ? data.at : ['map', 'title'].includes(phase) ? data.at : lv) : round + 1; },
+          give(o) { Object.assign(stock(), o); if (trek) data.run = trek; save(); renderTray(); },
+          forget() { data.seenPow = {}; if (J) data.news = {}; save(); },
+          load(c) { cur = c; armed = false; if (phase === 'paused') resume(); draw(); renderTray(); },
+          level(n) { if (J) { jStart(n); return; } stopDemo(); score = 0; round = n - 1; loadRound(); api.say(`Round ${n}.`); play(); },
+          // the real ending, falling marbles and all
+          win(st = 3) { stopDemo(); if (J) { shotsLeft = trek ? shotsLeft : st === 3 ? lvl.s[0] : st === 2 ? lvl.s[1] : Math.max(0, lvl.s[1] - 1); jEnd = 'win'; } cells().forEach(([a, b]) => { const [x, y] = XY(a, b); fx.push({ kind: 'fall', x, y, c: grid[a][b], vx: (Math.random() - 0.5) * 3, vy: -2 - Math.random() * 3, t: 90 }); grid[a][b] = null; }); overlay.hidden = true; anim = null; hud(); endRound(); loopStart(); },
+          lose() { stopDemo(); overlay.hidden = true; anim = null; if (J) { shotsLeft = 0; jEnd = 'shots'; hud(); endRound(); loopStart(); } else gameOver(); },
+          shots(n) { shotsLeft += n; hud(); if (phase === 'paused') resume(); },
+          sink() { ceilY += RH; shots = 0; if (phase === 'paused') resume(); renderTray(); },
+          points(n) { trek.score += n; data.run = trek; save(); hud(); },
+          start(n) { trekBegin(1); trek.s = n - 1; trek.used = []; trekNext(0); Object.keys(POW).forEach(k => { trek.powers[k] = 99; }); save(); jBegin(); },
+          map() { jMap(); },
+        });
         return {
           key(k, down) {
             if (J && phase !== 'play') { if (phase === 'map' && down && (k === 'up' || k === 'down')) scroller.scrollBy({ top: (k === 'up' ? -1 : 1) * scroller.clientHeight * 0.4, behavior: REDUCED_MOTION ? 'auto' : 'smooth' }); return; }
@@ -10413,12 +10466,100 @@ module.exports={map,px,nodeY,ASH,BAR,clouds:uri(clouds),scene,lintel:i=>uri(lint
           releaseKeys() { held = {}; aiming = false; },
           newGame() { if (J) { jMap(); return; } grid = null; title(); },
           shown() { if (J && phase === 'map') { jBest(); mapFit(); drawMap(); seeLevel(data.at); paint(); if (data.ver !== 3) { data.ver = 3; save(); if (data.top > 1) jWhatsNew(); } } else if (J) jFit(); else draw(); },
+          test: ADMIN && testHooks(),
           _debug: () => ({ J: J && { trekBegin, trekOver, jWard, jStars, jTrek, jChest, starSum, worldStars, wallet, get trek() { return trek; }, jStart, jMap, jLoad, jSwap, jFit, box, art, get sheet() { return sheet; }, get goals() { return goals; }, left: o => bjLeft(grid, o), get shotsLeft() { return shotsLeft; }, set shotsLeft(v) { shotsLeft = v; }, get lvl() { return lvl; }, get lv() { return lv; }, gliding: jGliding, get cols() { return cols; } }, set nxt(v) { nxt = v; }, get powers() { return data.powers; }, use: usePower, tryPower, get armed() { return armed; }, get seen() { return data.seenPow; }, pick4, get anim() { return anim; }, get sightOn() { return sightOn; }, get grid() { return grid; }, get shot() { return shot; }, get cur() { return cur; }, set cur(v) { cur = v; }, get nxt() { return nxt; }, get phase() { return phase; }, score, get round() { return round; }, set round(v) { round = v; loadRound(); }, get ceilY() { return ceilY; }, get shots() { return shots; }, get every() { return every; }, data, set ang(v) { setAng(v); }, get ang() { return ang; }, fire }),
         };
     };
 
     ARC.forEach(arcView);
     renderFree();
+    // ================= Test mode: add ?admin to the address =================
+    // Everything here uses its own save (puzzlelab-admin), so real streaks, scores and power-ups are never touched.
+    if (ADMIN) {
+      const goTo = o => { const p = new URLSearchParams(), v = { level: PREVIEW === null ? '' : PREVIEW + 1, day: ADMIN.day || '', go: PAGES.includes(current) ? '' : current, ...o }; Object.entries(v).forEach(([k, x]) => { if (x) p.set(k, x); }); location.href = `${location.pathname}?admin${[...p].length ? `&${p}` : ''}`; };
+      const wipeToday = () => { delete store.days[KEY]; };
+      let acts = [], wasPlaying = false;
+      const A = (label, fn, { cls = '', aria = '', on } = {}) => { acts.push(fn); return `<button type="button" class="tb ${cls}" data-i="${acts.length - 1}"${aria ? ` aria-label="${aria}"` : ''}${on === undefined ? '' : ` aria-pressed="${on}"`}>${label}</button>`; };
+      const group = (title, note, ...rows) => `<section class="tg"><h3>${title}</h3>${note ? `<p>${note}</p>` : ''}${rows.map(r => `<div class="tr2">${r}</div>`).join('')}</section>`;
+      const num = (id, label, val, max, min = 1) => `<label class="tn"><span>${label}</span><input type="number" inputmode="numeric" id="${id}" value="${val}" min="${min}" max="${max}"></label>`;
+      const val = (d, id) => { const e = $(`#${id}`, d); return Math.max(+e.min, Math.min(+e.max, Math.round(+e.value) || +e.min)); };
+      const go = 'main';
+
+      // ---- the tools for whatever is on screen. An action that returns true keeps the panel open.
+      const bubbleTools = T => {
+        const pows = Object.entries(T.POW), S = T.stock(), inLevel = !T.J || !['map', 'title'].includes(T.phase), run = T.J && T.run;
+        const out = [group('Power-ups', run ? 'These belong to the run you’re in.' : 'Tap one to add it.',
+          pows.map(([k, p]) => A(`${p.icon}<b>${S[k] ?? 0}</b>`, () => { T.give({ [k]: (S[k] ?? 0) + 1 }); return true; }, { cls: 'pw', aria: `Add one ${p.name}. You have ${S[k] ?? 0}.` })).join(''),
+          A('99 of each', () => { T.give(Object.fromEntries(pows.map(([k]) => [k, 99]))); return true; }) + A('None', () => { T.give(Object.fromEntries(pows.map(([k]) => [k, 0]))); return true; }) + A('Show their intros again', b => { T.forget(); b.textContent = 'Done'; b.disabled = true; return 'keep'; }))];
+        const dots = ['Red', 'Yellow', 'Blue', 'Green', 'Purple', 'Orange'].map((n, i) => A('', () => { T.load(i); }, { cls: `mb m${i}`, aria: `Load a ${n.toLowerCase()} marble` })).join('');
+        if (T.J) {
+          out.push(group('Go to a level', '', num('tLv', 'Level', T.at, 100) + A('Go', (b, d) => { T.level(val(d, 'tLv')); }, { cls: go }) + A('Next one', () => { T.level(Math.min(100, T.at + 1)); })));
+          if (inLevel) out.push(group(run ? 'This run' : 'This level', '', run ? A('Win level', () => { T.win(3); }) + A('+5,000 points', () => { T.points(5000); return true; }) : A('Win, 1 star', () => { T.win(1); }) + A('2 stars', () => { T.win(2); }) + A('3 stars', () => { T.win(3); }), A('Run out of shots', () => { T.lose(); }) + A('+50 shots', () => { T.shots(50); }), `<span class="tl">Load a marble</span>${dots}`));
+          out.push(group('Endless Challenge', '', num('tRun', 'Level', 1, 60) + A('Start a run', (b, d) => { T.start(val(d, 'tRun')); }, { cls: go }), A('Win this week’s prizes again', b => { T.data.chal.got = 0; save(); b.textContent = 'Ready'; b.disabled = true; return 'keep'; })));
+          const redraw = () => { save(); T.map(); };
+          out.push(group('Map and stars', '', A('Open all levels', () => { T.data.top = 100; redraw(); }) + A('3 stars on all', () => { T.data.top = 100; for (let i = 1; i <= 100; i++) T.data.stars[i] = 3; redraw(); }) + A('+100 stars to spend', () => { T.data.bonus += 100; redraw(); }), A('Weekly gift ready', () => { T.data.week = ''; redraw(); }) + A('Refill star chests', () => { T.data.chests = {}; T.data.gifts = {}; redraw(); }) + A('Start as a new player', () => { delete store.arc.bubbles2; save(); goTo({}); })));
+        } else {
+          out.push(group('Go to a round', '', num('tLv', 'Round', T.at, 60) + A('Go', (b, d) => { T.level(val(d, 'tLv')); }, { cls: go }) + A('Next one', () => { T.level(T.at + 1); })));
+          if (T.phase !== 'title') out.push(group('This round', '', A('Clear it', () => { T.win(); }) + A('Lower the ceiling', () => { T.sink(); }) + A('Game over', () => { T.lose(); }), `<span class="tl">Load a marble</span>${dots}`));
+        }
+        return out;
+      };
+      const levelTools = (T, name, max, min) => [group('Go to a level', '', num('tLv', 'Level', T.at, max, min) + A('Go', (b, d) => { T.level(val(d, 'tLv')); }, { cls: go })), T.phase === 'title' ? '' : group('This game', '', (T.win ? A('Clear the level', () => { T.win(); }) : '') + A('Game over', () => { T.lose(); }))];
+      const solve = (id, hints) => { const r = rec(id); r.hints = hints; r.start = Date.now() - (60 + Math.floor(Math.random() * 180)) * 1000; if (GBY[id].run) r.act = 60 + Math.floor(Math.random() * 120); finish(id, true); };
+      const puzzleTools = id => {
+        const def = GBY[id], base = def.base ?? id, r = rec(id), u = def.unl ? unl(id) : null, any = UNL.includes(base), out = [];
+        out.push(group('This puzzle', r.done ? 'It’s already solved.' : '', r.done ? '' : A('Solve it, no hints', () => { solve(id, 0); }, { cls: go }) + A('Solve it, 2 hints', () => { solve(id, 2); }), def.run ? '' : A('Start it over', () => { if (u) startUnl(id, false, [u.L, u.pick]); else { delete store.days[KEY][id]; save(); goTo({}); } })));
+        if (any && !def.run) {
+          const L = u?.L ?? LVL, size = POOL[base](L);
+          out.push(group(`Any ${def.name} level`, 'Opens in Unlimited.', `<label class="tn">Difficulty<select id="tDif">${LEVEL_NAMES.map((n, i) => `<option value="${i}"${i === L ? ' selected' : ''}>${n}</option>`).join('')}</select></label>${num('tPk', `Level (1 to <span id="tMax">${size}</span>)`, u ? u.pick + 1 : 1, size)}`, A('Open it', (b, d) => { startUnl(`u${base}`, false, [+$('#tDif', d).value, val(d, 'tPk') - 1]); }, { cls: go }) + (u ? A('Next one', () => { startUnl(id, false, [u.L, (u.pick + 1) % POOL[base](u.L)]); }) : '')));
+        }
+        return out;
+      };
+      const fillMonth = () => {
+        const ids = daily().map(g => g.id);
+        for (let i = 1; i <= 45; i++) {
+          const n = i <= 9 || (i > 12 && i < 30) ? ids.length : [0, 5, 9][i % 3]; if (!n) continue; const day = { _req: ids };
+          ids.slice(0, n).forEach((g, j) => { const h = (i + j) % 5 ? 0 : 1; day[g] = { hints: h, misses: (i + j) % 3, done: true, ok: true, clean: !h, stars: h ? 1 : 3, time: 45 + ((i * 37 + j * 53) % 200), prog: null, start: 1 }; });
+          store.days[dayKey(i)] = day;
+        }
+        save(); show('stats'); renderStreak();
+      };
+      const lightAll = n => { daily().slice(0, n).forEach((g, i) => { if (!rec(g.id).done) solve(g.id, i % 4 === 3 ? 1 : 0); }); show('today'); renderStreak(); };
+      const labTools = () => [
+        group('Today’s lab', `Showing ${ADMIN.day ? `${DATE_LABEL} at ` : ''}${DAYNAMES[LVL]} difficulty.`, `<span class="tl">Difficulty</span>${DAYNAMES.map((d, i) => A(d.slice(0, 3), () => { wipeToday(); save(); goTo({ level: i + 1 }); }, { on: i === LVL, cls: 'sm' })).join('')}`,
+          A('Day before', () => goTo({ day: ADMIN.day - 1, level: '' })) + (ADMIN.day || PREVIEW !== null ? A('Real today', () => goTo({ day: '', level: '' })) : '') + A('Day after', () => goTo({ day: ADMIN.day + 1, level: '' })),
+          A('Light every room', () => { lightAll(99); }) + A('All but one', () => { const last = daily().at(-1).id, was = rec(last).done; delete store.days[KEY][last]; lightAll(daily().length - 1); if (was) goTo({}); }) + A('Lights off', () => { wipeToday(); save(); goTo({ go: '' }); })),
+        group('Trophies', '', A('Add six weeks of play', () => { fillMonth(); }) + A('Empty them', () => { const t = store.days[KEY]; store.days = t ? { [KEY]: t } : {}; save(); show('stats'); renderStreak(); })),
+        group('Test mode', 'This has its own save. Your real streak, scores and power-ups are safe.', A('Show first-time tips again', b => { store.tut = { g: {}, p: {} }; save(); b.textContent = 'Done'; b.disabled = true; return 'keep'; }) + A('Erase all test data', () => { try { localStorage.removeItem(STORE_KEY); } catch { /* ignore */ } location.href = `${location.pathname}?admin`; }) + A('Leave test mode', () => { location.href = location.pathname; })),
+      ];
+
+      const fill = d => {
+        acts = []; const arc = current.startsWith('arc-') ? current.slice(4) : '', T = arc && arcCur?.test, box = $('.tutbody', d);
+        const mine = T ? (T.POW ? bubbleTools(T) : levelTools(T, arc, arc === 'pills' ? 20 : 29, 0)) : GBY[current] ? puzzleTools(current) : [];
+        box.innerHTML = `<p class="tw">${T ? ARC.find(g => g.id === arc).name : GBY[current] ? GBY[current].name + (GBY[current].run ? ' in a mystery run' : GBY[current].unl ? ', Unlimited' : '') : 'Open any puzzle or arcade game, then tap Test again for tools made for it.'}</p>${[...mine, ...labTools()].join('')}`;
+        $$('.tb', box).forEach(b => b.addEventListener('click', () => { const at = d.scrollTop, keep = acts[+b.dataset.i](b, d); if (keep === true) { const i = b.dataset.i; fill(d); d.scrollTop = at; $(`.tb[data-i="${i}"]`, d)?.focus({ preventScroll: true }); } else if (!keep) { wasPlaying = false; d.close(); } }));
+        $$('.tn input', box).forEach(e => e.addEventListener('keydown', k => { if (k.key === 'Enter') { k.preventDefault(); (e.closest('.tr2').querySelector('.tb') ?? e.closest('.tg').querySelector('.tb')).click(); } }));
+        $('#tDif', box)?.addEventListener('change', e => { const n = POOL[GBY[current].base ?? current](+e.target.value), i = $('#tPk', box); i.max = n; $('#tMax', box).textContent = n; i.value = Math.min(n, +i.value || 1); });
+      };
+      const openPanel = () => {
+        if (document.querySelector('dialog[open]')) return;
+        wasPlaying = arcCur?.test?.phase === 'play'; if (wasPlaying) arcCur.autoPause();
+        const d = popup({ title: 'Test mode', cls: 'testpop', html: ' ', buttons: [['Close', null, true]], ready: fill }); d.scrollTop = 0; $('.tb', d)?.focus({ preventScroll: true });
+        d.addEventListener('close', () => { if (wasPlaying && arcCur?.test?.phase === 'paused') arcCur.togglePause(); wasPlaying = false; }); // carry on where the game was
+      };
+
+      // the Test tab on the right edge: tap to open, or slide it up and down if it's in the way
+      const tab = document.createElement('button'); tab.type = 'button'; tab.id = 'testTab'; tab.textContent = 'Test'; tab.setAttribute('aria-label', 'Open the test tools');
+      const place = y => { store.tabY = Math.max(0.08, Math.min(0.92, y)); tab.style.top = `${store.tabY * 100}%`; }; place(store.tabY ?? 0.3);
+      let grab = null, slid = false;
+      tab.addEventListener('pointerdown', e => { grab = e.clientY; slid = false; tab.setPointerCapture(e.pointerId); });
+      tab.addEventListener('pointermove', e => { if (grab === null) return; if (Math.abs(e.clientY - grab) > 6) slid = true; if (slid) place(e.clientY / innerHeight); });
+      ['pointerup', 'pointercancel'].forEach(n => tab.addEventListener(n, () => { if (slid) save(); grab = null; }));
+      tab.addEventListener('click', () => { if (!slid) openPanel(); slid = false; });
+      document.body.append(tab);
+      const at = new URLSearchParams(location.search).get('go'); // come back to the same screen after a reload
+      if (at && document.getElementById(`v-${at}`)) show(at); else if (at && GBY[at]?.unl && !GBY[at].run && unl(at).r) startUnl(at, false);
+    }
   </script>
 </body>
 

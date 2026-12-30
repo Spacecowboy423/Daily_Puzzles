@@ -78,6 +78,14 @@ The page shows one cabinet per game (`LABA.cabinet`). Shell: `registerArcade(def
   - **Power-ups:** separate tray from the original. One free per calendar week (Monday to Sunday) from the map, one for beating each fifth level (once per climb). Lift is replaced by ➕ Extra Shots (+5), which the out-of-shots card also offers. Lightning Shot doesn't use a shot.
   - **Difficulty:** shot limits come from a test player (±2.5° aim, no power-ups): it wins about 96% of tries at level 1, falling to about 40% in world 10. Star marks use its best and middle results.
 
+## Test mode (`?admin`)
+Add `?admin` to the site's address. An orange **Test** tab sits on the right edge (drag it up or down if it's in the way) and opens tools for whatever is on screen, plus tools for the whole site.
+- It has its own save (`puzzlelab-admin`), so real streaks, scores and power-ups are never touched. A new test save starts with 99 of every power-up, all 100 Bubble Bounce 2.0 levels open and 300 stars to spend. Shared results start with `[Test]`.
+- Bubble Bounce / 2.0: set power-ups, jump to any round or level, load a marble color, win with 1, 2 or 3 stars, lose, add shots, lower the ceiling, start an Endless run at any level, reset gifts, chests and weekly prizes, start as a new player. Block Drop and Dr. Biotic: jump to a level, end the game.
+- Puzzles: solve with or without hints, start over, open any Unlimited level by difficulty and number. Site: any day's puzzles, any difficulty, light every room, fill or empty Trophies.
+- Address options: `?admin&day=1` shows tomorrow's puzzles, `&level=7` Sunday difficulty, `&go=arc-bubbles2` opens that screen. Without `admin`, `?level=1` to `?level=7` still previews a weekday's difficulty in a separate save.
+- Code: the `if (ADMIN)` block at the end of the script, and a `test` object on each arcade game's controller. It is not a secret: anyone can add `?admin`, but it only changes a test save in their own browser.
+
 ## Testing tips
 - Puzzle pages: `handlers[id].hint()` or the Hint button solves any puzzle step by step; `rec(id)` is its saved state.
 - Google Fonts are blocked in some sandboxes; block them in Playwright to avoid noise.
